@@ -17,6 +17,10 @@ import styles from './Dashboard.module.scss'
 
 // The agenda reads all learning content: loaded after the dashboard, not with it.
 const DashboardAgenda = lazy(() => import('@/features/planner/components/DashboardAgenda'))
+// Achievements read the whole activity log: also loaded after the dashboard.
+const DashboardAchievements = lazy(
+  () => import('@/features/achievements/components/DashboardAchievements'),
+)
 
 export default function DashboardPage() {
   const data = useDashboardData()
@@ -71,6 +75,9 @@ export default function DashboardPage() {
           <WeeklyActivity week={data.week} goal={dailyXpGoal} />
           <RecentActivity events={data.recent} />
           <div className={styles.stack}>
+            <Suspense fallback={null}>
+              <DashboardAchievements />
+            </Suspense>
             <LevelJourney current={currentLevel} target={targetLevel} />
             <QuickActions />
           </div>

@@ -13,6 +13,7 @@ import {
   PenLine,
   Repeat,
   Settings,
+  Trophy,
   type LucideIcon,
 } from 'lucide-react'
 import type { Dictionary } from '@/i18n'
@@ -44,6 +45,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { id: 'dashboard', path: '/', icon: LayoutDashboard, phase: 1, mobilePrimary: true },
       { id: 'planner', path: '/planner', icon: CalendarCheck, phase: 9 },
       { id: 'statistics', path: '/statistics', icon: ChartNoAxesColumn, phase: 6 },
+      { id: 'achievements', path: '/achievements', icon: Trophy, phase: 9 },
     ],
   },
   {

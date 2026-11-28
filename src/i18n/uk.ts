@@ -62,6 +62,7 @@ export const uk: Dictionary = {
       dashboard: { label: 'Головна', summary: 'Щоденний огляд навчання.' },
       planner: { label: 'Планувальник', summary: 'Щоденні завдання й тижневі цілі.' },
       statistics: { label: 'Статистика', summary: 'Прогрес, запам’ятовування й активність.' },
+      achievements: { label: 'Досягнення', summary: 'Віхи, здобуті з історії навчання.' },
       vocabulary: { label: 'Словник', summary: 'Твій особистий словник і колекції.' },
       review: { label: 'Повторення', summary: 'Інтервальні картки для слів на повторення.' },
       grammar: { label: 'Граматика', summary: 'Структуровані уроки від A2 до B2 з вправами.' },
@@ -907,6 +908,78 @@ export const uk: Dictionary = {
     focus: 'Навички по черзі',
     focusHint: 'Кожен день навчання починається з іншої навички. Повторення слів — щодня.',
     openPlanner: 'Відкрити планувальник',
+  },
+
+  achievements: {
+    title: 'Досягнення',
+    subtitle: (earned: number, total: number) =>
+      earned === 0
+        ? 'Віхи, здобуті з історії навчання. Кожна має три рівні.'
+        : `Здобуто ${earned} з ${total} рівнів.`,
+    emptyTitle: 'До першого досягнення — одне заняття',
+    emptyText: 'Досягнення виводяться з історії навчання. Повтори кілька слів, щоб здобути перше.',
+    emptyAction: 'Почати повторення',
+    newTitle: 'Нове з минулого візиту',
+    latestTitle: 'Останнє досягнення',
+    nextTitle: 'Найближче до наступного рівня',
+    nextText: 'Ще трохи практики — і ці рівні ваші.',
+    allDone: 'Усі рівні здобуто. Вражаюча робота.',
+    groups: {
+      habit: 'Звичка навчатися',
+      words: 'Словник',
+      practice: 'Граматика, тести та IT English',
+      skills: 'Читання, аудіювання, говоріння й письмо',
+    },
+    names: {
+      streak: 'Без перерв',
+      studyDays: 'Постійність',
+      xp: 'Досвід',
+      bestDay: 'Насичений день',
+      allRounder: 'Різнобічність',
+      wordsAdded: 'Колекціонер слів',
+      reviews: 'Тренування пам’яті',
+      grammar: 'Граматичний шлях',
+      quizzes: 'Перевірка знань',
+      perfectQuiz: 'Бездоганно',
+      itEnglish: 'Технічна мова',
+      reading: 'Читач',
+      listening: 'Уважний слухач',
+      speaking: 'Сміливо вголос',
+      writing: 'Автор',
+    },
+    goals: {
+      streak: (n: number) => `Навчайся ${n} ${days(n)} поспіль`,
+      studyDays: (n: number) => `${n} ${days(n)} навчання загалом`,
+      xp: (n: number) => `Набери ${n.toLocaleString('uk-UA')} XP загалом`,
+      bestDay: (n: number) => `Набери ${n} XP за один день`,
+      allRounder: (n: number) =>
+        `Спробуй ${n} ${plural(n, 'розділ', 'різні розділи', 'різних розділів')} застосунку`,
+      wordsAdded: (n: number) => `Додай ${n} ${words(n)} до словника`,
+      reviews: (n: number) =>
+        `Дай ${n.toLocaleString('uk-UA')} ${plural(n, 'відповідь', 'відповіді', 'відповідей')} у повтореннях`,
+      grammar: (n: number) => `Опрацюй ${n} ${plural(n, 'урок', 'уроки', 'уроків')} граматики`,
+      quizzes: (n: number) => `Пройди ${n} ${plural(n, 'тест', 'тести', 'тестів')}`,
+      perfectQuiz: (n: number) => `Отримай 100 % у ${n} ${plural(n, 'тесті', 'тестах', 'тестах')}`,
+      itEnglish: (n: number) =>
+        `Виконай ${n} ${plural(n, 'вправу', 'вправи', 'вправ')} з IT English`,
+      reading: (n: number) =>
+        `Дочитай ${n} ${plural(n, 'текст', 'тексти', 'текстів')} у читанні чи бібліотеці`,
+      listening: (n: number) => `Прослухай ${n} ${plural(n, 'епізод', 'епізоди', 'епізодів')}`,
+      speaking: (n: number) => `Збережи ${n} ${plural(n, 'запис', 'записи', 'записів')} мовлення`,
+      writing: (n: number) => `Заверши ${n} ${plural(n, 'текст', 'тексти', 'текстів')} у письмі`,
+    },
+    level: (n: number) => `Рівень ${n}`,
+    levelOf: (n: number, total: number) => `Рівень ${n} з ${total}`,
+    levelsLabel: (earned: number, total: number) => `Здобуто ${earned} з ${total} рівнів`,
+    progress: (value: number, target: number, locale: string) =>
+      `${value.toLocaleString(locale)} з ${target.toLocaleString(locale)}`,
+    progressLabel: (name: string) => `Прогрес до наступного рівня: ${name}`,
+    earnedOn: (level: number, date: string) => `Рівень ${level} здобуто ${date}`,
+    completeOn: (date: string) => `Усі рівні здобуто. Останній — ${date}.`,
+    isNew: 'Нове',
+    seeAll: 'Усі досягнення',
+    dashboardNew: (name: string, level: number) => `Нове: ${name}, рівень ${level}`,
+    dashboardNext: (name: string) => `Далі: ${name}`,
   },
 
   library: {

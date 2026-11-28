@@ -13,8 +13,18 @@ MVP = phases 0–4: after phase 4 EnglishOS is usable every day on desktop and p
 | 6 | Quizzes (custom, mistakes tracking) + Statistics (Recharts) | ✅ Done |
 | 7 | Reading (tap word → add to vocabulary) + IT English (terms, questions, interview prep) | ✅ Done |
 | 8 | Writing (drafts, versions), Speaking (MediaRecorder), Listening (player + transcript) | ✅ Done |
-| 9 | Study planner, personal library, subtle gamification (achievements) | ⏳ Next |
-| 10 | Optional AI features behind a backend proxy | |
+| 9 | Study planner, personal library, subtle gamification (achievements) | ✅ Done |
+| 10 | Optional AI features behind a backend proxy | ⏳ Next |
+
+## Done in phase 9 (part 3: achievements)
+- 15 achievements with three levels each (45 in total) for habit, vocabulary, practice and
+  skills: streaks, study days, XP, best day, areas tried, words, reviews, lessons, quizzes,
+  perfect quizzes, IT English, texts, episodes, recordings and finished writing
+- Derived, never stored: pure formulas over the activity log (plus 100% quizzes), with the
+  date each level was earned; changing a target re-evaluates all past progress
+- The page opens with what is new since your last visit (or the latest level) and the
+  achievements closest to their next level; every row links to where you earn it
+- A quiet line on the dashboard: a new level, or the next one with its progress
 
 ## Done in phase 9 (part 2: personal library)
 - Save your own texts and links (database v9 `library`, in backups): paste text or import a

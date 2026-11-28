@@ -34,6 +34,8 @@ export interface Settings {
   studyDays: Weekday[]
   studyMinutes: number
   studyFocus: PlanArea[]
+  /** When the achievements page was last opened: levels earned later are marked as new. */
+  achievementsSeenAt: number
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -51,6 +53,7 @@ export const DEFAULT_SETTINGS: Settings = {
   studyDays: [1, 2, 3, 4, 5],
   studyMinutes: 20,
   studyFocus: [...PLAN_AREAS],
+  achievementsSeenAt: 0,
 }
 
 interface SettingsState extends Settings {
@@ -102,6 +105,7 @@ const SETTINGS_GUARDS: { [K in keyof Settings]: (v: unknown) => v is Settings[K]
   studyDays: (v): v is Weekday[] => isSetOf(WEEKDAYS, v),
   studyMinutes: (v): v is number => isOneOf(PLAN_MINUTES, v),
   studyFocus: (v): v is PlanArea[] => isSetOf(PLAN_AREAS, v),
+  achievementsSeenAt: isInt(0, Number.MAX_SAFE_INTEGER),
 }
 
 const SETTING_KEYS = Object.keys(SETTINGS_GUARDS).filter(
@@ -126,7 +130,9 @@ export const useSettings = create<SettingsState>()(
     (set) => ({
       ...DEFAULT_SETTINGS,
       update: (patch) => set(patch),
-      reset: () => set(DEFAULT_SETTINGS),
+      // Resetting preferences doesn't mark every earned achievement as new again.
+      reset: () =>
+        set((st) => ({ ...DEFAULT_SETTINGS, achievementsSeenAt: st.achievementsSeenAt })),
     }),
     {
       name: 'englishos:settings',

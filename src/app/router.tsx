@@ -28,6 +28,7 @@ const EpisodePage = lazy(() => import('@/features/listening/EpisodePage'))
 const PlannerPage = lazy(() => import('@/features/planner/PlannerPage'))
 const LibraryPage = lazy(() => import('@/features/library/LibraryPage'))
 const LibraryItemPage = lazy(() => import('@/features/library/LibraryItemPage'))
+const AchievementsPage = lazy(() => import('@/features/achievements/AchievementsPage'))
 const StatisticsPage = lazy(() => import('@/features/statistics/StatisticsPage'))
 const ComingSoonPage = lazy(() => import('@/features/placeholder/ComingSoonPage'))
 const NotFoundPage = lazy(() => import('@/features/placeholder/NotFoundPage'))
@@ -37,6 +38,7 @@ const PAGES: Record<string, RouteObject['element']> = {
   '/': <DashboardPage />,
   '/planner': <PlannerPage />,
   '/statistics': <StatisticsPage />,
+  '/achievements': <AchievementsPage />,
   '/vocabulary': <VocabularyPage />,
   '/review': <ReviewPage />,
   '/grammar': <GrammarPage />,

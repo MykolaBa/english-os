@@ -30,7 +30,7 @@ No backend, no paid APIs, no API keys. Ask before adding any dependency.
   (grammar, reading, IT questions) lives in `src/content` as typed TS modules referenced by id.
   Seeded vocabulary is imported into the DB once, with stable `seed:*` ids and `source: 'seed'`.
 - **Schema changes**: never edit a released `db.version(n)`; add `version(n + 1)` + upgrade.
-  Current: v7 (v1 + `lessonProgress` v2 + `quizResults` v3 + `readingProgress` v4 +
+  Current: v9 (v1 + `lessonProgress` v2 + `quizResults` v3 + `readingProgress` v4 +
   `interviewAnswers` v5 + `writings` v6 + `recordings` v7 + `listeningProgress` v8 + `library` v9). New tables also go into the
   backup schema (with a `.default([])` so older backups still restore) — except
   `recordings`: audio Blobs stay on the device and the UI says so.
@@ -111,6 +111,9 @@ No backend, no paid APIs, no API keys. Ask before adding any dependency.
   Listen buttons in the runner.
 - Library: links are saved and rendered only through `safeUrl` (http/https), with
   `rel="noopener noreferrer"`; the reader is shared with graded reading (`ReaderSource`).
+- Achievements: `features/achievements/achievements.ts` — pure formulas over the activity
+  log (`achievements.test.ts`); never store achievement state. Only `achievementsSeenAt`
+  (settings) marks levels as new.
 - Exercises: use the shared engine (`lib/exercises`, `features/exercises/ExerciseRunner`) for
   any practice or quiz — don't build a second one. A "start practising" block is
   `PracticeSection` (same folder).
