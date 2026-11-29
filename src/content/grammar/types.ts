@@ -23,6 +23,21 @@ export interface Example {
   uk: string
 }
 
+/** One line of a cheat sheet: the rule in Ukrainian and a model sentence in English. */
+export interface CheatLine {
+  rule: string
+  example: string
+}
+
+/** An official reference the lesson follows (Cambridge "English Grammar Today"). */
+export interface Source {
+  title: string
+  url: string
+}
+
+/** All lesson sources point here: a test keeps them on the official reference. */
+export const SOURCE_BASE = 'https://dictionary.cambridge.org/grammar/british-grammar/'
+
 /**
  * One grammar lesson. Explanations are Ukrainian (the learner is A2–B1), the language
  * itself is English. Add a lesson: create a file in `lessons/`, then list it in `index.ts`.
@@ -46,5 +61,9 @@ export interface GrammarLesson {
   mistakes: { wrong: string; right: string; why: string }[]
   /** Comparison with a similar structure or a tricky detail. */
   comparison?: { title: string; text: string; examples: Example[] }
+  /** The lesson in 3–6 lines, for a quick reminder before practice or a review later. */
+  cheatSheet: CheatLine[]
+  /** Official explanations to read further. Content here is original; these are references. */
+  sources: Source[]
   exercises: Exercise[]
 }

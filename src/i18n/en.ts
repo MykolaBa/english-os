@@ -522,6 +522,18 @@ export const en = {
       next: 'Next lesson',
       notFoundTitle: 'Lesson not found',
       notFoundText: 'It may have been renamed or removed.',
+      cheatSheet: 'Cheat sheet',
+      sources: 'Official explanation',
+      sourcesText:
+        'This lesson follows Cambridge English Grammar Today. Read the original explanation for more examples:',
+      opensInNewTab: '(opens in a new tab)',
+    },
+    cheatSheets: {
+      title: 'Grammar cheat sheets',
+      subtitle: 'Every lesson in a few lines, for a quick reminder before you speak or write.',
+      open: 'All cheat sheets',
+      openLesson: (title: string) => `Open the lesson: ${title}`,
+      back: 'Grammar',
     },
   },
 

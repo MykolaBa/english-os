@@ -9,7 +9,7 @@ MVP = phases 0–4: after phase 4 EnglishOS is usable every day on desktop and p
 | 2 | Vocabulary: CRUD, search/filter/sort, collections, favorites, word detail page, ~100 seeded words, pronunciation (speechSynthesis) + Ukrainian interface | ✅ Done |
 | 3 | Review: SRS algorithm (SM-2-lite, tested), flashcard session (Again/Hard/Good/Easy), typing mode, review logs, XP | ✅ Done |
 | 4 | Dashboard polish, JSON backup/restore, CSV/JSON vocabulary import/export (zod-validated), deploy as PWA | ✅ Done — live at https://english-os-henna.vercel.app |
-| 5 | Grammar lessons A2/B1 (content as code) + shared exercise engine | ✅ Done (6 lessons; more to add) |
+| 5 | Grammar lessons A2/B1 (content as code) + shared exercise engine | ✅ Done (19 lessons A2–B2 with cheat sheets and official references) |
 | 6 | Quizzes (custom, mistakes tracking) + Statistics (Recharts) | ✅ Done |
 | 7 | Reading (tap word → add to vocabulary) + IT English (terms, questions, interview prep) | ✅ Done |
 | 8 | Writing (drafts, versions), Speaking (MediaRecorder), Listening (player + transcript) | ✅ Done |

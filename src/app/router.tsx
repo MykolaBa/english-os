@@ -11,6 +11,7 @@ const WordDetailPage = lazy(() => import('@/features/vocabulary/WordDetailPage')
 const ReviewPage = lazy(() => import('@/features/review/ReviewPage'))
 const GrammarPage = lazy(() => import('@/features/grammar/GrammarPage'))
 const LessonPage = lazy(() => import('@/features/grammar/LessonPage'))
+const CheatSheetsPage = lazy(() => import('@/features/grammar/CheatSheetsPage'))
 const QuizzesPage = lazy(() => import('@/features/quizzes/QuizzesPage'))
 const ReadingPage = lazy(() => import('@/features/reading/ReadingPage'))
 const ReadingTextPage = lazy(() => import('@/features/reading/ReadingTextPage'))
@@ -63,6 +64,7 @@ export const router = createBrowserRouter([
     children: [
       ...moduleRoutes,
       { path: '/vocabulary/:wordId', element: <WordDetailPage /> },
+      { path: '/grammar/cheatsheet', element: <CheatSheetsPage /> },
       { path: '/grammar/:lessonId', element: <LessonPage /> },
       { path: '/reading/:textId', element: <ReadingTextPage /> },
       { path: '/it-english/phrases/:setId', element: <PhraseSetPage /> },

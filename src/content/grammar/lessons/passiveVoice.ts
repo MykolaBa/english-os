@@ -44,6 +44,16 @@ export const passiveVoice: GrammarLesson = {
       { en: 'Somebody fixed the bug. → The bug was fixed.', uk: 'Хтось виправив баг. → Баг виправили.' },
     ],
   },
+  cheatSheet: [
+    { rule: 'Пасив: be у потрібному часі + V3. Важливо, що сталося, а не хто зробив.', example: 'The bug was fixed yesterday.' },
+    { rule: 'Хто виконав — через by, лише якщо це важливо.', example: 'The library was created by Meta.' },
+    { rule: 'Час показує be: is made, was made, has been made, will be made.', example: 'The new version has been released.' },
+    { rule: 'Модальні дієслова: modal + be + V3.', example: 'The form must be signed.' },
+  ],
+  sources: [
+    { title: 'Passive voice', url: 'https://dictionary.cambridge.org/grammar/british-grammar/passive-voice' },
+    { title: 'Passive: forms', url: 'https://dictionary.cambridge.org/grammar/british-grammar/passive-forms' },
+  ],
   exercises: [
     { id: 'pv-1', type: 'gap', prompt: 'The tests ___ (run) automatically on every push.', answers: ['are run'], explanation: 'Регулярний процес: are + run (третя форма run).' },
     { id: 'pv-2', type: 'gap', prompt: 'This bridge ___ (build) in 1930.', answers: ['was built'], explanation: 'Минуле: was + built.' },

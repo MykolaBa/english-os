@@ -4,7 +4,9 @@ import { useParams } from 'react-router'
 import { BackLink, Badge, Button, ButtonLink, NotFoundCard } from '@/components/ui'
 import { GRAMMAR_LESSONS, getLesson } from '@/content/grammar'
 import { useT } from '@/i18n'
+import { CheatSheet } from './components/CheatSheet'
 import { LessonSections } from './components/LessonSections'
+import { LessonSources } from './components/LessonSources'
 import { LessonStatus } from './components/LessonStatus'
 import { PracticePanel } from './components/PracticePanel'
 import { useProgress } from './hooks'
@@ -75,7 +77,13 @@ export default function LessonPage() {
         </div>
       </header>
 
+      <details className={styles.cheat} open>
+        <summary>{l.cheatSheet}</summary>
+        <CheatSheet lines={lesson.cheatSheet} />
+      </details>
+
       <LessonSections lesson={lesson} />
+      <LessonSources sources={lesson.sources} />
       <PracticePanel lesson={lesson} progress={progress ?? null} />
 
       {next && (

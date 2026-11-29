@@ -1,7 +1,16 @@
 import { useDeferredValue, useMemo, useState } from 'react'
-import { Bookmark, Search, SearchX } from 'lucide-react'
+import { Bookmark, NotebookText, Search, SearchX } from 'lucide-react'
 import { Link } from 'react-router'
-import { Button, Card, Chip, EmptyState, PageHeader, Select, Skeleton } from '@/components/ui'
+import {
+  Button,
+  ButtonLink,
+  Card,
+  Chip,
+  EmptyState,
+  PageHeader,
+  Select,
+  Skeleton,
+} from '@/components/ui'
 import { GRAMMAR_CATEGORIES, GRAMMAR_LESSONS, type GrammarCategory } from '@/content/grammar'
 import { useT } from '@/i18n'
 import { CEFR_LEVELS, type CefrLevel } from '@/lib/db/types'
@@ -49,7 +58,15 @@ export default function GrammarPage() {
 
   return (
     <>
-      <PageHeader title={g.title} description={g.subtitle(completed, GRAMMAR_LESSONS.length)} />
+      <PageHeader
+        title={g.title}
+        description={g.subtitle(completed, GRAMMAR_LESSONS.length)}
+        actions={
+          <ButtonLink to="/grammar/cheatsheet" variant="secondary" icon={<NotebookText />}>
+            {g.cheatSheets.open}
+          </ButtonLink>
+        }
+      />
 
       <div className={styles.toolbar}>
         <label className={styles.search}>

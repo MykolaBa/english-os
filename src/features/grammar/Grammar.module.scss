@@ -360,3 +360,104 @@
 .next {
   margin-top: var(--space-6);
 }
+
+// ---------- Cheat sheet ----------
+.cheat {
+  margin-top: var(--space-6);
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+
+  summary {
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    @include focus-ring;
+  }
+
+  &[open] summary {
+    margin-bottom: var(--space-3);
+  }
+}
+
+.cheatList {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: var(--space-3) 0;
+  }
+
+  li + li {
+    border-top: 1px solid var(--border);
+  }
+}
+
+.cheatRule {
+  line-height: 1.5;
+}
+
+.cheatExample {
+  margin-top: 2px;
+  font-family: var(--font-serif);
+  color: var(--text-muted);
+}
+
+.cheatLevel {
+  margin-top: var(--space-6);
+}
+
+.cheatCard {
+  padding: var(--space-4) var(--space-5);
+  @include card-surface;
+
+  & + & {
+    margin-top: var(--space-3);
+  }
+
+  h3 {
+    margin-bottom: var(--space-1);
+  }
+}
+
+.cheatTitle {
+  font-family: var(--font-serif);
+  font-size: var(--text-lg);
+  color: inherit;
+  border-radius: var(--radius-sm);
+  @include focus-ring;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+// ---------- Official sources ----------
+.sources {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sourceLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--accent);
+  border-radius: var(--radius-sm);
+  @include focus-ring;
+
+  svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

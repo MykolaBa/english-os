@@ -45,6 +45,16 @@ export const presentPerfect: GrammarLesson = {
       { en: 'I’ve known her since school.', uk: 'Я знаю її ще зі школи.' },
     ],
   },
+  cheatSheet: [
+    { rule: 'have/has + V3: результат зараз, досвід, дія без конкретного часу.', example: 'I’ve already pushed the fix.' },
+    { rule: 'For — тривалість, since — точка початку.', example: 'I’ve worked here for two years / since 2024.' },
+    { rule: 'Ever, never, already, yet, just — типові слова-підказки.', example: 'Have you ever used Docker? Not yet.' },
+    { rule: 'Конкретний час у минулому (yesterday, ago, in 2020) → Past Simple, не Present Perfect.', example: 'I saw that film yesterday. (not I’ve seen … yesterday)' },
+  ],
+  sources: [
+    { title: 'Present perfect simple (I have worked)', url: 'https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-simple-i-have-worked' },
+    { title: 'Past simple or present perfect?', url: 'https://dictionary.cambridge.org/grammar/british-grammar/past-simple-or-present-perfect' },
+  ],
   exercises: [
     { id: 'pp-1', type: 'choice', prompt: 'I ___ this film three times.', options: ['saw', 'have seen', 'have saw'], answer: 1, explanation: 'Досвід без конкретного часу: have + seen (третя форма).' },
     { id: 'pp-2', type: 'choice', prompt: 'We ___ the release last Monday.', options: ['have shipped', 'shipped', 'has shipped'], answer: 1, explanation: 'Last Monday — конкретний час, тому Past Simple.' },

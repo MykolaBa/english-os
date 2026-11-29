@@ -43,6 +43,15 @@ export const pastSimple: GrammarLesson = {
       { en: 'I needed help, so I called a colleague.', uk: 'Мені потрібна була допомога, тож я зателефонував колезі.' },
     ],
   },
+  cheatSheet: [
+    { rule: 'Закінчена дія в минулому з відомим часом: V-ed або друга форма неправильного дієслова.', example: 'We released the app last week.' },
+    { rule: 'Питання й заперечення — через did, а дієслово в початковій формі.', example: 'Did you see the email? I didn’t see it.' },
+    { rule: 'Неправильні дієслова треба вчити: go → went, see → saw, write → wrote.', example: 'She wrote the docs yesterday.' },
+    { rule: 'Підказки: yesterday, ago, last week, in 2020, when…', example: 'I started this job two years ago.' },
+  ],
+  sources: [
+    { title: 'Past simple (I worked)', url: 'https://dictionary.cambridge.org/grammar/british-grammar/past-simple-i-worked' },
+  ],
   exercises: [
     { id: 'ps-1', type: 'gap', prompt: 'We ___ (finish) the project last Friday.', answers: ['finished'], explanation: 'Правильне дієслово: finish + -ed.' },
     { id: 'ps-2', type: 'gap', prompt: 'She ___ (write) the documentation yesterday.', answers: ['wrote'], explanation: 'Write — неправильне дієслово: write → wrote.' },

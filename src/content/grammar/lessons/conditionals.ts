@@ -42,6 +42,16 @@ export const conditionals: GrammarLesson = {
       { en: 'If I got a job at Google, I’d move to California.', uk: 'Якби я отримав роботу в Google, я б переїхав до Каліфорнії. (мрія)' },
     ],
   },
+  cheatSheet: [
+    { rule: 'First: реальна умова — If + Present Simple, will + V.', example: 'If the tests pass, we’ll deploy.' },
+    { rule: 'Second: уявна умова — If + Past Simple, would + V.', example: 'If I had more time, I’d learn Rust.' },
+    { rule: 'Після if не ставимо will чи would.', example: 'If you need help, ask me. (not If you will need)' },
+    { rule: 'Порада: If I were you, I’d…', example: 'If I were you, I’d take the offer.' },
+  ],
+  sources: [
+    { title: 'Conditionals: if', url: 'https://dictionary.cambridge.org/grammar/british-grammar/conditionals-if' },
+    { title: 'Conditionals and wishes', url: 'https://dictionary.cambridge.org/grammar/british-grammar/conditionals' },
+  ],
   exercises: [
     { id: 'cond-1', type: 'gap', prompt: 'If you ___ (press) this button, the app will restart.', answers: ['press'], explanation: 'First Conditional: після if — Present Simple.' },
     { id: 'cond-2', type: 'choice', prompt: 'If I ___ rich, I would travel the world.', options: ['am', 'were', 'will be'], answer: 1, explanation: 'Уявна ситуація: if + were (або was у розмовній мові), would + V.' },

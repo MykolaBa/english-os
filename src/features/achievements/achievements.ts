@@ -191,7 +191,7 @@ export const ACHIEVEMENTS = [
   {
     id: 'grammar',
     group: 'practice',
-    tiers: [1, 3, 6],
+    tiers: [1, 5, 15],
     to: '/grammar',
     metric: (f) => distinctRefs(f.events, 'grammar_lesson'),
   },

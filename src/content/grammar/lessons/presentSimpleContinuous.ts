@@ -50,6 +50,16 @@ export const presentSimpleContinuous: GrammarLesson = {
       { en: 'I usually work in the office, but this week I’m working from home.', uk: 'Зазвичай я працюю в офісі, але цього тижня працюю з дому.' },
     ],
   },
+  cheatSheet: [
+    { rule: 'Present Simple — звички, факти, розклад: V / V+s (he, she, it).', example: 'She works from home on Fridays.' },
+    { rule: 'Present Continuous — дія зараз або тимчасова ситуація: am/is/are + V-ing.', example: 'I’m fixing a bug right now.' },
+    { rule: 'Питання й заперечення в Present Simple — через do/does, а дієслово без -s.', example: 'Does he use TypeScript? He doesn’t like Java.' },
+    { rule: 'Дієслова стану (know, like, want, need, believe) зазвичай не мають -ing.', example: 'I know the answer. (not I’m knowing)' },
+    { rule: 'Підказки: always, usually, every day → Simple; now, at the moment, this week → Continuous.', example: 'We usually deploy on Monday, but this week we’re deploying on Friday.' },
+  ],
+  sources: [
+    { title: 'Present simple or present continuous?', url: 'https://dictionary.cambridge.org/grammar/british-grammar/present-simple-or-present-continuous' },
+  ],
   exercises: [
     { id: 'psc-1', type: 'gap', prompt: 'She ___ (work) from home on Mondays.', answers: ['works'], explanation: 'Регулярна дія і підмет she, тому works.' },
     { id: 'psc-2', type: 'gap', prompt: 'Please be quiet. I ___ (talk) to a client.', answers: ['am talking'], explanation: 'Дія відбувається саме зараз: am talking.' },

@@ -43,6 +43,16 @@ export const willGoingTo: GrammarLesson = {
       { en: 'I’m going to write the tests tomorrow. It’s in my plan.', uk: 'Я збираюся написати тести завтра. Це є в моєму плані.' },
     ],
   },
+  cheatSheet: [
+    { rule: 'Will — рішення в момент мовлення, обіцянка, прогноз-думка.', example: 'I’ll check it now. I think it will work.' },
+    { rule: 'Going to — план, вирішений заздалегідь.', example: 'We’re going to migrate to React 19 next month.' },
+    { rule: 'Going to — прогноз на основі того, що бачимо зараз.', example: 'Look at the build log: it’s going to fail.' },
+    { rule: 'Present Continuous — домовленість з часом і місцем.', example: 'I’m meeting the client at 3 pm.' },
+  ],
+  sources: [
+    { title: 'Future: will and shall', url: 'https://dictionary.cambridge.org/grammar/british-grammar/future-will-and-shall' },
+    { title: 'Future: be going to', url: 'https://dictionary.cambridge.org/grammar/british-grammar/future-be-going-to-i-am-going-to-work' },
+  ],
   exercises: [
     { id: 'fut-1', type: 'choice', prompt: '“I’m cold.” “I ___ close the window.”', options: ['will', 'am going to', 'going to'], answer: 0, explanation: 'Рішення в момент розмови, тому will.' },
     { id: 'fut-2', type: 'choice', prompt: 'We’ve already booked the tickets. We ___ visit Lviv in May.', options: ['will', 'are going to', 'go to'], answer: 1, explanation: 'План уже існує (квитки куплені), тому going to.' },

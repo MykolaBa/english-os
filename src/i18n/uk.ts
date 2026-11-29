@@ -527,8 +527,20 @@ export const uk: Dictionary = {
       bookmark: 'Додати в закладки',
       unbookmark: 'Прибрати із закладок',
       next: 'Наступний урок',
+      cheatSheet: 'Шпаргалка',
+      sources: 'Офіційне пояснення',
+      sourcesText:
+        'Урок спирається на Cambridge English Grammar Today. Більше прикладів — в оригінальному поясненні:',
+      opensInNewTab: '(відкриється в новій вкладці)',
       notFoundTitle: 'Урок не знайдено',
       notFoundText: 'Можливо, його перейменували або видалили.',
+    },
+    cheatSheets: {
+      title: 'Шпаргалки з граматики',
+      subtitle: 'Кожен урок у кількох рядках — щоб швидко згадати перед розмовою чи листом.',
+      open: 'Усі шпаргалки',
+      openLesson: (title: string) => `Відкрити урок: ${title}`,
+      back: 'Граматика',
     },
   },
 

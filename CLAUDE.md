@@ -93,7 +93,10 @@ No backend, no paid APIs, no API keys. Ask before adding any dependency.
 - `src/content` is excluded from Prettier: keep content compact (one entry per line).
 - Grammar lessons: one file per lesson in `src/content/grammar/lessons/`, listed in
   `content/grammar/index.ts`. Lesson and exercise ids are stable (saved progress uses them).
-  `grammar.test.ts` must pass: every accepted answer checks as correct.
+  `grammar.test.ts` must pass: every accepted answer checks as correct. Every lesson has a
+  `cheatSheet` (3–6 lines, English examples only) and `sources` — links to Cambridge
+  "English Grammar Today" (the official reference the lesson follows; content is our own,
+  never copied). All cheat sheets are also on `/grammar/cheatsheet`.
 - Reading texts: one file per text in `src/content/reading/texts/`, listed in
   `content/reading/index.ts`; text and question ids are stable. `reading.test.ts` must pass:
   every glossary `form` (or `term`) really appears in its text.
