@@ -85,6 +85,35 @@ describe('seedStarterVocabulary', () => {
     expect(await db.words.get(seedWordId('deploy'))).toBeUndefined()
   })
 
+  it('introduces A1 words first on a fresh install', async () => {
+    await seedStarterVocabulary(1_000_000)
+    const newest = await db.words.orderBy('createdAt').reverse().limit(20).toArray()
+    expect(newest.every((w) => w.level === 'A1')).toBe(true)
+    // Topics take turns: the first few words come from different collections.
+    expect(new Set(newest.slice(0, 5).map((w) => w.collectionIds[0])).size).toBe(5)
+  })
+
+  it('updates an older starter set without touching the user’s words or deleted ones', async () => {
+    // A v1 user: one starter word kept, one deleted, and their own word added later.
+    const keptId = seedWordId('deploy')
+    const deletedId = seedWordId('bug')
+    await seedStarterVocabulary(5_000)
+    await db.words.where('id').noneOf([keptId]).delete()
+    await db.meta.bulkPut([
+      { key: 'seed.vocabulary.version', value: 1 },
+      { key: 'seed.vocabulary.ids', value: [keptId, deletedId] },
+    ])
+    const mine = await addWord({ ...EMPTY_DRAFT, term: 'rubber duck', translation: 'гумова качка' })
+
+    const added = await seedStarterVocabulary(mine.createdAt + 10_000)
+    expect(added).toBe(STARTER_COUNT - 2)
+    expect(await db.words.get(deletedId)).toBeUndefined()
+    // Shipped words go behind the user’s own in "newest first" order.
+    const newest = await db.words.orderBy('createdAt').reverse().first()
+    expect(newest?.id).toBe(mine.id)
+    expect(await db.collections.count()).toBe(STARTER_COLLECTIONS.length)
+  })
+
   it('has unique ids and complete translations', () => {
     const entries = Object.values(STARTER_WORDS).flat()
     expect(new Set(entries.map(([term]) => seedWordId(term))).size).toBe(entries.length)

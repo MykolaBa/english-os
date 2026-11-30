@@ -236,6 +236,7 @@ export const uk: Dictionary = {
     },
     results: (shown: number, total: number) =>
       shown === total ? `${total} ${words(total)}` : `${shown} з ${total} ${words(total)}`,
+    showMore: (n: number, left: number) => `Показати ще ${n} (залишилося ${left})`,
     emptyTitle: 'Словник порожній',
     emptyText:
       'Додавай слова, які зустрічаєш на роботі, у відео чи статтях. Короткий особистий список кращий за довгі переліки.',

@@ -32,10 +32,14 @@ export async function seedStarterVocabulary(now = Date.now()): Promise<number> {
 
     const storedIds = (await db.meta.get(META_IDS))?.value
     const seenIds = new Set(isStringArray(storedIds) ? storedIds : [])
-    const { collections, words } = buildStarterData(now)
+    const existing = await db.words.toArray()
+    // An update for someone who already has words: new starter words go *behind* them in
+    // "newest first" order, so 1900 shipped words never push aside words the user added.
+    const oldest = existing.reduce((min, w) => Math.min(min, w.createdAt), now + 1)
+    const { collections, words } = buildStarterData(Math.min(now, oldest - 1))
 
     const newCollections = collections.filter((c) => !seenIds.has(c.id))
-    const existingTerms = new Set((await db.words.toArray()).map((w) => normalizeTerm(w.term)))
+    const existingTerms = new Set(existing.map((w) => normalizeTerm(w.term)))
     const newWords = words.filter(
       (w) => !seenIds.has(w.id) && !existingTerms.has(normalizeTerm(w.term)),
     )

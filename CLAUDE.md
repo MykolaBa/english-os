@@ -29,6 +29,10 @@ No backend, no paid APIs, no API keys. Ask before adding any dependency.
 - **Data**: only *user data* goes to IndexedDB (`src/lib/db`). Static learning content
   (grammar, reading, IT questions) lives in `src/content` as typed TS modules referenced by id.
   Seeded vocabulary is imported into the DB once, with stable `seed:*` ids and `source: 'seed'`.
+  Starter words live in `src/content/vocabulary/words/<collection>.ts` (2000 in total, one
+  collection each); `vocabulary.test.ts` must pass (no term repeats, even loosely). Adding
+  words: bump `STARTER_VOCABULARY_VERSION` — existing users get only the new ones, behind
+  their own words. Seeds are introduced A1 first with topics taking turns (`learningOrder.ts`).
 - **Schema changes**: never edit a released `db.version(n)`; add `version(n + 1)` + upgrade.
   Current: v9 (v1 + `lessonProgress` v2 + `quizResults` v3 + `readingProgress` v4 +
   `interviewAnswers` v5 + `writings` v6 + `recordings` v7 + `listeningProgress` v8 + `library` v9). New tables also go into the

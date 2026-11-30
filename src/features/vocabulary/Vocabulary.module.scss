@@ -117,6 +117,12 @@
 
 // ---------- Entry list ----------
 // A dictionary is a list of entries, not a wall of cards: one surface, rows divided by rules.
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-4);
+}
+
 .list {
   @include card-surface;
   list-style: none;
@@ -287,6 +293,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+}
+
+// 26 starter collections would make a wall of chips in the word dialog: show about four
+// rows and scroll the rest (padding leaves room for the focus ring).
+.chipPicker {
+  max-height: 11rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1);
+  margin: calc(-1 * var(--space-1));
 }
 
 .more {

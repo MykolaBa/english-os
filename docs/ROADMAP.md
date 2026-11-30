@@ -6,7 +6,7 @@ MVP = phases 0–4: after phase 4 EnglishOS is usable every day on desktop and p
 |---|---|---|
 | 0 | Project setup: Vite, strict TS, lint, Prettier, Vitest, PWA, git, CLAUDE.md | ✅ Done |
 | 1 | Foundation: design tokens, themes, layout (sidebar / bottom nav / drawer), UI kit, DB schema, activity log, dashboard on live data, settings | ✅ Done |
-| 2 | Vocabulary: CRUD, search/filter/sort, collections, favorites, word detail page, ~100 seeded words, pronunciation (speechSynthesis) + Ukrainian interface | ✅ Done |
+| 2 | Vocabulary: CRUD, search/filter/sort, collections, favorites, word detail page, 2000 seeded words in 24 topics, pronunciation (speechSynthesis) + Ukrainian interface | ✅ Done |
 | 3 | Review: SRS algorithm (SM-2-lite, tested), flashcard session (Again/Hard/Good/Easy), typing mode, review logs, XP | ✅ Done |
 | 4 | Dashboard polish, JSON backup/restore, CSV/JSON vocabulary import/export (zod-validated), deploy as PWA | ✅ Done — live at https://english-os-henna.vercel.app |
 | 5 | Grammar lessons A2/B1 (content as code) + shared exercise engine | ✅ Done (19 lessons A2–B2 with cheat sheets and official references) |
@@ -15,6 +15,14 @@ MVP = phases 0–4: after phase 4 EnglishOS is usable every day on desktop and p
 | 8 | Writing (drafts, versions), Speaking (MediaRecorder), Listening (player + transcript) | ✅ Done (10 episodes A2–B2) |
 | 9 | Study planner, personal library, subtle gamification (achievements) | ✅ Done |
 | 10 | Optional AI features behind a backend proxy | ⏳ Next |
+
+## Starter vocabulary: 2000 words
+- 2000 words, phrasal verbs, collocations, linking words and idioms (A1–C1) in 24 topic
+  collections, each with IPA, part of speech, a Ukrainian translation, an English definition
+  and an example with its translation; `vocabulary.test.ts` checks that no term repeats
+- New words are introduced from A1 up, with topics taking turns (`learningOrder.ts`);
+  existing users get only the new words, queued behind the words they added themselves
+- The dictionary shows 100 words at a time ("Show 100 more") to stay fast on a phone
 
 ## More reading and listening content
 - Six new texts (12 in total): a new neighbourhood, working from home, a cancelled flight,

@@ -233,6 +233,7 @@ export const en = {
     },
     results: (shown: number, total: number) =>
       shown === total ? `${total} ${plural(total, 'word', 'words')}` : `${shown} of ${total} words`,
+    showMore: (n: number, left: number) => `Show ${n} more (${left} left)`,
     emptyTitle: 'Your dictionary is empty',
     emptyText:
       'Add words you meet at work, in videos or in articles. Short and personal beats long lists.',

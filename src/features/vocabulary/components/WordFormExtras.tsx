@@ -3,6 +3,7 @@ import { useT } from '@/i18n'
 import type { Collection } from '@/lib/db/types'
 import { TEXT_MAX, type WordDraft } from '../model'
 import { CollectionIcon } from './CollectionIcon'
+import { cx } from '@/lib/cx'
 import styles from '../Vocabulary.module.scss'
 
 interface Props {
@@ -32,7 +33,7 @@ export function WordFormExtras({ draft, set, collections, onToggleCollection }: 
       {collections.length > 0 && (
         <fieldset className={styles.fieldset}>
           <legend>{f.collections}</legend>
-          <div className={styles.chipWrap}>
+          <div className={cx(styles.chipWrap, styles.chipPicker)}>
             {collections.map((c) => (
               <Chip
                 key={c.id}

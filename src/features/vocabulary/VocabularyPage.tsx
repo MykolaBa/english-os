@@ -9,8 +9,8 @@ import { CollectionFormDialog } from './components/CollectionFormDialog'
 import { ExportDialog } from './components/ExportDialog'
 import { ImportDialog } from './components/ImportDialog'
 import { VocabularyToolbar } from './components/VocabularyToolbar'
-import { WordEntry } from './components/WordEntry'
 import { WordFormDialog } from './components/WordFormDialog'
+import { WordList } from './components/WordList'
 import { filterWords, sortWords } from './filters'
 import { useCollections, useWords } from './hooks'
 import { useWordFilters } from './useWordFilters'
@@ -137,11 +137,10 @@ export default function VocabularyPage() {
               />
             </Card>
           ) : (
-            <ul className={styles.list}>
-              {visible.map((word) => (
-                <WordEntry key={word.id} word={word} />
-              ))}
-            </ul>
+            <WordList
+              key={[query, collectionId, status, level, favoritesOnly, sort].join('|')}
+              words={visible}
+            />
           )}
         </>
       )}
