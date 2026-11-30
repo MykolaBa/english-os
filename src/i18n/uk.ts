@@ -42,6 +42,18 @@ export const uk: Dictionary = {
     justNow: 'щойно',
   },
 
+  filters: {
+    level: 'Рівень',
+    allLevels: 'Усі рівні',
+    topic: 'Тема',
+    allTopics: 'Усі теми',
+    todoOnly: 'Ще не пройдені',
+    shown: (shown: number, total: number) => `Показано ${shown} з ${total}`,
+    noResultsTitle: 'Нічого не знайдено',
+    noResultsText: 'Спробуйте інший рівень чи тему або скиньте фільтри.',
+    clear: 'Скинути фільтри',
+  },
+
   errors: {
     title: 'Щось пішло не так',
     description: 'Сталася неочікувана помилка. Ваші дані в безпеці.',

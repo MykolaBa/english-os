@@ -36,6 +36,18 @@ export const en = {
     justNow: 'just now',
   },
 
+  filters: {
+    level: 'Level',
+    allLevels: 'All levels',
+    topic: 'Topic',
+    allTopics: 'All topics',
+    todoOnly: 'Not done yet',
+    shown: (shown: number, total: number) => `Showing ${shown} of ${total}`,
+    noResultsTitle: 'Nothing matches',
+    noResultsText: 'Try another level or topic, or clear the filters.',
+    clear: 'Clear filters',
+  },
+
   errors: {
     title: 'Something went wrong',
     description: 'An unexpected error occurred. Your data is safe.',

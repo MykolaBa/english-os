@@ -11,10 +11,18 @@ MVP = phases 0–4: after phase 4 EnglishOS is usable every day on desktop and p
 | 4 | Dashboard polish, JSON backup/restore, CSV/JSON vocabulary import/export (zod-validated), deploy as PWA | ✅ Done — live at https://english-os-henna.vercel.app |
 | 5 | Grammar lessons A2/B1 (content as code) + shared exercise engine | ✅ Done (19 lessons A2–B2 with cheat sheets and official references) |
 | 6 | Quizzes (custom, mistakes tracking) + Statistics (Recharts) | ✅ Done |
-| 7 | Reading (tap word → add to vocabulary) + IT English (terms, questions, interview prep) | ✅ Done |
-| 8 | Writing (drafts, versions), Speaking (MediaRecorder), Listening (player + transcript) | ✅ Done |
+| 7 | Reading (tap word → add to vocabulary) + IT English (terms, questions, interview prep) | ✅ Done (12 texts A2–B2) |
+| 8 | Writing (drafts, versions), Speaking (MediaRecorder), Listening (player + transcript) | ✅ Done (10 episodes A2–B2) |
 | 9 | Study planner, personal library, subtle gamification (achievements) | ✅ Done |
 | 10 | Optional AI features behind a backend proxy | ⏳ Next |
+
+## More reading and listening content
+- Six new texts (12 in total): a new neighbourhood, working from home, a cancelled flight,
+  what an API is, feedback that helps, web accessibility
+- Five new episodes (10 in total): asking for directions, a hotel check-in, moving a
+  meeting, reporting a bug, an interview answer to "tell me about yourself"
+- Level, topic and "not done yet" filters on both lists (`GradedFilters`, pure logic in
+  `lib/graded`), kept in the URL so Back from a text restores them
 
 ## Done in phase 9 (part 3: achievements)
 - 15 achievements with three levels each (45 in total) for habit, vocabulary, practice and
