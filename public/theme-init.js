@@ -10,15 +10,3 @@ try {
   // Storage blocked or corrupt: the app falls back to the default theme.
 }
 
-// An installed app on Android already opens with the system splash (the icon on the
-// manifest's background colour). Showing our own launch screen after it would be a second
-// splash in a row, so it is skipped there.
-try {
-  var standalone =
-    window.matchMedia('(display-mode: standalone)').matches ||
-    window.matchMedia('(display-mode: fullscreen)').matches
-  if (standalone && /Android/i.test(navigator.userAgent))
-    document.documentElement.classList.add('no-splash')
-} catch {
-  // matchMedia unavailable: keep the launch screen.
-}

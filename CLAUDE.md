@@ -87,8 +87,8 @@ it checks the sync key (`SYNC_SECRET`) and stores the devices' gzip copy without
   stressed serif "ˈe" in ink on marker yellow (`--brand-marker` #F3D04A, `--brand-ink`) —
   the highlighter on a word worth learning. Not violet. Glyphs are Literata outlines, so the
   mark never depends on font loading. The launch screen highlights the headword "English"
-  once, then `app/splash.ts` removes it (immediately with reduced motion). An installed app
-  on Android skips it (`theme-init.js` adds `.no-splash`): the system splash already shows the icon.
+  once, then `app/splash.ts` removes it (immediately with reduced motion). It opens on the
+  icon (the same first frame as Android's system splash), which stretches into the marker.
 - Spend boldness in one place per screen; keep the rest quiet. Avoid generic tells:
   ALL-CAPS labels/eyebrows, `A · B · C` meta strings (write a sentence), `→` in buttons,
   rows of identical cards (prefer one surface with dividers, or a list), entrance animations
