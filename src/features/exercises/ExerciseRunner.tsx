@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Button, ProgressBar } from '@/components/ui'
+import { Button, LeaveGuard, ProgressBar } from '@/components/ui'
 import { useT } from '@/i18n'
 import {
   checkExercise,
@@ -103,8 +103,12 @@ export function ExerciseRunner({ exercises, passScore, onComplete, onClose }: Ex
     else if (canCheck) check()
   }
 
+  // Something answered and not finished yet: leaving would lose it, so ask first.
+  const inProgress = index > 0 || checked !== null
+
   return (
     <form ref={formRef} className={styles.runner} onSubmit={submit} aria-label={t.label}>
+      <LeaveGuard active={inProgress} />
       <div className={styles.runnerHeader}>
         <ProgressBar value={index / exercises.length} label={t.label} size="sm" />
         <span>{t.progress(index + 1, exercises.length)}</span>

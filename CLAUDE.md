@@ -139,6 +139,8 @@ it checks the sync key (`SYNC_SECRET`) and stores the devices' gzip copy without
 - Exercises: use the shared engine (`lib/exercises`, `features/exercises/ExerciseRunner`) for
   any practice or quiz — don't build a second one. A "start practising" block is
   `PracticeSection` (same folder).
+- A round that would be lost by leaving (exercises half done, a mock interview) renders
+  `LeaveGuard` from the UI kit while in progress: it asks before navigating away.
 - Detail pages: `BackLink` to the list, `NotFoundCard` (an `h1`) when the id doesn't exist.
 - Writes that earn XP put the change and `logActivity()` in one Dexie transaction (include
   `db.activity`), so progress is never saved without its XP or the other way round.

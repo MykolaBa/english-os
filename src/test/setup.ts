@@ -8,3 +8,13 @@ afterEach(() => cleanup())
 
 window.scrollTo = () => {}
 Element.prototype.scrollIntoView = () => {}
+
+// jsdom has <dialog> but not its modal API; the UI kit's Dialog opens with showModal().
+if (!HTMLDialogElement.prototype.showModal) {
+  HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
+    this.open = true
+  }
+  HTMLDialogElement.prototype.close = function (this: HTMLDialogElement) {
+    this.open = false
+  }
+}

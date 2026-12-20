@@ -48,6 +48,13 @@ export const en = {
     clear: 'Clear filters',
   },
 
+  leaveGuard: {
+    title: 'Leave this round?',
+    text: 'Your answers so far won’t be saved, and no XP will be counted.',
+    leave: 'Leave',
+    stay: 'Keep going',
+  },
+
   errors: {
     title: 'Something went wrong',
     description: 'An unexpected error occurred. Your data is safe.',

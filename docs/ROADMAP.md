@@ -16,6 +16,10 @@ MVP = phases 0–4: after phase 4 EnglishOS is usable every day on desktop and p
 | 9 | Study planner, personal library, subtle gamification (achievements) | ✅ Done |
 | 10 | Optional AI features behind a backend proxy | ⏳ Next |
 
+## Leaving a round half done
+- Quizzes, lesson exercises and the mock interview ask before you navigate away (bottom
+  nav, sidebar, back button) or close the tab: “Leave” or “Keep going”
+
 ## New words your way
 - Settings → New words: choose levels (or "Match my level" from current to target level)
   and topics; review, the dashboard's next word and the count of waiting words follow it
