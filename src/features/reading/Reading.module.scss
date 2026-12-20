@@ -1,74 +1,5 @@
 @use '@/styles/mixins' as *;
 
-// ---------- Text list ----------
-// One surface with dividers — a table of contents, not a grid of cards.
-.texts {
-  @include list-surface;
-}
-
-.textRow {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-5);
-  @include row-link;
-
-  @include up(md) {
-    flex-direction: row;
-    align-items: center;
-    gap: var(--space-6);
-  }
-}
-
-.textMain {
-  flex: 1;
-  min-width: 0;
-}
-
-.textMeta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-}
-
-.textTitle {
-  margin-top: var(--space-2);
-  font-family: var(--font-serif);
-  font-size: var(--text-xl);
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.textSummary {
-  margin-top: var(--space-1);
-  color: var(--text-muted);
-}
-
-.textRead,
-.textUnread {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  flex-shrink: 0;
-  font-size: var(--text-sm);
-
-  svg {
-    width: 16px;
-    height: 16px;
-  }
-}
-
-.textRead {
-  color: var(--success);
-}
-
-.textUnread {
-  color: var(--text-subtle);
-}
-
 // ---------- Text page ----------
 .page {
   display: grid;
@@ -80,6 +11,15 @@
   justify-items: start;
   gap: var(--space-3);
   padding: var(--space-2) 0 var(--space-2);
+}
+
+.heroMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
 }
 
 .heroTitle {

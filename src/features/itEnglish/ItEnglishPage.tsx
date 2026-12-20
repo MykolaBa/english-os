@@ -29,7 +29,9 @@ export default function ItEnglishPage() {
                     <span className={styles.rowTitle} lang="en">
                       {set.title}
                     </span>
-                    <span className={styles.rowText}>{set.summary}</span>
+                    <span className={styles.rowText} lang="uk">
+                      {set.summary}
+                    </span>
                   </span>
                   <span className={styles.rowMeta}>{s.phraseCount(set.phrases.length)}</span>
                 </Link>

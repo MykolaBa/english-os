@@ -1,6 +1,14 @@
 import { useDeferredValue, useEffect, useMemo, useState } from 'react'
-import { BookOpen, Download, Plus, SearchX, Upload } from 'lucide-react'
-import { Button, Card, ConfirmDialog, EmptyState, PageHeader, Skeleton } from '@/components/ui'
+import { BookOpen, Download, Plus, Upload } from 'lucide-react'
+import {
+  Button,
+  Card,
+  ConfirmDialog,
+  EmptyState,
+  NoResults,
+  PageHeader,
+  Skeleton,
+} from '@/components/ui'
 import { useT } from '@/i18n'
 import type { Collection } from '@/lib/db/types'
 import { toast } from '@/stores/toastStore'
@@ -128,14 +136,7 @@ export default function VocabularyPage() {
             {v.results(visible.length, total)}
           </p>
           {visible.length === 0 ? (
-            <Card padding="lg">
-              <EmptyState
-                icon={<SearchX />}
-                title={v.noResultsTitle}
-                description={v.noResultsText}
-                action={<Button onClick={clear}>{v.filters.clear}</Button>}
-              />
-            </Card>
+            <NoResults onClear={clear} title={v.noResultsTitle} description={v.noResultsText} />
           ) : (
             <WordList
               key={[query, collectionId, status, level, favoritesOnly, sort].join('|')}

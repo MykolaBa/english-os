@@ -63,14 +63,16 @@ function TextView({ textId }: { textId: string | undefined }) {
     <article className={styles.page}>
       {back}
       <header className={styles.hero}>
-        <div className={styles.textMeta}>
+        <div className={styles.heroMeta}>
           <Badge tone="accent">{text.level}</Badge>
           <span>{r.meta(r.topics[text.topic], readingMinutes(text))}</span>
         </div>
         <h1 className={styles.heroTitle} lang="en">
           {text.title}
         </h1>
-        <p className={styles.heroSummary}>{text.summary}</p>
+        <p className={styles.heroSummary} lang="uk">
+          {text.summary}
+        </p>
         {isSpeechSupported() && (
           <Button
             variant="secondary"

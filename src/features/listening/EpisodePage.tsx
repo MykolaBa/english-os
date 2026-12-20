@@ -63,7 +63,9 @@ function EpisodeView({ episode }: { episode: ListeningEpisode }) {
         <h1 className={styles.heroTitle} lang="en">
           {episode.title}
         </h1>
-        <p className={styles.summary}>{episode.summary}</p>
+        <p className={styles.summary} lang="uk">
+          {episode.summary}
+        </p>
       </header>
       {speech ? (
         <PlayerBar

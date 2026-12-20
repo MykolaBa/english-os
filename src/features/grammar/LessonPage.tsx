@@ -56,7 +56,9 @@ export default function LessonPage() {
         <h1 className={styles.heroTitle} lang="en">
           {lesson.title}
         </h1>
-        <p className={styles.heroSummary}>{lesson.summary}</p>
+        <p className={styles.heroSummary} lang="uk">
+          {lesson.summary}
+        </p>
         <div className={styles.heroActions}>
           <Button
             size="sm"

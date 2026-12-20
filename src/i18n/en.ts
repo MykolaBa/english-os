@@ -414,7 +414,8 @@ export const en = {
       continue: 'Continue',
       shortcuts: 'Keyboard: Space shows the answer, 1–4 rates it.',
       known: 'I already know this',
-      knownDone: (term: string) => `“${term}” counts as learned. It comes back in a month to check.`,
+      knownDone: (term: string) =>
+        `“${term}” counts as learned. It comes back in a month to check.`,
     },
     summary: {
       title: 'Session complete',
@@ -474,7 +475,8 @@ export const en = {
     description:
       'Your phone and computer share progress through your own private cloud copy. It syncs by itself when you open the app, come back to it or get online.',
     keyLabel: 'Sync key',
-    keyHint: 'The same key on every device. Keep it private: whoever has it can read your progress.',
+    keyHint:
+      'The same key on every device. Keep it private: whoever has it can read your progress.',
     connect: 'Connect this device',
     connecting: 'Connecting…',
     connected: 'This device is connected.',
@@ -561,7 +563,6 @@ export const en = {
     bestScore: (n: number) => `best ${n}%`,
     noResultsTitle: 'No lessons match',
     noResultsText: 'Try another search or clear the filters.',
-    clearFilters: 'Clear filters',
     categories: {
       tenses: 'Tenses',
       modals: 'Modal verbs',
@@ -1071,9 +1072,7 @@ export const en = {
     emptyTitle: 'Your library is empty',
     emptyText:
       'Paste an article, a page of docs or an email you want to understand, and read it with tap-to-translate.',
-    noResultsTitle: 'Nothing matches',
     noResultsText: 'Try another search or clear the filters.',
-    clearFilters: 'Clear filters',
     form: {
       addTitle: 'Add to library',
       editTitle: 'Edit',

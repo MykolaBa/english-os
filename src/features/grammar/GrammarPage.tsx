@@ -1,16 +1,7 @@
 import { useDeferredValue, useMemo, useState } from 'react'
-import { Bookmark, NotebookText, Search, SearchX } from 'lucide-react'
+import { Bookmark, NotebookText, Search } from 'lucide-react'
 import { Link } from 'react-router'
-import {
-  Button,
-  ButtonLink,
-  Card,
-  Chip,
-  EmptyState,
-  PageHeader,
-  Select,
-  Skeleton,
-} from '@/components/ui'
+import { ButtonLink, Chip, NoResults, PageHeader, Select, Skeleton } from '@/components/ui'
 import { GRAMMAR_CATEGORIES, GRAMMAR_LESSONS, type GrammarCategory } from '@/content/grammar'
 import { useT } from '@/i18n'
 import { CEFR_LEVELS, type CefrLevel } from '@/lib/db/types'
@@ -113,14 +104,7 @@ export default function GrammarPage() {
       {!progress ? (
         <Skeleton height={360} />
       ) : visible.length === 0 ? (
-        <Card padding="lg">
-          <EmptyState
-            icon={<SearchX />}
-            title={g.noResultsTitle}
-            description={g.noResultsText}
-            action={<Button onClick={clear}>{g.clearFilters}</Button>}
-          />
-        </Card>
+        <NoResults onClear={clear} title={g.noResultsTitle} description={g.noResultsText} />
       ) : (
         LEVELS.filter((l) => visible.some((lesson) => lesson.level === l)).map((l) => (
           <section key={l} className={styles.levelGroup} aria-labelledby={`level-${l}`}>
@@ -141,7 +125,9 @@ export default function GrammarPage() {
                             <Bookmark className={styles.bookmarkIcon} aria-label={g.bookmarked} />
                           )}
                         </span>
-                        <span className={styles.rowSummary}>{lesson.summary}</span>
+                        <span className={styles.rowSummary} lang="uk">
+                          {lesson.summary}
+                        </span>
                       </Link>
                       <span className={styles.rowMeta}>
                         <LessonStatus progress={p} />

@@ -15,6 +15,9 @@ export interface GradedFilter<T extends string> {
   todoOnly: boolean
 }
 
+/** Every level and topic, done or not. */
+export const NO_GRADED_FILTER: GradedFilter<never> = { level: '', topic: '', todoOnly: false }
+
 export function filterGraded<I extends GradedItem<string>>(
   items: readonly I[],
   filter: GradedFilter<I['topic']>,

@@ -29,7 +29,9 @@ export default function PhraseSetPage() {
         <h1 className={styles.heroTitle} lang="en">
           {set.title}
         </h1>
-        <p className={styles.muted}>{set.summary}</p>
+        <p className={styles.muted} lang="uk">
+          {set.summary}
+        </p>
       </header>
       {/* The list holds the answers: hidden while a practice round runs. */}
       {!practising && (

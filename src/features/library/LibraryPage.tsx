@@ -1,7 +1,7 @@
 import { useDeferredValue, useMemo, useState } from 'react'
-import { Library, Plus, SearchX } from 'lucide-react'
+import { Library, Plus } from 'lucide-react'
 import { Link, useNavigate } from 'react-router'
-import { Badge, Button, Card, EmptyState, PageHeader, Skeleton } from '@/components/ui'
+import { Badge, Button, Card, EmptyState, NoResults, PageHeader, Skeleton } from '@/components/ui'
 import { useT } from '@/i18n'
 import { formatRelative } from '@/lib/date'
 import { LibraryItemDialog } from './components/LibraryItemDialog'
@@ -60,14 +60,7 @@ export default function LibraryPage() {
             onChange={(p) => setFilters((f) => ({ ...f, ...p }))}
           />
           {visible.length === 0 ? (
-            <Card padding="lg">
-              <EmptyState
-                icon={<SearchX />}
-                title={l.noResultsTitle}
-                description={l.noResultsText}
-                action={<Button onClick={() => setFilters(NO_FILTERS)}>{l.clearFilters}</Button>}
-              />
-            </Card>
+            <NoResults onClear={() => setFilters(NO_FILTERS)} description={l.noResultsText} />
           ) : (
             <ul className={styles.list}>
               {visible.map((item) => (
