@@ -115,3 +115,22 @@ export function previewIntervals(
     easy: { days: days('easy') },
   }
 }
+
+/** "I already know this word": first check-up after a month instead of tomorrow. */
+export const KNOWN_INTERVAL_DAYS = 30
+
+/**
+ * Schedules a word the learner already knows as learned: it skips the daily new-word
+ * limit and comes back once a month later to confirm (forget it then, and it starts over).
+ */
+export function markKnown(srs: SrsState, now: number): SrsState {
+  return {
+    ...srs,
+    status: 'mastered',
+    intervalDays: KNOWN_INTERVAL_DAYS,
+    reps: srs.reps + 1,
+    lastReviewedAt: now,
+    correctCount: srs.correctCount + 1,
+    dueAt: startOfDay(addDays(new Date(now), KNOWN_INTERVAL_DAYS)).getTime(),
+  }
+}

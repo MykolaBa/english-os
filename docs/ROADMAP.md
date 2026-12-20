@@ -16,6 +16,13 @@ MVP = phases 0–4: after phase 4 EnglishOS is usable every day on desktop and p
 | 9 | Study planner, personal library, subtle gamification (achievements) | ✅ Done |
 | 10 | Optional AI features behind a backend proxy | ⏳ Next |
 
+## New words your way
+- Settings → New words: choose levels (or "Match my level" from current to target level)
+  and topics; review, the dashboard's next word and the count of waiting words follow it
+- "I already know this" on a new word (in review and on the dashboard): it counts as
+  learned, skips the daily new-word limit and comes back in a month to check
+- Statistics: progress by level ("B1: 120 of 800")
+
 ## Sync between devices
 - A private cloud copy on Vercel (one gzip file in a private Blob store behind `/api/sync`,
   guarded by a sync key); ETags make uploads conditional, unchanged copies aren't downloaded

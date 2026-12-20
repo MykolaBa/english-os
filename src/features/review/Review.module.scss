@@ -684,3 +684,9 @@
   color: var(--accent);
   font-weight: 500;
 }
+
+.knownRow {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-2);
+}

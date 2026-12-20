@@ -5,6 +5,8 @@ import { getLastBackupAt } from '@/features/backup/backupMeta'
 import { countDue } from '@/features/review/dueCount'
 import { groupFeed, type FeedItem } from '@/lib/activity/feed'
 import type { Word } from '@/lib/db/types'
+import { wantsNewWord, type NewWordFilter } from '@/features/review/newWords'
+import { useSettings } from '@/stores/settingsStore'
 import {
   getActiveDays,
   getActivitySince,
@@ -21,6 +23,7 @@ export interface DayActivity {
 
 export interface DashboardData {
   totalWords: number
+  /** New words that match the new-word settings (levels, topics). */
   newWords: number
   /** The word the dashboard opens with: the most overdue review, else the newest unlearned word. */
   spotlight: Word | null
@@ -38,7 +41,7 @@ export interface DashboardData {
   backupDue: { days: number | null } | null
 }
 
-async function findSpotlight(now = Date.now()): Promise<Word | null> {
+async function findSpotlight(now: number, wanted: (w: Word) => boolean): Promise<Word | null> {
   const due = await db.words
     .where('srs.dueAt')
     .belowOrEqual(now)
@@ -48,25 +51,26 @@ async function findSpotlight(now = Date.now()): Promise<Word | null> {
   const fresh = await db.words
     .orderBy('createdAt')
     .reverse()
-    .filter((w) => w.srs.status === 'new')
+    .filter((w) => w.srs.status === 'new' && wanted(w))
     .first()
   return fresh ?? null
 }
 
-async function loadDashboard(now: number): Promise<DashboardData> {
+async function loadDashboard(now: number, filter: NewWordFilter): Promise<DashboardData> {
+  const wanted = (w: Word) => wantsNewWord(w, filter)
   const weekStart = startOfDay(addDays(new Date(now), -6)).getTime()
   const todayStart = startOfDay(new Date(now)).getTime()
 
   const [totalWords, newWords, masteredWords, dueCount, weekEvents, activeDays, recent, spotlight] =
     await Promise.all([
       db.words.count(),
-      db.words.where('srs.status').equals('new').count(),
+      db.words.where('srs.status').equals('new').filter(wanted).count(),
       db.words.where('srs.status').equals('mastered').count(),
       countDue(now),
       getActivitySince(weekStart),
       getActiveDays(),
       getRecentActivity(80),
-      findSpotlight(now),
+      findSpotlight(now, wanted),
     ])
   const [lastBackupAt, reviewCount, reviewedToday] = await Promise.all([
     getLastBackupAt(),
@@ -101,5 +105,10 @@ async function loadDashboard(now: number): Promise<DashboardData> {
 /** Live dashboard data: re-renders automatically when any underlying table changes. `undefined` while loading. */
 export function useDashboardData(): DashboardData | undefined {
   const now = useNow()
-  return useLiveQuery(() => loadDashboard(now), [now])
+  const levels = useSettings((s) => s.newWordLevels)
+  const collectionIds = useSettings((s) => s.newWordCollections)
+  return useLiveQuery(
+    () => loadDashboard(now, { levels, collectionIds }),
+    [now, levels, collectionIds],
+  )
 }

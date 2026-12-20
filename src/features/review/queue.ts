@@ -6,6 +6,8 @@ export interface QueueOptions {
   /** How many brand-new words may still be introduced today. */
   newLimit: number
   collectionId?: string | null
+  /** Which new words may be introduced (levels/topics from settings); all when omitted. */
+  wanted?: (word: Word) => boolean
 }
 
 export const isDue = (w: Word, now: number) => w.srs.status !== 'new' && w.srs.dueAt <= now
@@ -15,13 +17,16 @@ export const isDue = (w: Word, now: number) => w.srs.status !== 'new' && w.srs.d
  * 1. Due words — the ones you forget most come first, then the most overdue.
  * 2. Then up to `newLimit` new words (newest first, matching the dashboard).
  */
-export function buildQueue(words: Word[], { now, newLimit, collectionId }: QueueOptions): Word[] {
+export function buildQueue(
+  words: Word[],
+  { now, newLimit, collectionId, wanted }: QueueOptions,
+): Word[] {
   const pool = collectionId ? words.filter((w) => w.collectionIds.includes(collectionId)) : words
   const due = pool
     .filter((w) => isDue(w, now))
     .toSorted((a, b) => b.srs.lapses - a.srs.lapses || a.srs.dueAt - b.srs.dueAt)
   const fresh = pool
-    .filter((w) => w.srs.status === 'new')
+    .filter((w) => w.srs.status === 'new' && (!wanted || wanted(w)))
     .toSorted((a, b) => b.createdAt - a.createdAt)
     .slice(0, Math.max(0, newLimit))
   return [...due, ...fresh]

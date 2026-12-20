@@ -13,7 +13,9 @@ import {
   periodStart,
   summarize,
   xpByArea,
+  levelProgress,
   type AreaXp,
+  type LevelProgress,
   type Bucket,
   type MissedWord,
   type PeriodSummary,
@@ -31,6 +33,8 @@ export interface StatisticsData {
   missed: (MissedWord & { word: Word })[]
   /** Lessons below the pass mark (best score ever, not limited to the period). */
   weakLessons: LessonProgress[]
+  /** Learned words per level (a snapshot). */
+  levels: LevelProgress[]
 }
 
 const MISSED_LIMIT = 5
@@ -45,6 +49,7 @@ async function loadStatistics(period: StatPeriod, now: number): Promise<Statisti
     db.activity.count(),
     Promise.all(WORD_STATUSES.map((s) => db.words.where('srs.status').equals(s).count())),
   ])
+  const levels = levelProgress(await db.words.toArray())
 
   const missedRows = mostMissed(logs, Infinity)
   const words = await db.words.bulkGet(missedRows.map((m) => m.wordId))
@@ -64,6 +69,7 @@ async function loadStatistics(period: StatPeriod, now: number): Promise<Statisti
     statuses: WORD_STATUSES.map((status, i) => ({ status, count: statusCounts[i] ?? 0 })),
     missed,
     weakLessons: weakLessons(lessons, PASS_SCORE),
+    levels,
   }
 }
 

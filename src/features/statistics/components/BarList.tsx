@@ -12,8 +12,17 @@ export interface BarListItem {
  * Horizontal bars for a handful of categories. Plain HTML: the label and number are
  * real text (readable, translatable, selectable), so no chart library or legend is needed.
  */
-export function BarList({ items, label }: { items: BarListItem[]; label: string }) {
-  const max = Math.max(1, ...items.map((i) => i.value))
+export function BarList({
+  items,
+  label,
+  max: scale,
+}: {
+  items: BarListItem[]
+  label: string
+  /** Full-bar value; defaults to the largest item. */
+  max?: number
+}) {
+  const max = scale ?? Math.max(1, ...items.map((i) => i.value))
   return (
     <ul className={styles.barList} aria-label={label}>
       {items.map((item) => (

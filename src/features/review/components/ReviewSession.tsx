@@ -17,6 +17,7 @@ import {
   type SessionState,
 } from '../session'
 import { Flashcard } from './Flashcard'
+import { KnownWordButton } from './KnownWordButton'
 import { RatingBar } from './RatingBar'
 import { TypingCard } from './TypingCard'
 import styles from '../Review.module.scss'
@@ -91,6 +92,9 @@ export function ReviewSession({ words, mode, kind, onFinish }: ReviewSessionProp
     }
   }
 
+  // Only for a word met for the first time, and never in practice rounds.
+  const canSkipKnown = kind === 'scheduled' && word?.srs.status === 'new' && !busy
+
   // Keyboard: Space/Enter reveals, 1–4 rate, Escape ends. Ignored while typing an answer.
   const onKey = useEffectEvent((e: KeyboardEvent) => {
     if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return
@@ -150,6 +154,9 @@ export function ReviewSession({ words, mode, kind, onFinish }: ReviewSessionProp
             />
           )}
         </>
+      )}
+      {canSkipKnown && (
+        <KnownWordButton word={word} onKnown={(w) => dispatch({ type: 'known', word: w })} />
       )}
       {!typing && <p className={styles.shortcuts}>{s.shortcuts}</p>}
     </section>

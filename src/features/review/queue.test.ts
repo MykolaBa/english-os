@@ -99,3 +99,15 @@ describe('buildPracticeQueue', () => {
     expect(ids).not.toContain('fresh')
   })
 })
+
+describe('buildQueue with new-word settings', () => {
+  it('introduces only the wanted new words, but never holds back due reviews', () => {
+    const pool = [
+      word('due', { status: 'reviewing', dueAt: NOW - DAY, intervalDays: 1 }, { level: 'A1' }),
+      word('easy', {}, { level: 'A1', createdAt: 3 }),
+      word('right', {}, { level: 'B1', createdAt: 2 }),
+    ]
+    const q = buildQueue(pool, { now: NOW, newLimit: 5, wanted: (w) => w.level === 'B1' })
+    expect(q.map((w) => w.id)).toEqual(['due', 'right'])
+  })
+})

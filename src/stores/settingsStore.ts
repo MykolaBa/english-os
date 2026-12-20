@@ -26,6 +26,9 @@ export interface Settings {
   autoPronounce: boolean
   /** How many brand-new words a review session may introduce per day. */
   newWordsPerDay: number
+  /** New words only from these levels / collections (empty = any). Device-local. */
+  newWordLevels: CefrLevel[]
+  newWordCollections: string[]
   /** First intervals of the spaced-repetition scheduler. */
   srs: SrsConfig
   /** flashcards = English → Ukrainian, reverse = Ukrainian → English, typing = type the word. */
@@ -48,6 +51,8 @@ export const DEFAULT_SETTINGS: Settings = {
   showTranslations: true,
   autoPronounce: false,
   newWordsPerDay: 10,
+  newWordLevels: [],
+  newWordCollections: [],
   srs: DEFAULT_SRS_CONFIG,
   reviewMode: 'flashcards',
   studyDays: [1, 2, 3, 4, 5],
@@ -100,6 +105,12 @@ const SETTINGS_GUARDS: { [K in keyof Settings]: (v: unknown) => v is Settings[K]
   showTranslations: isBool,
   autoPronounce: isBool,
   newWordsPerDay: isInt(0, 200),
+  newWordLevels: (v): v is CefrLevel[] => isSetOf(CEFR_LEVELS, v),
+  newWordCollections: (v): v is string[] =>
+    Array.isArray(v) &&
+    v.length <= 100 &&
+    new Set(v).size === v.length &&
+    v.every((x) => typeof x === 'string' && x.length <= 100),
   srs: isSrsConfig,
   reviewMode: (v) => isOneOf(REVIEW_MODES, v),
   studyDays: (v): v is Weekday[] => isSetOf(WEEKDAYS, v),

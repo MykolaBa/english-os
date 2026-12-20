@@ -4,7 +4,13 @@ import { DEFAULT_SRS_CONFIG } from '@/lib/srs/scheduler'
 import { EMPTY_DRAFT } from '@/features/vocabulary/model'
 import { seedStarterVocabulary } from '@/features/vocabulary/seed'
 import { addWord } from '@/features/vocabulary/wordsRepo'
-import { countIntroduced, getTodayLogs, MISTAKES_COLLECTION_ID, recordAnswer } from './reviewRepo'
+import {
+  countIntroduced,
+  getTodayLogs,
+  markWordKnown,
+  MISTAKES_COLLECTION_ID,
+  recordAnswer,
+} from './reviewRepo'
 
 beforeEach(async () => {
   await Promise.all(db.tables.map((t) => t.clear()))
@@ -60,5 +66,17 @@ describe('practice answers', () => {
     const logs = await getTodayLogs()
     expect(logs.filter((l) => l.practice)).toHaveLength(1)
     expect(await db.activity.where('type').equals('review').count()).toBe(2)
+  })
+})
+
+describe('markWordKnown', () => {
+  it('counts the word as learned without using the daily new-word limit or giving XP', async () => {
+    const word = await addWord({ ...EMPTY_DRAFT, term: 'merge', translation: 'злити' })
+    const xpBefore = await db.activity.count()
+    const updated = await markWordKnown(word.id)
+    expect(updated.srs.status).toBe('mastered')
+    expect((await db.words.get(word.id))?.srs.status).toBe('mastered')
+    expect(countIntroduced(await getTodayLogs())).toBe(0)
+    expect(await db.activity.count()).toBe(xpBefore)
   })
 })

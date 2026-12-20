@@ -23,10 +23,14 @@ export interface SessionState {
   total: number
   startedAt: number
   revealed: boolean
+  /** New words marked "I already know this" (they leave the session unanswered). */
+  known: string[]
 }
 
 export type SessionAction =
-  { type: 'reveal' } | { type: 'answered'; rating: ReviewRating; word: Word }
+  | { type: 'reveal' }
+  | { type: 'answered'; rating: ReviewRating; word: Word }
+  | { type: 'known'; word: Word }
 
 export function startSession(words: Word[], now: number): SessionState {
   return {
@@ -36,6 +40,7 @@ export function startSession(words: Word[], now: number): SessionState {
     total: words.length,
     startedAt: now,
     revealed: false,
+    known: [],
   }
 }
 
@@ -51,6 +56,17 @@ export function sessionReducer(state: SessionState, action: SessionAction): Sess
         queue: action.rating === 'again' ? [...rest, current] : rest,
         words: { ...state.words, [current]: action.word },
         answers: [...state.answers, { wordId: current, rating: action.rating }],
+        revealed: false,
+      }
+    }
+    case 'known': {
+      const [current, ...rest] = state.queue
+      if (current !== action.word.id) return state
+      return {
+        ...state,
+        queue: rest,
+        words: { ...state.words, [current]: action.word },
+        known: [...state.known, current],
         revealed: false,
       }
     }

@@ -1,10 +1,13 @@
 import { addDays, lastDays, startOfDay, toDayKey, type DayKey } from '@/lib/date'
-import type {
-  ActivityEvent,
-  ActivityType,
-  LessonProgress,
-  QuizResult,
-  ReviewLog,
+import {
+  CEFR_LEVELS,
+  type ActivityEvent,
+  type ActivityType,
+  type CefrLevel,
+  type LessonProgress,
+  type QuizResult,
+  type ReviewLog,
+  type Word,
 } from '@/lib/db/types'
 
 /**
@@ -193,4 +196,21 @@ export function weakLessons(
     .filter((p) => p.bestScore !== undefined && p.bestScore < passScore)
     .toSorted((a, b) => (a.bestScore ?? 0) - (b.bestScore ?? 0))
     .slice(0, limit)
+}
+
+export interface LevelProgress {
+  level: CefrLevel
+  /** Words reviewed successfully at least once (reviewing or mastered). */
+  learned: number
+  total: number
+}
+
+/** How far you are in each level, for levels that have words. */
+export function levelProgress(words: readonly Pick<Word, 'level' | 'srs'>[]): LevelProgress[] {
+  return CEFR_LEVELS.flatMap((level) => {
+    const of = words.filter((w) => w.level === level)
+    if (of.length === 0) return []
+    const learned = of.filter((w) => w.srs.status === 'reviewing' || w.srs.status === 'mastered')
+    return [{ level, learned: learned.length, total: of.length }]
+  })
 }

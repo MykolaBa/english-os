@@ -112,6 +112,7 @@ export const en = {
       startReview: 'Start review',
       startLearning: 'Start learning',
       openWord: 'Open word',
+      known: 'I already know this',
       moreDue: (n: number) => `${n} more ${plural(n, 'word is', 'words are')} due`,
       moreNew: (n: number) => `${n} new ${plural(n, 'word', 'words')} waiting`,
     },
@@ -330,6 +331,9 @@ export const en = {
             ? `${due} ${plural(due, 'word', 'words')} to review`
             : `${fresh} new ${plural(fresh, 'word', 'words')} to learn`,
       estimate: (min: number) => `About ${min} min.`,
+      newFilter: (levels: string | null, topics: number) =>
+        `New words come from ${levels ? `levels ${levels}` : 'all levels'}${topics ? ` and ${topics} ${plural(topics, 'topic', 'topics')}` : ''}.`,
+      changeFilter: 'Change',
       start: 'Start review',
       doneTitle: 'You’re all caught up',
       doneText: (when: string | null) =>
@@ -402,9 +406,12 @@ export const en = {
       answerWas: 'Answer',
       continue: 'Continue',
       shortcuts: 'Keyboard: Space shows the answer, 1–4 rates it.',
+      known: 'I already know this',
+      knownDone: (term: string) => `“${term}” counts as learned. It comes back in a month to check.`,
     },
     summary: {
       title: 'Session complete',
+      known: (n: number) => `${n} ${plural(n, 'word', 'words')} marked as already known.`,
       text: (n: number, pct: number) =>
         `You answered ${n} ${plural(n, 'card', 'cards')}, ${pct}% of them correctly.`,
       xp: (xp: number) => `+${xp} XP`,
@@ -440,6 +447,19 @@ export const en = {
       invalidData: 'The backup is damaged, so nothing was changed.',
     },
     tooLarge: 'The file is larger than 10 MB.',
+  },
+
+  newWords: {
+    title: 'New words',
+    description:
+      'Choose which words new ones come from. Reviews of words you’ve started always continue.',
+    levels: 'Levels',
+    anyLevel: 'Any level',
+    matchMine: (from: string, to: string) => `Match my level (${from}–${to})`,
+    topics: 'Topics',
+    anyTopic: 'Any topic',
+    available: (n: number) => `${n} new ${plural(n, 'word matches', 'words match')}.`,
+    none: 'No new words match. Choose more levels or topics.',
   },
 
   sync: {
@@ -1111,6 +1131,11 @@ export const en = {
     emptyTitle: 'Nothing to count yet',
     emptyText: 'Review a few words or take a grammar lesson, and your progress will show up here.',
     emptyAction: 'Start a review',
+    levels: {
+      title: 'Progress by level',
+      description: 'Words of each level you’ve already learned.',
+      row: (learned: number, total: number) => `${learned} of ${total}`,
+    },
     summary: {
       label: 'Summary for the period',
       xp: 'XP earned',

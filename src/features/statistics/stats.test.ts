@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ActivityEvent, LessonProgress, QuizResult, ReviewLog } from '@/lib/db/types'
 import {
+  levelProgress,
   fillBuckets,
   makeBuckets,
   mostMissed,
@@ -160,5 +161,23 @@ describe('weakLessons', () => {
     expect(
       weakLessons([p('a', 60), p('b', 90), p('c'), p('d', 40)], 70).map((l) => l.lessonId),
     ).toEqual(['d', 'a'])
+  })
+})
+
+describe('levelProgress', () => {
+  it('counts learned words per level and skips empty levels', () => {
+    const w = (level: 'A1' | 'B1', status: 'new' | 'learning' | 'reviewing' | 'mastered') =>
+      ({ level, srs: { status } }) as Parameters<typeof levelProgress>[0][number]
+    expect(
+      levelProgress([
+        w('A1', 'new'),
+        w('A1', 'mastered'),
+        w('B1', 'reviewing'),
+        w('B1', 'learning'),
+      ]),
+    ).toEqual([
+      { level: 'A1', learned: 1, total: 2 },
+      { level: 'B1', learned: 1, total: 2 },
+    ])
   })
 })

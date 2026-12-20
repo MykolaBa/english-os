@@ -4,6 +4,7 @@ import { AboutSection } from './components/AboutSection'
 import { AppearanceSection } from './components/AppearanceSection'
 import { DataSection } from './components/DataSection'
 import { ProfileSection } from './components/ProfileSection'
+import { NewWordsSection } from './components/NewWordsSection'
 import { GoalSection, ReviewSection } from './components/StudySections'
 import { SyncSection } from './components/SyncSection'
 import styles from './Settings.module.scss'
@@ -19,6 +20,7 @@ export default function SettingsPage() {
         <ProfileSection />
         <GoalSection />
         <ReviewSection />
+        <NewWordsSection />
         <SyncSection />
         <DataSection />
         <AboutSection />

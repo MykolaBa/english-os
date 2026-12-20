@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Dumbbell, Layers, Play, Plus, Sparkles } from 'lucide-react'
+import { Link } from 'react-router'
 import { Button, ButtonLink, Card, EmptyState, SelectField } from '@/components/ui'
 import { useT } from '@/i18n'
 import { formatDue } from '@/lib/date'
@@ -12,6 +13,7 @@ import { ModePicker } from './ModePicker'
 import { PracticeCard } from './PracticeCard'
 import { ReviewForecast, ReviewStats } from './ReviewStats'
 import type { ReviewData } from '../hooks'
+import { wantsNewWord } from '../newWords'
 import { overviewStats } from '../overviewStats'
 import { buildPracticeQueue, buildQueue, estimateMinutes } from '../queue'
 import styles from '../Review.module.scss'
@@ -25,6 +27,8 @@ export function ReviewOverview({ data, onStart }: ReviewOverviewProps) {
   const t = useT()
   const o = t.review.overview
   const newPerDay = useSettings((s) => s.newWordsPerDay)
+  const newLevels = useSettings((s) => s.newWordLevels)
+  const newCollections = useSettings((s) => s.newWordCollections)
   const mode = useSettings((s) => s.reviewMode)
   const update = useSettings((s) => s.update)
   const collections = useCollections()
@@ -37,8 +41,14 @@ export function ReviewOverview({ data, onStart }: ReviewOverviewProps) {
   const stats = useMemo(() => overviewStats(data.words, data.todayLogs, now), [data, now])
   const newLeft = Math.max(0, newPerDay - stats.introducedToday)
   const queue = useMemo(
-    () => buildQueue(data.words, { now, newLimit: newLeft + extraNew, collectionId }),
-    [data.words, now, newLeft, extraNew, collectionId],
+    () =>
+      buildQueue(data.words, {
+        now,
+        newLimit: newLeft + extraNew,
+        collectionId,
+        wanted: (w) => wantsNewWord(w, { levels: newLevels, collectionIds: newCollections }),
+      }),
+    [data.words, now, newLeft, extraNew, collectionId, newLevels, newCollections],
   )
 
   // Default practice round for the caught-up state: the 20 weakest learned words.
@@ -75,6 +85,15 @@ export function ReviewOverview({ data, onStart }: ReviewOverviewProps) {
           <>
             <h2 className={styles.startHeadline}>{o.headline(due, fresh)}</h2>
             <p className={styles.startMeta}>{o.estimate(estimateMinutes(due, fresh))}</p>
+            {(newLevels.length > 0 || newCollections.length > 0) && (
+              <p className={styles.startMeta}>
+                {o.newFilter(
+                  newLevels.length > 0 ? newLevels.join(', ') : null,
+                  newCollections.length,
+                )}{' '}
+                <Link to="/settings">{o.changeFilter}</Link>
+              </p>
+            )}
           </>
         ) : (
           <>

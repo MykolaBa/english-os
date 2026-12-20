@@ -3,7 +3,7 @@ import { ChartNoAxesColumn } from 'lucide-react'
 import { ButtonLink, EmptyState, PageHeader, Segmented, Skeleton } from '@/components/ui'
 import { useT } from '@/i18n'
 import { AccuracyChart } from './components/AccuracyChart'
-import { AreasCard, VocabularyCard } from './components/Breakdowns'
+import { AreasCard, LevelsCard, VocabularyCard } from './components/Breakdowns'
 import { PeriodSummary } from './components/PeriodSummary'
 import { WeakSpots } from './components/WeakSpots'
 import { XpChart } from './components/XpChart'
@@ -71,6 +71,7 @@ export default function StatisticsPage() {
           <AccuracyChart buckets={data.buckets} period={period} />
           <AreasCard areas={data.areas} />
           <VocabularyCard statuses={data.statuses} />
+          <LevelsCard levels={data.levels} />
           <WeakSpots missed={data.missed} lessons={data.weakLessons} />
         </div>
       </div>

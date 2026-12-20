@@ -1,8 +1,8 @@
-import { BookOpen, PieChart } from 'lucide-react'
+import { BookOpen, GraduationCap, PieChart } from 'lucide-react'
 import { Card, CardHeader } from '@/components/ui'
 import { useT } from '@/i18n'
 import type { WordStatus } from '@/lib/db/types'
-import type { AreaXp } from '../stats'
+import type { AreaXp, LevelProgress } from '../stats'
 import { BarList } from './BarList'
 import styles from '../Statistics.module.scss'
 
@@ -53,6 +53,28 @@ export function VocabularyCard({
           }))}
         />
       )}
+    </Card>
+  )
+}
+
+/** Share of each level already learned: every bar is measured against its own level. */
+export function LevelsCard({ levels }: { levels: LevelProgress[] }) {
+  const t = useT()
+  const s = t.statistics.levels
+  if (levels.length === 0) return null
+  return (
+    <Card>
+      <CardHeader icon={<GraduationCap />} title={s.title} description={s.description} />
+      <BarList
+        label={s.title}
+        max={100}
+        items={levels.map((l) => ({
+          key: l.level,
+          label: l.level,
+          value: l.total ? (l.learned / l.total) * 100 : 0,
+          display: s.row(l.learned, l.total),
+        }))}
+      />
     </Card>
   )
 }

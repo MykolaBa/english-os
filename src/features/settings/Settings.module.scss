@@ -112,3 +112,23 @@
   display: flex;
   margin-top: var(--space-3);
 }
+
+// ---------- New words ----------
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+// 26 topics would be a wall of chips: about four rows, the rest scrolls.
+.chipPicker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  max-height: 11rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1);
+  margin: calc(-1 * var(--space-1));
+}

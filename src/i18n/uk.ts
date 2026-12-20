@@ -118,6 +118,7 @@ export const uk: Dictionary = {
       startReview: 'Почати повторення',
       startLearning: 'Почати вчити',
       openWord: 'Відкрити слово',
+      known: 'Я вже знаю це слово',
       moreDue: (n: number) => `Ще ${n} ${words(n)} до повторення`,
       moreNew: (n: number) =>
         `${n} ${plural(n, 'нове слово чекає', 'нові слова чекають', 'нових слів чекають')}`,
@@ -333,6 +334,9 @@ export const uk: Dictionary = {
             ? `${due} ${words(due)} до повторення`
             : `${fresh} ${plural(fresh, 'нове слово', 'нові слова', 'нових слів')} до вивчення`,
       estimate: (min: number) => `Близько ${min} хв.`,
+      newFilter: (levels: string | null, topics: number) =>
+        `Нові слова беруться ${levels ? `з рівнів ${levels}` : 'з усіх рівнів'}${topics ? ` і ${topics} ${plural(topics, 'теми', 'тем', 'тем')}` : ''}.`,
+      changeFilter: 'Змінити',
       start: 'Почати повторення',
       doneTitle: 'Усе повторено',
       doneText: (when: string | null) =>
@@ -406,9 +410,13 @@ export const uk: Dictionary = {
       answerWas: 'Відповідь',
       continue: 'Далі',
       shortcuts: 'Клавіші: пробіл показує відповідь, 1–4 — оцінка.',
+      known: 'Я вже знаю це слово',
+      knownDone: (term: string) => `«${term}» зараховано як вивчене. Воно повернеться через місяць для перевірки.`,
     },
     summary: {
       title: 'Сесію завершено',
+      known: (n: number) =>
+        `${n} ${plural(n, 'слово', 'слова', 'слів')} позначено як уже відомі.`,
       text: (n: number, pct: number) =>
         `Ти відповів на ${n} ${plural(n, 'картку', 'картки', 'карток')}, ${pct}% правильно.`,
       xp: (xp: number) => `+${xp} XP`,
@@ -444,6 +452,19 @@ export const uk: Dictionary = {
       invalidData: 'Копія пошкоджена, тому нічого не змінено.',
     },
     tooLarge: 'Файл більший за 10 МБ.',
+  },
+
+  newWords: {
+    title: 'Нові слова',
+    description:
+      'Оберіть, звідки брати нові слова. Повторення вже розпочатих слів триває як завжди.',
+    levels: 'Рівні',
+    anyLevel: 'Будь-який рівень',
+    matchMine: (from: string, to: string) => `Під мій рівень (${from}–${to})`,
+    topics: 'Теми',
+    anyTopic: 'Усі теми',
+    available: (n: number) => `Підходить ${n} ${plural(n, 'нове слово', 'нові слова', 'нових слів')}.`,
+    none: 'Жодне нове слово не підходить. Оберіть більше рівнів чи тем.',
   },
 
   sync: {
@@ -1125,6 +1146,11 @@ export const uk: Dictionary = {
     emptyTitle: 'Поки нічого рахувати',
     emptyText: 'Повторіть кілька слів або пройдіть урок граматики — і прогрес з’явиться тут.',
     emptyAction: 'Почати повторення',
+    levels: {
+      title: 'Прогрес за рівнями',
+      description: 'Скільки слів кожного рівня ви вже вивчили.',
+      row: (learned: number, total: number) => `${learned} з ${total}`,
+    },
     summary: {
       label: 'Підсумок за період',
       xp: 'Зароблено XP',

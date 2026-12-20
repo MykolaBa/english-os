@@ -1,9 +1,12 @@
-import { Plus, Repeat } from 'lucide-react'
+import { useState } from 'react'
+import { Check, Plus, Repeat } from 'lucide-react'
 import { Link } from 'react-router'
-import { ButtonLink, ProgressBar, SpeakButton } from '@/components/ui'
+import { Button, ButtonLink, ProgressBar, SpeakButton } from '@/components/ui'
 import { useT } from '@/i18n'
 import { cx } from '@/lib/cx'
 import type { Word } from '@/lib/db/types'
+import { toast } from '@/stores/toastStore'
+import { markWordKnown } from '@/features/review/reviewRepo'
 import styles from './TodayEntry.module.scss'
 
 interface TodayEntryProps {
@@ -23,6 +26,19 @@ export function TodayEntry({ word, dueCount, newWords, todayXp, goal }: TodayEnt
   const t = useT()
   const g = t.dashboard.goal
   const reached = todayXp >= goal
+  // One tap marks one word: the next one slides in, and a quick second tap mustn't mark it too.
+  const [marking, setMarking] = useState(false)
+  const markKnown = async (target: Word) => {
+    setMarking(true)
+    try {
+      await markWordKnown(target.id)
+      toast.info(t.review.session.knownDone(target.term))
+    } catch (err) {
+      toast.error(t.errors.title, String(err))
+    } finally {
+      setTimeout(() => setMarking(false), 600)
+    }
+  }
 
   const meter = (
     <div className={cx(styles.meter, reached && styles.meterDone)}>
@@ -96,6 +112,17 @@ export function TodayEntry({ word, dueCount, newWords, todayXp, goal }: TodayEnt
         <ButtonLink to={href} variant="ghost" size="lg">
           {g.openWord}
         </ButtonLink>
+        {isNew && (
+          <Button
+            variant="ghost"
+            size="lg"
+            icon={<Check />}
+            disabled={marking}
+            onClick={() => void markKnown(word)}
+          >
+            {g.known}
+          </Button>
+        )}
         {others > 0 && (
           <span className={styles.queue}>{isNew ? g.moreNew(others) : g.moreDue(others)}</span>
         )}

@@ -26,6 +26,7 @@ export function SessionSummary({ state, finishedAt, kind, onBack }: SessionSumma
       <p className={styles.summaryText}>
         {t.text(summary.reviewed, pct)} {kind === 'practice' && t.practiceNote}
       </p>
+      {state.known.length > 0 && <p className={styles.muted}>{t.known(state.known.length)}</p>}
       <p className={styles.summaryMeta}>
         <span>{t.xp(summary.reviewed * XP_PER_REVIEW)}</span>
         <span>{t.time(minutes)}</span>
