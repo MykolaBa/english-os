@@ -1,16 +1,9 @@
 import { db } from '@/lib/db/db'
 import { activityKey, quizKey, reviewLogKey, type SyncData } from './merge'
+import { stableStringify } from './stable'
 
-/** JSON with object keys sorted, so equal records compare equal whatever their key order. */
-export function stableStringify(value: unknown): string {
-  return JSON.stringify(value, (_k, v: unknown) =>
-    v && typeof v === 'object' && !Array.isArray(v)
-      ? Object.fromEntries(Object.entries(v).toSorted(([a], [b]) => (a < b ? -1 : 1)))
-      : v,
-  )
-}
+export { stableStringify } from './stable'
 
-/** Writes only what differs: changed or new rows are put, rows gone from `after` deleted. */
 /** The two writes a keyed table needs (structural, so any Dexie table fits). */
 interface KeyedTable<T> {
   bulkPut(items: T[]): Promise<unknown>

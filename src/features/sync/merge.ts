@@ -6,6 +6,7 @@ import {
   parseTombstones,
   type Tombstone,
 } from '@/lib/db/tombstones'
+import { tieBreak } from './stable'
 import type {
   ActivityEvent,
   InterviewAnswer,
@@ -74,7 +75,9 @@ function mergeById<T>(
   return [...out.values()]
 }
 
-const newer = <T extends { updatedAt: number }>(x: T, y: T) => (y.updatedAt > x.updatedAt ? y : x)
+/** The side changed last; on a tie the same side on every device, so copies converge. */
+const newer = <T extends { updatedAt: number }>(x: T, y: T) =>
+  y.updatedAt > x.updatedAt ? y : y.updatedAt < x.updatedAt ? x : tieBreak(x, y)
 
 /**
  * When a word was last changed by the learner. A starter word nobody touched counts as never
@@ -85,15 +88,26 @@ export const wordChangedAt = (w: Word) =>
   w.source === 'seed' && w.updatedAt === w.createdAt ? 0 : w.updatedAt
 
 /**
+ * Whose learning schedule to keep: the side reviewed last (then: with more reviews); never
+ * reviewed anywhere: the earlier copy's; a full tie: the same pick on every device.
+ */
+function laterSchedule(x: Word, y: Word): Word['srs'] {
+  const rank = (w: Word) => [w.srs.lastReviewedAt ?? 0, w.srs.reps, -w.createdAt]
+  const a = rank(x)
+  const b = rank(y)
+  for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i]! > b[i]! ? x.srs : y.srs
+  return tieBreak(x.srs, y.srs)
+}
+
+/**
  * A word: its details come from the side edited last; its learning progress (SRS) from the
  * side reviewed last, so a review on the phone and an edit on the computer both survive.
  */
 export function mergeWord(x: Word, y: Word): Word {
-  const base = wordChangedAt(y) > wordChangedAt(x) ? y : x
-  const reviewed = (w: Word) => [w.srs.lastReviewedAt ?? 0, w.srs.reps] as const
-  const [xr, xn] = reviewed(x)
-  const [yr, yn] = reviewed(y)
-  const srs = yr > xr || (yr === xr && yn > xn) ? y.srs : x.srs
+  const xc = wordChangedAt(x)
+  const yc = wordChangedAt(y)
+  const base = yc > xc ? y : yc < xc ? x : tieBreak(x, y)
+  const srs = laterSchedule(x, y)
   const createdAt = Math.min(x.createdAt, y.createdAt)
   // An untouched starter word stays "untouched" (updatedAt === createdAt) after merging.
   const updatedAt = wordChangedAt(base) === 0 ? createdAt : base.updatedAt
@@ -227,7 +241,8 @@ export function mergeData(local: SyncData, remote: SyncData): SyncData {
       local.collections,
       remote.collections,
       (c) => c.id,
-      (x) => x,
+      // Each device seeds its own copy of a starter collection: keep the earliest.
+      (x, y) => (y.createdAt < x.createdAt ? y : y.createdAt > x.createdAt ? x : tieBreak(x, y)),
     ),
     gone('collections'),
     (c) => c.id,

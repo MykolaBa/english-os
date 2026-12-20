@@ -196,6 +196,26 @@ describe('mergeData', () => {
     expect(value('seed.vocabulary.ids')).toEqual(['x', 'y', 'z'])
   })
 
+  it('gives the same result whichever device merges, so copies stop bouncing', () => {
+    const seed = (createdAt: number) =>
+      word('seed:word:busy', {
+        source: 'seed',
+        createdAt,
+        updatedAt: createdAt,
+        srs: createInitialSrs(createdAt),
+      })
+    const shelf = (createdAt: number): Collection => ({
+      id: 'seed:collection:it',
+      name: 'IT',
+      source: 'seed',
+      createdAt,
+    })
+    const phone = data({ words: [seed(100)], collections: [shelf(100)] })
+    const laptop = data({ words: [seed(900)], collections: [shelf(900)] })
+    expect(mergeData(phone, laptop)).toEqual(mergeData(laptop, phone))
+    expect(mergeData(phone, laptop).words[0]?.srs.dueAt).toBe(100)
+  })
+
   it('is stable: merging the result again changes nothing', () => {
     const a = data({
       words: [reviewed(word('a', { updatedAt: 200 }), 200, 2), word('b')],
