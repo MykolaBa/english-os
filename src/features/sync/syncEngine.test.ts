@@ -59,6 +59,23 @@ describe('syncOnce', () => {
     expect(await syncOnce(KEY, fetchImpl)).toEqual({ ok: true, changedHere: false })
   })
 
+  it('neither downloads nor uploads when nothing changed', async () => {
+    const { fetchImpl } = cloud()
+    await addWord({ ...EMPTY_DRAFT, term: 'deploy', translation: 'деплоїти' })
+    await syncOnce(KEY, fetchImpl)
+    await newDevice()
+    await syncOnce(KEY, fetchImpl) // merges and uploads its own (empty) side once
+    const calls: string[] = []
+    const counting = (async (url: string, init?: RequestInit) => {
+      const res = await fetchImpl(url, init)
+      calls.push(`${init?.method ?? 'GET'} ${res.status}`)
+      return res
+    }) as typeof fetch
+    await syncOnce(KEY, counting)
+    await syncOnce(KEY, counting)
+    expect(calls).toEqual(['GET 304', 'GET 304'])
+  })
+
   it('passes deletions on', async () => {
     const { fetchImpl } = cloud()
     const w = await addWord({ ...EMPTY_DRAFT, term: 'deploy', translation: 'деплоїти' })

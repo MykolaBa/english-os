@@ -22,18 +22,21 @@ export function requestSync(force = false) {
 }
 
 /** A link from "Copy link for another device": /#sync=KEY. The key never reaches a server. */
-function claimPairingLink() {
+function claimPairingLink(): boolean {
   const match = /^#sync=([A-Za-z0-9_-]+)$/.exec(window.location.hash)
-  if (!match?.[1] || !isValidSyncKey(match[1])) return
+  if (!match?.[1] || !isValidSyncKey(match[1])) return false
   history.replaceState(null, '', window.location.pathname + window.location.search)
   useSyncStore.getState().set({ key: match[1], etag: null, cloudHash: null, problem: null })
   const t = getT().sync
   toast.success(t.paired, t.pairedText)
+  return true
 }
 
 export function startAutoSync() {
   claimPairingLink()
   setTimeout(() => requestSync(true), 2000)
+  // The link may also be opened while the app is already running (no page load then).
+  window.addEventListener('hashchange', () => claimPairingLink() && requestSync(true))
   window.addEventListener('online', () => requestSync(true))
   // Leaving the app uploads what was just learned; coming back picks up the other device.
   document.addEventListener('visibilitychange', () =>

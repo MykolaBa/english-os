@@ -20,8 +20,17 @@ export type ReadResult =
 export interface SyncStorage {
   read(ifNoneMatch: string | null): Promise<ReadResult>
   /** `ifMatch` null: no copy was there when the device looked. */
-  write(body: Uint8Array<ArrayBuffer>, ifMatch: string | null): Promise<{ etag: string } | 'conflict'>
+  write(
+    body: Uint8Array<ArrayBuffer>,
+    ifMatch: string | null,
+  ): Promise<{ etag: string } | 'conflict'>
 }
+
+/**
+ * One ETag spelling everywhere: the Blob API returns it unquoted after an upload but quoted
+ * when reading, and a device must be able to send back whichever it got.
+ */
+export const quoteEtag = (etag: string) => `"${etag.replace(/^W\//, '').replace(/^"+|"+$/g, '')}"`
 
 const digest = (s: string) => createHash('sha256').update(s).digest()
 
@@ -72,11 +81,12 @@ export const blobStorage: SyncStorage = {
     const result = await get(PATH, {
       access: 'private',
       useCache: false,
-      ...(ifNoneMatch ? { ifNoneMatch } : {}),
+      ...(ifNoneMatch ? { ifNoneMatch: quoteEtag(ifNoneMatch) } : {}),
     })
     if (!result) return { status: 'missing' }
-    if (result.statusCode === 304) return { status: 'unchanged', etag: result.blob.etag }
-    return { status: 'ok', etag: result.blob.etag, body: result.stream }
+    const etag = quoteEtag(result.blob.etag)
+    if (result.statusCode === 304) return { status: 'unchanged', etag }
+    return { status: 'ok', etag, body: result.stream }
   },
   async write(body, ifMatch) {
     try {
@@ -86,7 +96,7 @@ export const blobStorage: SyncStorage = {
         addRandomSuffix: false,
         ...(ifMatch ? { ifMatch } : { allowOverwrite: true }),
       })
-      return { etag: blob.etag }
+      return { etag: quoteEtag(blob.etag) }
     } catch (err) {
       if (err instanceof BlobPreconditionFailedError) return 'conflict'
       throw err

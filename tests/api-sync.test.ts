@@ -99,3 +99,10 @@ describe('sync endpoint', () => {
     expect((await call(handler, { method: 'DELETE' })).status).toBe(405)
   })
 })
+
+describe('quoteEtag', () => {
+  it('spells every ETag form the same way', async () => {
+    const { quoteEtag } = await import('../api/sync.ts')
+    for (const e of ['abc', '"abc"', 'W/"abc"']) expect(quoteEtag(e)).toBe('"abc"')
+  })
+})

@@ -2,7 +2,7 @@ import { backupDataSchema, dataTables, readAllData } from '@/features/backup/bac
 import { db } from '@/lib/db/db'
 import { SYNC_MARK_KEY } from '@/lib/db/syncMark'
 import { useSyncStore, type SyncProblem } from '@/stores/syncStore'
-import { applyMerged } from './apply'
+import { applyMerged, stableStringify } from './apply'
 import { forUpload } from './canonical'
 import { mergeData, type SyncData } from './merge'
 
@@ -108,7 +108,7 @@ export async function syncOnce(key: string, fetchImpl: Fetch = fetch): Promise<S
       if (!parsed.ok) return parsed
       remote = parsed.data
       etag = res.headers.get('etag')
-      cloudHash = await sha256(JSON.stringify(forUpload(remote)))
+      cloudHash = await sha256(stableStringify(forUpload(remote)))
     } else {
       return { ok: false, problem: problemFor(res.status) }
     }
@@ -123,12 +123,13 @@ export async function syncOnce(key: string, fetchImpl: Fetch = fetch): Promise<S
       const local = await readAllData()
       if (remote === null) return local
       const result = mergeData(local, remote)
-      changedHere = JSON.stringify(forUpload(result)) !== JSON.stringify(forUpload(local))
+      changedHere = stableStringify(forUpload(result)) !== stableStringify(forUpload(local))
       if (changedHere) await applyMerged(local, result)
       return result
     })
 
-    const text = JSON.stringify(forUpload(merged))
+    // Key order differs between parsed and merged objects: compare and hash a stable form.
+    const text = stableStringify(forUpload(merged))
     const hash = await sha256(text)
     if (hash === cloudHash) {
       useSyncStore
