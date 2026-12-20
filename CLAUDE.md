@@ -138,6 +138,9 @@ it checks the sync key (`SYNC_SECRET`) and stores the devices' gzip copy without
   `db.activity`), so progress is never saved without its XP or the other way round.
 - Bundle: keep zod and content off the startup path (layout, dashboard, `main.tsx`); it
   belongs to backup/import code and lazily loaded pages. Settings use plain guards.
+- PWA updates: `app/pwaUpdates.ts` registers the service worker and checks for a new version
+  on start and on return to the app (autoUpdate reloads into it); keep it that way, or an
+  app that is only ever resumed stays on an old version.
 - Security: CSV exports go through `toCsv` (neutralises formulas); headers/CSP live in
   `vercel.json` — no inline scripts (the theme bootstrap is `public/theme-init.js`).
 - AI features: only when explicitly requested, behind a service interface, never with keys
