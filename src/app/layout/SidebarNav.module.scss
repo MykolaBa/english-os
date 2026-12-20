@@ -18,6 +18,12 @@
   flex: 1;
   overflow-y: auto;
   padding: var(--space-2) var(--space-3) var(--space-6);
+  // Scrolls with the wheel or a swipe, without a scrollbar next to the menu.
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 
   ul {
     list-style: none;

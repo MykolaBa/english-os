@@ -82,7 +82,12 @@ it checks the sync key (`SYNC_SECRET`) and stores the devices' gzip copy without
   Never set IPA in monospace.
 - Palette: Ink `#131628` background (not tinted black), Paper `#ECEAF6` text, Violet
   `#9B8CFF` primary, Teal `#43D6C3` success/mastered, Blue `#6C9BFF` new/info.
-  `--gradient-brand` is for the logo only — no decorative gradient washes.
+  No decorative gradient washes (`--gradient-brand` only for small accents).
+- Brand mark (logo `LogoMark`, `public/` icons, the launch screen in `index.html`): a
+  stressed serif "ˈe" in ink on marker yellow (`--brand-marker` #F3D04A, `--brand-ink`) —
+  the highlighter on a word worth learning. Not violet. Glyphs are Literata outlines, so the
+  mark never depends on font loading. The launch screen highlights the headword "English"
+  once, then `app/splash.ts` removes it (immediately with reduced motion).
 - Spend boldness in one place per screen; keep the rest quiet. Avoid generic tells:
   ALL-CAPS labels/eyebrows, `A · B · C` meta strings (write a sentence), `→` in buttons,
   rows of identical cards (prefer one surface with dividers, or a list), entrance animations

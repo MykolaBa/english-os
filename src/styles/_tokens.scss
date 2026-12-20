@@ -54,8 +54,11 @@
   --violet: #9b8cff;
   --blue: #6c9bff;
   --teal: #43d6c3;
-  // Reserved for the logo mark only — not a decorative wash.
+  // Small accents only (progress fill, active marker) — not a decorative wash.
   --gradient-brand: linear-gradient(135deg, #9b8cff 0%, #6c9bff 55%, #43d6c3 100%);
+  /* The brand mark (logo, app icons, launch screen): marker yellow and ink, in every theme. */
+  --brand-marker: #f3d04a;
+  --brand-ink: #131628;
 }
 
 @mixin dark-theme {
