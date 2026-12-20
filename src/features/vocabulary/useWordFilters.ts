@@ -23,5 +23,5 @@ export function useWordFilters() {
     [setParams, filters.sort],
   )
 
-  return { filters, update, clear, params, setParams }
+  return { filters, update, clear }
 }

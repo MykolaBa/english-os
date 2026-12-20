@@ -57,6 +57,13 @@ export function filterWords(words: Word[], f: WordFilters): Word[] {
   )
 }
 
+/** How many words each collection holds (a word can be in several). */
+export function countByCollection(words: readonly Word[]): Map<string, number> {
+  const counts = new Map<string, number>()
+  for (const w of words) for (const id of w.collectionIds) counts.set(id, (counts.get(id) ?? 0) + 1)
+  return counts
+}
+
 const byTerm = (a: Word, b: Word) => a.term.localeCompare(b.term, 'en', { sensitivity: 'base' })
 
 /** Returns a new sorted array (`toSorted`); the input is never mutated. */

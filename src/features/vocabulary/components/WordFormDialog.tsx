@@ -1,7 +1,5 @@
-import { useId } from 'react'
 import {
-  Button,
-  Dialog,
+  FormDialog,
   SelectField,
   TextAreaField,
   TextField,
@@ -43,7 +41,6 @@ export function WordFormDialog({
 }: WordFormDialogProps) {
   const t = useT()
   const f = t.vocabulary.form
-  const formId = useId()
   const { draft, set, toggleCollection, errors, duplicate, saving, submit } = useWordForm({
     word,
     defaultCollectionId,
@@ -61,106 +58,97 @@ export function WordFormDialog({
   ]
 
   return (
-    <Dialog
+    <FormDialog
       open={open}
       onClose={onClose}
+      onSubmit={submit}
       size="lg"
       title={word ? f.editTitle : f.addTitle}
       description={f.description}
-      footer={
-        <>
-          <Button variant="ghost" onClick={onClose}>
-            {t.common.cancel}
-          </Button>
-          <Button variant="primary" type="submit" form={formId} disabled={saving}>
-            {word ? t.common.saveChanges : t.common.save}
-          </Button>
-        </>
-      }
+      submitLabel={word ? t.common.saveChanges : t.common.save}
+      busy={saving}
     >
-      <form id={formId} className={styles.form} onSubmit={submit} noValidate>
-        <div className={styles.formRow}>
-          <TextField
-            label={f.term}
-            placeholder={f.termPlaceholder}
-            value={draft.term}
-            onChange={(e) => set('term', e.target.value)}
-            error={duplicate ? f.duplicate(duplicate) : errors.term && f[errors.term]}
-            data-autofocus
-            autoCapitalize="off"
-            autoComplete="off"
-            spellCheck={false}
-            lang="en"
-            maxLength={TERM_MAX}
-          />
-          <TextField
-            label={f.translation}
-            placeholder={f.translationPlaceholder}
-            value={draft.translation}
-            onChange={(e) => set('translation', e.target.value)}
-            error={errors.translation && f[errors.translation]}
-            autoComplete="off"
-            lang="uk"
-            maxLength={TRANSLATION_MAX}
-          />
-        </div>
+      <div className={styles.formRow}>
+        <TextField
+          label={f.term}
+          placeholder={f.termPlaceholder}
+          value={draft.term}
+          onChange={(e) => set('term', e.target.value)}
+          error={duplicate ? f.duplicate(duplicate) : errors.term && f[errors.term]}
+          data-autofocus
+          autoCapitalize="off"
+          autoComplete="off"
+          spellCheck={false}
+          lang="en"
+          maxLength={TERM_MAX}
+        />
+        <TextField
+          label={f.translation}
+          placeholder={f.translationPlaceholder}
+          value={draft.translation}
+          onChange={(e) => set('translation', e.target.value)}
+          error={errors.translation && f[errors.translation]}
+          autoComplete="off"
+          lang="uk"
+          maxLength={TRANSLATION_MAX}
+        />
+      </div>
+      <TextAreaField
+        label={f.definition}
+        placeholder={f.definitionPlaceholder}
+        value={draft.definition}
+        onChange={(e) => set('definition', e.target.value)}
+        rows={2}
+        lang="en"
+        maxLength={TEXT_MAX}
+      />
+      <div className={styles.formRow3}>
+        <SelectField
+          label={f.partOfSpeech}
+          options={posOptions}
+          value={draft.partOfSpeech}
+          onChange={(v) => set('partOfSpeech', v)}
+        />
+        <SelectField
+          label={f.level}
+          options={levelOptions}
+          value={draft.level}
+          onChange={(v) => set('level', v)}
+        />
+        <TextField
+          label={f.phonetic}
+          placeholder="/ˈwɜːd/"
+          value={draft.phonetic}
+          onChange={(e) => set('phonetic', e.target.value)}
+          autoComplete="off"
+          maxLength={TEXT_MAX}
+        />
+      </div>
+      <div className={styles.formRow}>
         <TextAreaField
-          label={f.definition}
-          placeholder={f.definitionPlaceholder}
-          value={draft.definition}
-          onChange={(e) => set('definition', e.target.value)}
+          label={f.example}
+          placeholder={f.examplePlaceholder}
+          value={draft.example}
+          onChange={(e) => set('example', e.target.value)}
           rows={2}
           lang="en"
           maxLength={TEXT_MAX}
         />
-        <div className={styles.formRow3}>
-          <SelectField
-            label={f.partOfSpeech}
-            options={posOptions}
-            value={draft.partOfSpeech}
-            onChange={(v) => set('partOfSpeech', v)}
-          />
-          <SelectField
-            label={f.level}
-            options={levelOptions}
-            value={draft.level}
-            onChange={(v) => set('level', v)}
-          />
-          <TextField
-            label={f.phonetic}
-            placeholder="/ˈwɜːd/"
-            value={draft.phonetic}
-            onChange={(e) => set('phonetic', e.target.value)}
-            autoComplete="off"
-            maxLength={TEXT_MAX}
-          />
-        </div>
-        <div className={styles.formRow}>
-          <TextAreaField
-            label={f.example}
-            placeholder={f.examplePlaceholder}
-            value={draft.example}
-            onChange={(e) => set('example', e.target.value)}
-            rows={2}
-            lang="en"
-            maxLength={TEXT_MAX}
-          />
-          <TextAreaField
-            label={f.exampleTranslation}
-            value={draft.exampleTranslation}
-            onChange={(e) => set('exampleTranslation', e.target.value)}
-            rows={2}
-            lang="uk"
-            maxLength={TEXT_MAX}
-          />
-        </div>
-        <WordFormExtras
-          draft={draft}
-          set={set}
-          collections={collections}
-          onToggleCollection={toggleCollection}
+        <TextAreaField
+          label={f.exampleTranslation}
+          value={draft.exampleTranslation}
+          onChange={(e) => set('exampleTranslation', e.target.value)}
+          rows={2}
+          lang="uk"
+          maxLength={TEXT_MAX}
         />
-      </form>
-    </Dialog>
+      </div>
+      <WordFormExtras
+        draft={draft}
+        set={set}
+        collections={collections}
+        onToggleCollection={toggleCollection}
+      />
+    </FormDialog>
   )
 }

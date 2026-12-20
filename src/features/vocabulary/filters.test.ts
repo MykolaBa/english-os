@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { Word } from '@/lib/db/types'
 import {
+  countByCollection,
   DEFAULT_FILTERS,
   filterWords,
   filtersFromParams,
@@ -52,6 +53,18 @@ describe('filterWords', () => {
     ).toHaveLength(1)
     expect(filterWords(words, { ...DEFAULT_FILTERS, collectionId: 'it' })[0]?.term).toBe('deploy')
     expect(filterWords(words, { ...DEFAULT_FILTERS, favoritesOnly: true })).toHaveLength(1)
+  })
+})
+
+describe('countByCollection', () => {
+  it('counts a word once in each of its collections', () => {
+    const counts = countByCollection([
+      word('deploy', { collectionIds: ['it', 'work'] }),
+      word('merge', { collectionIds: ['it'] }),
+      word('agenda', { collectionIds: [] }),
+    ])
+    expect(Object.fromEntries(counts)).toEqual({ it: 2, work: 1 })
+    expect(countByCollection([]).size).toBe(0)
   })
 })
 

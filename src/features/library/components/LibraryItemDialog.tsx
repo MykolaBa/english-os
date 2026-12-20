@@ -1,6 +1,6 @@
-import { useId, useRef, useState, type FormEvent } from 'react'
+import { useRef, useState, type FormEvent } from 'react'
 import { FileUp } from 'lucide-react'
-import { Button, Dialog, TextAreaField, TextField } from '@/components/ui'
+import { Button, FormDialog, TextAreaField, TextField } from '@/components/ui'
 import { useT } from '@/i18n'
 import { LIBRARY_TEXT_MAX, LIBRARY_TITLE_MAX, TEXT_MAX, URL_MAX } from '@/lib/db/limits'
 import type { LibraryItem } from '@/lib/db/types'
@@ -16,7 +16,6 @@ import {
   type LibraryDraftError,
 } from '../libraryRepo'
 import { guessTitle } from '../text'
-import styles from '../Library.module.scss'
 
 interface Props {
   /** Edit mode when given. */
@@ -29,7 +28,6 @@ interface Props {
 export function LibraryItemDialog({ item, onClose, onSaved }: Props) {
   const t = useT()
   const f = t.library.form
-  const formId = useId()
   const fileRef = useRef<HTMLInputElement>(null)
   const [draft, setDraft] = useState<LibraryDraft>(() =>
     item ? itemToDraft(item) : EMPTY_LIBRARY_DRAFT,
@@ -75,85 +73,76 @@ export function LibraryItemDialog({ item, onClose, onSaved }: Props) {
   }
 
   return (
-    <Dialog
+    <FormDialog
       open
       onClose={onClose}
+      onSubmit={submit}
       size="lg"
       title={item ? f.editTitle : f.addTitle}
       description={f.description}
-      footer={
-        <>
-          <Button variant="ghost" onClick={onClose}>
-            {t.common.cancel}
-          </Button>
-          <Button variant="primary" type="submit" form={formId} disabled={saving}>
-            {t.common.save}
-          </Button>
-        </>
-      }
+      submitLabel={t.common.save}
+      busy={saving}
     >
-      <form id={formId} onSubmit={submit} noValidate className={styles.form}>
-        <TextField
-          label={f.title}
-          placeholder={f.titlePlaceholder}
-          value={draft.title}
-          maxLength={LIBRARY_TITLE_MAX}
-          onChange={(e) => set('title', e.target.value)}
-          data-autofocus
-          lang="en"
+      <TextField
+        label={f.title}
+        placeholder={f.titlePlaceholder}
+        value={draft.title}
+        maxLength={LIBRARY_TITLE_MAX}
+        onChange={(e) => set('title', e.target.value)}
+        data-autofocus
+        lang="en"
+      />
+      <TextField
+        label={f.url}
+        placeholder={f.urlPlaceholder}
+        value={draft.url}
+        maxLength={URL_MAX}
+        inputMode="url"
+        autoComplete="off"
+        onChange={(e) => set('url', e.target.value)}
+        error={error === 'badUrl' ? f.errors.badUrl : undefined}
+      />
+      <TextAreaField
+        label={f.text}
+        placeholder={f.textPlaceholder}
+        value={draft.text}
+        rows={9}
+        maxLength={LIBRARY_TEXT_MAX}
+        onChange={(e) => set('text', e.target.value)}
+        error={error === 'needContent' ? f.errors.needContent : undefined}
+        lang="en"
+      />
+      <div>
+        <input
+          ref={fileRef}
+          type="file"
+          accept=".txt,text/plain"
+          hidden
+          onChange={(e) => void importFile(e.target.files?.[0])}
         />
-        <TextField
-          label={f.url}
-          placeholder={f.urlPlaceholder}
-          value={draft.url}
-          maxLength={URL_MAX}
-          inputMode="url"
-          autoComplete="off"
-          onChange={(e) => set('url', e.target.value)}
-          error={error === 'badUrl' ? f.errors.badUrl : undefined}
-        />
-        <TextAreaField
-          label={f.text}
-          placeholder={f.textPlaceholder}
-          value={draft.text}
-          rows={9}
-          maxLength={LIBRARY_TEXT_MAX}
-          onChange={(e) => set('text', e.target.value)}
-          error={error === 'needContent' ? f.errors.needContent : undefined}
-          lang="en"
-        />
-        <div>
-          <input
-            ref={fileRef}
-            type="file"
-            accept=".txt,text/plain"
-            hidden
-            onChange={(e) => void importFile(e.target.files?.[0])}
-          />
-          <Button
-            size="sm"
-            variant="ghost"
-            icon={<FileUp />}
-            onClick={() => fileRef.current?.click()}
-          >
-            {f.importFile}
-          </Button>
-        </div>
-        <TextField
-          label={f.tags}
-          hint={f.tagsHint}
-          value={draft.tags}
-          onChange={(e) => set('tags', e.target.value)}
-          autoComplete="off"
-        />
-        <TextAreaField
-          label={f.notes}
-          value={draft.notes}
-          rows={2}
-          maxLength={TEXT_MAX}
-          onChange={(e) => set('notes', e.target.value)}
-        />
-      </form>
-    </Dialog>
+        <Button
+          size="sm"
+          variant="ghost"
+          icon={<FileUp />}
+          onClick={() => fileRef.current?.click()}
+        >
+          {f.importFile}
+        </Button>
+      </div>
+      <TextField
+        label={f.tags}
+        hint={f.tagsHint}
+        value={draft.tags}
+        onChange={(e) => set('tags', e.target.value)}
+        autoComplete="off"
+      />
+      <TextAreaField
+        label={f.notes}
+        value={draft.notes}
+        rows={2}
+        maxLength={TEXT_MAX}
+        onChange={(e) => set('notes', e.target.value)}
+      />
+    </FormDialog>
   )
 }
