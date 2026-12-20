@@ -1,17 +1,20 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useReducer, useRef, type FormEvent } from 'react'
 import { Button, LeaveGuard, ProgressBar } from '@/components/ui'
 import { useT } from '@/i18n'
-import {
-  checkExercise,
-  orderedSentence,
-  type AttemptResult,
-  type CheckResult,
-} from '@/lib/exercises/check'
-import type { Exercise, ExerciseResponse } from '@/lib/exercises/types'
+import type { AttemptResult } from '@/lib/exercises/check'
+import type { Exercise } from '@/lib/exercises/types'
 import { ExerciseFeedback } from './ExerciseFeedback'
-import { ListenButtons } from './ListenButtons'
 import { ChoiceInput, OrderInput, TextAnswer } from './ExerciseInputs'
+import { ExercisePrompt } from './ExercisePrompt'
 import { ExerciseResult } from './ExerciseResult'
+import {
+  hasAnswer,
+  responseOf,
+  roundInProgress,
+  roundReducer,
+  roundResult,
+  startRound,
+} from './round'
 import styles from './Exercises.module.scss'
 
 interface ExerciseRunnerProps {
@@ -26,13 +29,8 @@ interface ExerciseRunnerProps {
 /** Plays a list of exercises one by one: answer → check → explanation → next → result. */
 export function ExerciseRunner({ exercises, passScore, onComplete, onClose }: ExerciseRunnerProps) {
   const t = useT().exercises
-  const [index, setIndex] = useState(0)
-  const [text, setText] = useState('')
-  const [choice, setChoice] = useState<number | null>(null)
-  const [picked, setPicked] = useState<number[]>([])
-  const [checked, setChecked] = useState<CheckResult | null>(null)
-  const [mistakes, setMistakes] = useState<string[]>([])
-  const [result, setResult] = useState<AttemptResult | null>(null)
+  const [round, dispatch] = useReducer(roundReducer, undefined, startRound)
+  const { index, checked } = round
   const formRef = useRef<HTMLFormElement>(null)
 
   // After checking, move focus to "Continue" so Enter / Space keeps the flow going
@@ -41,110 +39,57 @@ export function ExerciseRunner({ exercises, passScore, onComplete, onClose }: Ex
     if (checked) formRef.current?.querySelector<HTMLButtonElement>('button[type="submit"]')?.focus()
   }, [checked])
 
-  /** Clears everything that belongs to the exercise on screen. */
-  const resetStep = () => {
-    setText('')
-    setChoice(null)
-    setPicked([])
-    setChecked(null)
-  }
-
-  const exercise = exercises[index]
-  if (result) {
+  if (round.result) {
     return (
       <ExerciseResult
-        result={result}
+        result={round.result}
         exercises={exercises}
         passScore={passScore}
-        onRetry={() => {
-          setIndex(0)
-          setMistakes([])
-          setResult(null)
-          resetStep()
-        }}
+        onRetry={() => dispatch({ type: 'retry' })}
         onClose={onClose}
       />
     )
   }
+  const exercise = exercises[index]
   if (!exercise) return null
 
-  const response: ExerciseResponse | null =
-    exercise.type === 'choice'
-      ? choice
-      : exercise.type === 'order'
-        ? orderedSentence(exercise, picked)
-        : text
-  const canCheck = response !== null && response !== ''
-
-  const check = (value: ExerciseResponse = response ?? '') => {
-    const outcome = checkExercise(exercise, value)
-    setChecked(outcome)
-    if (!outcome.correct) setMistakes((m) => [...m, exercise.id])
-  }
-
-  const next = () => {
-    if (index === exercises.length - 1) {
-      const final = {
-        correct: exercises.length - mistakes.length,
-        total: exercises.length,
-        mistakes,
-      }
-      setResult(final)
-      onComplete(final)
-      return
-    }
-    setIndex(index + 1)
-    resetStep()
-  }
+  const response = responseOf(exercise, round)
+  const isLast = index === exercises.length - 1
 
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    if (checked) next()
-    else if (canCheck) check()
+    if (checked) {
+      dispatch({ type: 'next', total: exercises.length })
+      if (isLast) onComplete(roundResult(round, exercises.length))
+    } else if (hasAnswer(response)) {
+      dispatch({ type: 'check', exercise, response })
+    }
   }
-
-  // Something answered and not finished yet: leaving would lose it, so ask first.
-  const inProgress = index > 0 || checked !== null
 
   return (
     <form ref={formRef} className={styles.runner} onSubmit={submit} aria-label={t.label}>
-      <LeaveGuard active={inProgress} />
+      <LeaveGuard active={roundInProgress(round)} />
       <div className={styles.runnerHeader}>
         <ProgressBar value={index / exercises.length} label={t.label} size="sm" />
         <span>{t.progress(index + 1, exercises.length)}</span>
       </div>
 
-      <p className={styles.task}>
-        {exercise.type === 'transform' ? exercise.instruction : t.types[exercise.type]}
-      </p>
-      {exercise.audio && <ListenButtons key={`${exercise.id}:audio`} text={exercise.audio} />}
-      {exercise.type !== 'order' && (
-        <p className={styles.prompt} lang={exercise.promptLang ?? 'en'}>
-          {exercise.prompt}
-        </p>
-      )}
-      {(exercise.type === 'order' || exercise.type === 'gap') && exercise.translation && (
-        <p className={styles.translation} lang="uk">
-          {exercise.translation}
-        </p>
-      )}
+      <ExercisePrompt exercise={exercise} />
 
       {exercise.type === 'choice' && (
         <ChoiceInput
           exercise={exercise}
-          selected={choice}
+          selected={round.choice}
           revealed={checked !== null}
-          onSelect={(i) => {
-            setChoice(i)
-            check(i) // a click is the answer — no separate "check" step
-          }}
+          // A click is the answer: no separate "Check" step.
+          onSelect={(i) => dispatch({ type: 'check', exercise, response: i })}
         />
       )}
       {(exercise.type === 'gap' || exercise.type === 'transform') && (
         <TextAnswer
           key={exercise.id}
-          value={text}
-          onChange={setText}
+          value={round.text}
+          onChange={(text) => dispatch({ type: 'write', text })}
           correct={checked ? checked.correct : null}
           label={t.answerLabel}
         />
@@ -152,9 +97,9 @@ export function ExerciseRunner({ exercises, passScore, onComplete, onClose }: Ex
       {exercise.type === 'order' && (
         <OrderInput
           exercise={exercise}
-          picked={picked}
+          picked={round.picked}
           revealed={checked !== null}
-          onChange={setPicked}
+          onChange={(picked) => dispatch({ type: 'arrange', picked })}
         />
       )}
 
@@ -163,11 +108,11 @@ export function ExerciseRunner({ exercises, passScore, onComplete, onClose }: Ex
       <div className={styles.actions}>
         {checked ? (
           <Button type="submit" variant="primary" size="lg">
-            {index === exercises.length - 1 ? t.finish : t.continue}
+            {isLast ? t.finish : t.continue}
           </Button>
         ) : (
           exercise.type !== 'choice' && (
-            <Button type="submit" variant="primary" size="lg" disabled={!canCheck}>
+            <Button type="submit" variant="primary" size="lg" disabled={!hasAnswer(response)}>
               {t.check}
             </Button>
           )

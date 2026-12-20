@@ -8,6 +8,7 @@ import { useSettings, type ReviewMode } from '@/stores/settingsStore'
 import { toast } from '@/stores/toastStore'
 import { previewIntervals } from '@/lib/srs/scheduler'
 import { recordAnswer } from '../reviewRepo'
+import { useReviewKeys } from '../useReviewKeys'
 import {
   completedCount,
   currentWord,
@@ -21,13 +22,6 @@ import { KnownWordButton } from './KnownWordButton'
 import { RatingBar } from './RatingBar'
 import { TypingCard } from './TypingCard'
 import styles from '../Review.module.scss'
-
-const RATING_KEYS: Record<string, ReviewRating> = {
-  '1': 'again',
-  '2': 'hard',
-  '3': 'good',
-  '4': 'easy',
-}
 
 interface ReviewSessionProps {
   words: Word[]
@@ -95,24 +89,14 @@ export function ReviewSession({ words, mode, kind, onFinish }: ReviewSessionProp
   // Only for a word met for the first time, and never in practice rounds.
   const canSkipKnown = kind === 'scheduled' && word?.srs.status === 'new' && !busy
 
-  // Keyboard: Space/Enter reveals, 1–4 rate, Escape ends. Ignored while typing an answer.
-  const onKey = useEffectEvent((e: KeyboardEvent) => {
-    if (e.target instanceof HTMLInputElement || e.metaKey || e.ctrlKey || e.altKey) return
-    if (e.key === 'Escape') return onFinish(state)
-    if (typing) return
-    if (!state.revealed && (e.key === ' ' || e.key === 'Enter')) {
-      e.preventDefault()
-      reveal()
-    } else if (canRate && RATING_KEYS[e.key]) {
-      e.preventDefault()
-      void answer(RATING_KEYS[e.key]!)
-    }
+  useReviewKeys({
+    typing,
+    revealed: state.revealed,
+    canRate,
+    onReveal: reveal,
+    onRate: (rating) => void answer(rating),
+    onEnd: () => onFinish(state),
   })
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => onKey(e)
-    window.addEventListener('keydown', handler)
-    return () => window.removeEventListener('keydown', handler)
-  }, [])
 
   if (!word) return null
   const done = completedCount(state)

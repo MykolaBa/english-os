@@ -1,9 +1,7 @@
 import { useMemo, useState } from 'react'
-import { Dumbbell, Layers, Play, Plus, Sparkles } from 'lucide-react'
-import { Link } from 'react-router'
-import { Button, ButtonLink, Card, EmptyState, SelectField } from '@/components/ui'
+import { Layers, Plus, Sparkles } from 'lucide-react'
+import { ButtonLink, Card, EmptyState, SelectField } from '@/components/ui'
 import { useT } from '@/i18n'
-import { formatDue } from '@/lib/date'
 import type { Word } from '@/lib/db/types'
 import { useSettings, type ReviewMode } from '@/stores/settingsStore'
 import { CollectionIcon } from '@/features/vocabulary/components/CollectionIcon'
@@ -11,11 +9,13 @@ import { useCollections } from '@/features/vocabulary/hooks'
 import type { SessionKind } from '../session'
 import { ModePicker } from './ModePicker'
 import { PracticeCard } from './PracticeCard'
+import { QueueHeadline } from './QueueHeadline'
 import { ReviewForecast, ReviewStats } from './ReviewStats'
+import { StartActions } from './StartActions'
 import type { ReviewData } from '../hooks'
 import { wantsNewWord } from '../newWords'
 import { overviewStats } from '../overviewStats'
-import { buildPracticeQueue, buildQueue, estimateMinutes } from '../queue'
+import { buildPracticeQueue, buildQueue } from '../queue'
 import styles from '../Review.module.scss'
 
 interface ReviewOverviewProps {
@@ -24,8 +24,7 @@ interface ReviewOverviewProps {
 }
 
 export function ReviewOverview({ data, onStart }: ReviewOverviewProps) {
-  const t = useT()
-  const o = t.review.overview
+  const o = useT().review.overview
   const newPerDay = useSettings((s) => s.newWordsPerDay)
   const newLevels = useSettings((s) => s.newWordLevels)
   const newCollections = useSettings((s) => s.newWordCollections)
@@ -58,8 +57,6 @@ export function ReviewOverview({ data, onStart }: ReviewOverviewProps) {
   )
 
   const due = queue.filter((w) => w.srs.status !== 'new').length
-  const fresh = queue.length - due
-  const { nextDue } = stats
 
   if (data.words.length === 0) {
     return (
@@ -81,30 +78,7 @@ export function ReviewOverview({ data, onStart }: ReviewOverviewProps) {
   return (
     <div className={styles.overview}>
       <section className={styles.startPanel}>
-        {queue.length > 0 ? (
-          <>
-            <h2 className={styles.startHeadline}>{o.headline(due, fresh)}</h2>
-            <p className={styles.startMeta}>{o.estimate(estimateMinutes(due, fresh))}</p>
-            {(newLevels.length > 0 || newCollections.length > 0) && (
-              <p className={styles.startMeta}>
-                {o.newFilter(
-                  newLevels.length > 0 ? newLevels.join(', ') : null,
-                  newCollections.length,
-                )}{' '}
-                <Link to="/settings">{o.changeFilter}</Link>
-              </p>
-            )}
-          </>
-        ) : (
-          <>
-            <h2 className={styles.startHeadline}>{o.doneTitle}</h2>
-            <p className={styles.startMeta}>
-              {o.doneText(
-                nextDue === null ? null : formatDue(nextDue, t.locale, t.common.justNow, now),
-              )}
-            </p>
-          </>
-        )}
+        <QueueHeadline due={due} fresh={queue.length - due} nextDue={stats.nextDue} now={now} />
 
         <div className={styles.startOptions}>
           <ModePicker value={mode} onChange={(reviewMode) => update({ reviewMode })} />
@@ -123,40 +97,13 @@ export function ReviewOverview({ data, onStart }: ReviewOverviewProps) {
           />
         </div>
 
-        <div className={styles.startActions}>
-          {queue.length > 0 ? (
-            <Button
-              variant="primary"
-              size="lg"
-              icon={<Play />}
-              onClick={() => onStart(queue, mode, 'scheduled')}
-            >
-              {o.start}
-            </Button>
-          ) : (
-            <>
-              {/* Caught up: practising what you know comes first; new words are optional. */}
-              {practiceQueue.length > 0 && (
-                <Button
-                  variant="primary"
-                  size="lg"
-                  icon={<Dumbbell />}
-                  onClick={() => onStart(practiceQueue, mode, 'practice')}
-                >
-                  {t.review.practice.title}
-                </Button>
-              )}
-              <Button
-                variant={practiceQueue.length > 0 ? 'ghost' : 'primary'}
-                size="lg"
-                icon={<Plus />}
-                onClick={() => setExtraNew((n) => n + 5)}
-              >
-                {o.learnMore}
-              </Button>
-            </>
-          )}
-        </div>
+        <StartActions
+          queued={queue.length}
+          practicable={practiceQueue.length}
+          onStart={() => onStart(queue, mode, 'scheduled')}
+          onPractice={() => onStart(practiceQueue, mode, 'practice')}
+          onLearnMore={() => setExtraNew((n) => n + 5)}
+        />
       </section>
 
       <PracticeCard
