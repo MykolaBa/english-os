@@ -11,7 +11,9 @@ key concepts/how to test. Don't dump huge explanations. Chat with the owner in U
 React 19 · TypeScript (strict) · Vite · SCSS modules · React Router (`react-router`) ·
 Dexie (IndexedDB) + `dexie-react-hooks` · Zustand · zod · lucide-react · vite-plugin-pwa ·
 Vitest + Testing Library + fake-indexeddb · Recharts (Statistics page only, lazy-loaded).
-No backend, no paid APIs, no API keys. Ask before adding any dependency.
+No paid APIs, no API keys in the frontend. Ask before adding any dependency.
+The only server code is `api/sync.ts` (a Vercel Function + private Vercel Blob, `@vercel/blob`):
+it checks the sync key (`SYNC_SECRET`) and stores the devices' gzip copy without reading it.
 
 ## Commands
 - `npm run dev` — dev server
@@ -38,6 +40,13 @@ No backend, no paid APIs, no API keys. Ask before adding any dependency.
   `interviewAnswers` v5 + `writings` v6 + `recordings` v7 + `listeningProgress` v8 + `library` v9). New tables also go into the
   backup schema (with a `.default([])` so older backups still restore) — except
   `recordings`: audio Blobs stay on the device and the UI says so.
+- **Sync**: devices merge the cloud copy themselves (`features/sync/merge.ts`, pure, tested):
+  words take details from the side edited last and SRS from the side reviewed last; logs are
+  joined by content; progress keeps earliest first-time dates and best scores. Every delete
+  of a word, collection, library item or writing calls `recordDeletion()` in the same
+  transaction (include `db.meta`), or the other device brings it back. New synced data goes
+  into `backupDataSchema`, `readAllData`, `mergeData`, `applyMerged` and `canonical`.
+  The sync key lives in `englishos:sync` (never in settings, which go into backups).
 - **Reads in components** via `useLiveQuery` (auto-refresh). Zustand only for UI/session state
   and settings (`localStorage`, key `englishos:settings`) — never a second copy of DB data.
 - **Activity log**: every meaningful learning action calls `logActivity()` (with XP). Dashboard,

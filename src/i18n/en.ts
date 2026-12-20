@@ -442,6 +442,40 @@ export const en = {
     tooLarge: 'The file is larger than 10 MB.',
   },
 
+  sync: {
+    title: 'Sync between devices',
+    description:
+      'Your phone and computer share progress through your own private cloud copy. It syncs by itself when you open the app, come back to it or get online.',
+    keyLabel: 'Sync key',
+    keyHint: 'The same key on every device. Keep it private: whoever has it can read your progress.',
+    connect: 'Connect this device',
+    connecting: 'Connecting…',
+    connected: 'This device is connected.',
+    syncNow: 'Sync now',
+    syncing: 'Syncing…',
+    last: (when: string | null) => (when ? `Last synced ${when}.` : 'Not synced yet.'),
+    copyLink: 'Copy link for another device',
+    linkCopied: 'Link copied',
+    linkCopiedText: 'Open it on your other device to connect it. Don’t share it with anyone.',
+    linkFailed: 'Couldn’t copy the link',
+    disconnect: 'Disconnect this device',
+    disconnectTitle: 'Disconnect this device from sync?',
+    disconnectText:
+      'Your data stays on this device, it just stops syncing. You can connect again with the same key.',
+    disconnected: 'Sync turned off on this device',
+    done: 'Synced',
+    paired: 'Device connected',
+    pairedText: 'Your progress will sync automatically.',
+    audioNote: 'Voice recordings and settings stay on each device.',
+    problems: {
+      wrongKey: 'This key doesn’t match the one on the server.',
+      notConfigured: 'Sync isn’t set up on the server yet.',
+      offline: 'You’re offline. It will sync when you’re back online.',
+      appOutdated: 'Another device uses a newer version of EnglishOS. Reload the app to update it.',
+      failed: 'Couldn’t sync. It will try again later.',
+    },
+  },
+
   transfer: {
     import: 'Import',
     export: 'Export',

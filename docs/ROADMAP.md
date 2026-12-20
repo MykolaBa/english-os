@@ -16,6 +16,15 @@ MVP = phases 0–4: after phase 4 EnglishOS is usable every day on desktop and p
 | 9 | Study planner, personal library, subtle gamification (achievements) | ✅ Done |
 | 10 | Optional AI features behind a backend proxy | ⏳ Next |
 
+## Sync between devices
+- A private cloud copy on Vercel (one gzip file in a private Blob store behind `/api/sync`,
+  guarded by a sync key); ETags make uploads conditional, unchanged copies aren't downloaded
+- Each device merges the copy into its own database in one transaction: words, reviews,
+  XP history, progress, writing and the library from both devices; deletions travel as
+  tombstones. Voice recordings and settings stay on each device
+- Syncs by itself on start, on return to the app, when leaving it, when getting online and
+  every 10 minutes; Settings show the status, "Sync now", a pairing link and disconnect
+
 ## Starter vocabulary: 2000 words
 - 2000 words, phrasal verbs, collocations, linking words and idioms (A1–C1) in 24 topic
   collections, each with IPA, part of speech, a Ukrainian translation, an English definition

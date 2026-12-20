@@ -40,15 +40,19 @@ export async function saveQuizResult(
           .where('id')
           .anyOf(wordIds(result.mistakes))
           .modify((w) => {
-            if (!w.collectionIds.includes(MISTAKES_COLLECTION_ID))
+            if (!w.collectionIds.includes(MISTAKES_COLLECTION_ID)) {
               w.collectionIds.push(MISTAKES_COLLECTION_ID)
+              w.updatedAt = now
+            }
           })
         if (clearing) {
           await db.words
             .where('id')
             .anyOf(wordIds(correct))
             .modify((w) => {
+              if (!w.collectionIds.includes(MISTAKES_COLLECTION_ID)) return
               w.collectionIds = w.collectionIds.filter((c) => c !== MISTAKES_COLLECTION_ID)
+              w.updatedAt = now
             })
         }
       }

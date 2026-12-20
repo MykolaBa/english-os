@@ -1,5 +1,6 @@
 import { logActivity } from '@/lib/activity/activityRepo'
 import { db } from '@/lib/db/db'
+import { recordDeletion } from '@/lib/db/tombstones'
 import type { Collection, Word } from '@/lib/db/types'
 import { createId } from '@/lib/id'
 import { createInitialSrs, draftToFields, normalizeTerm, type WordDraft } from './model'
@@ -61,9 +62,10 @@ export async function updateWord(id: string, draft: WordDraft): Promise<void> {
 
 /** Deletes the word together with its review history. */
 export async function deleteWord(id: string): Promise<void> {
-  await db.transaction('rw', db.words, db.reviewLogs, async () => {
+  await db.transaction('rw', db.words, db.reviewLogs, db.meta, async () => {
     await db.reviewLogs.where('wordId').equals(id).delete()
     await db.words.delete(id)
+    await recordDeletion('words', [id])
   })
 }
 
@@ -73,6 +75,7 @@ export async function toggleFavorite(id: string): Promise<void> {
     .equals(id)
     .modify((w) => {
       w.favorite = !w.favorite
+      w.updatedAt = Date.now()
     })
 }
 
@@ -97,13 +100,16 @@ export async function createCollection(name: string, description?: string): Prom
 
 /** Removes the collection; its words stay in the vocabulary. */
 export async function deleteCollection(id: string): Promise<void> {
-  await db.transaction('rw', db.words, db.collections, async () => {
+  await db.transaction('rw', db.words, db.collections, db.meta, async () => {
+    const now = Date.now()
     await db.words
       .where('collectionIds')
       .equals(id)
       .modify((w) => {
         w.collectionIds = w.collectionIds.filter((c) => c !== id)
+        w.updatedAt = now
       })
     await db.collections.delete(id)
+    await recordDeletion('collections', [id], now)
   })
 }

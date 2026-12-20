@@ -29,6 +29,8 @@ export default defineConfig({
       },
       workbox: {
         navigateFallback: '/index.html',
+        // The sync endpoint is never answered from the app shell or a cache.
+        navigateFallbackDenylist: [/^\/api\//],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.(googleapis|gstatic)\.com\/.*/i,

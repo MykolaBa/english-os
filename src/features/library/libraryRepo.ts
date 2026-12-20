@@ -1,5 +1,6 @@
 import { logActivity } from '@/lib/activity/activityRepo'
 import { db } from '@/lib/db/db'
+import { recordDeletion } from '@/lib/db/tombstones'
 import { LIBRARY_TEXT_MAX, LIBRARY_TITLE_MAX, TEXT_MAX } from '@/lib/db/limits'
 import type { LibraryItem, LibraryStatus } from '@/lib/db/types'
 import { createId } from '@/lib/id'
@@ -85,7 +86,10 @@ export async function setLibraryStatus(id: string, status: LibraryStatus, now = 
 }
 
 export async function deleteLibraryItem(id: string) {
-  await db.library.delete(id)
+  await db.transaction('rw', db.library, db.meta, async () => {
+    await db.library.delete(id)
+    await recordDeletion('library', [id])
+  })
 }
 
 export const itemToDraft = (i: LibraryItem): LibraryDraft => ({

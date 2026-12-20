@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import { db } from '@/lib/db/db'
+import { SYNC_MARK_KEY } from '@/lib/db/syncMark'
 import {
   activitySchema,
   collectionSchema,
@@ -19,37 +20,41 @@ import { currentSettings, sanitizeSettings, useSettings } from '@/stores/setting
 /** Bump when the file layout changes; older files must stay readable. */
 export const BACKUP_FORMAT = 1
 
+/** All learning data (recordings excepted): the backup's body, also what sync exchanges. */
+export const backupDataSchema = z.object({
+  words: z.array(wordSchema),
+  collections: z.array(collectionSchema),
+  reviewLogs: z.array(reviewLogSchema),
+  activity: z.array(activitySchema),
+  meta: z.array(metaSchema),
+  /** Added with database v2; missing in older backups. */
+  lessonProgress: z.array(lessonProgressSchema).default([]),
+  /** Added with database v3. */
+  quizResults: z.array(quizResultSchema).default([]),
+  /** Added with database v4. */
+  readingProgress: z.array(readingProgressSchema).default([]),
+  /** Added with database v5. */
+  interviewAnswers: z.array(interviewAnswerSchema).default([]),
+  /** Added with database v6. */
+  writings: z.array(writingSchema).default([]),
+  /** Added with database v8 (v7's recordings are never in backups). */
+  listeningProgress: z.array(listeningProgressSchema).default([]),
+  /** Added with database v9. */
+  library: z.array(libraryItemSchema).default([]),
+})
+
 const backupSchema = z.object({
   app: z.literal('englishos'),
   format: z.number().int().positive(),
   exportedAt: z.string(),
-  data: z.object({
-    words: z.array(wordSchema),
-    collections: z.array(collectionSchema),
-    reviewLogs: z.array(reviewLogSchema),
-    activity: z.array(activitySchema),
-    meta: z.array(metaSchema),
-    /** Added with database v2; missing in older backups. */
-    lessonProgress: z.array(lessonProgressSchema).default([]),
-    /** Added with database v3. */
-    quizResults: z.array(quizResultSchema).default([]),
-    /** Added with database v4. */
-    readingProgress: z.array(readingProgressSchema).default([]),
-    /** Added with database v5. */
-    interviewAnswers: z.array(interviewAnswerSchema).default([]),
-    /** Added with database v6. */
-    writings: z.array(writingSchema).default([]),
-    /** Added with database v8 (v7's recordings are never in backups). */
-    listeningProgress: z.array(listeningProgressSchema).default([]),
-    /** Added with database v9. */
-    library: z.array(libraryItemSchema).default([]),
-  }),
+  data: backupDataSchema,
   settings: z.unknown().optional(),
 })
 
 export type Backup = z.infer<typeof backupSchema>
 
-export async function createBackup(now = new Date()): Promise<Backup> {
+/** Reads every synced/backed-up table (call inside a transaction for a consistent view). */
+export async function readAllData(): Promise<Backup['data']> {
   const [
     words,
     collections,
@@ -78,23 +83,43 @@ export async function createBackup(now = new Date()): Promise<Backup> {
     db.library.toArray(),
   ])
   return {
+    words,
+    collections,
+    reviewLogs,
+    activity,
+    meta,
+    lessonProgress,
+    quizResults,
+    readingProgress,
+    interviewAnswers,
+    writings,
+    listeningProgress,
+    library,
+  }
+}
+
+/** The tables in backups and sync, for transactions over all of them. */
+export const dataTables = () => [
+  db.words,
+  db.collections,
+  db.reviewLogs,
+  db.activity,
+  db.meta,
+  db.lessonProgress,
+  db.quizResults,
+  db.readingProgress,
+  db.interviewAnswers,
+  db.writings,
+  db.listeningProgress,
+  db.library,
+]
+
+export async function createBackup(now = new Date()): Promise<Backup> {
+  return {
     app: 'englishos',
     format: BACKUP_FORMAT,
     exportedAt: now.toISOString(),
-    data: {
-      words,
-      collections,
-      reviewLogs,
-      activity,
-      meta,
-      lessonProgress,
-      quizResults,
-      readingProgress,
-      interviewAnswers,
-      writings,
-      listeningProgress,
-      library,
-    },
+    data: await readAllData(),
     settings: currentSettings(),
   }
 }
@@ -146,20 +171,7 @@ export function parseBackup(text: string): ParsedBackup {
  */
 export async function restoreBackup(backup: Backup): Promise<void> {
   const { data } = backup
-  const tables = [
-    db.words,
-    db.collections,
-    db.reviewLogs,
-    db.activity,
-    db.meta,
-    db.lessonProgress,
-    db.quizResults,
-    db.readingProgress,
-    db.interviewAnswers,
-    db.writings,
-    db.listeningProgress,
-    db.library,
-  ]
+  const tables = dataTables()
   await db.transaction('rw', tables, async () => {
     await Promise.all(tables.map((table) => table.clear()))
     await db.words.bulkAdd(data.words)
@@ -174,6 +186,8 @@ export async function restoreBackup(backup: Backup): Promise<void> {
     await db.writings.bulkAdd(data.writings)
     await db.listeningProgress.bulkAdd(data.listeningProgress)
     await db.library.bulkAdd(data.library)
+    // Restored data isn't what was last synced: the next sync merges the full cloud copy.
+    await db.meta.delete(SYNC_MARK_KEY)
   })
   useSettings.getState().update(sanitizeSettings(backup.settings))
 }

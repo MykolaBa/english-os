@@ -1,5 +1,6 @@
 import { logActivity } from '@/lib/activity/activityRepo'
 import { db } from '@/lib/db/db'
+import { recordDeletion } from '@/lib/db/tombstones'
 import { WRITING_MAX, WRITING_TITLE_MAX, WRITING_VERSIONS_MAX } from '@/lib/db/limits'
 import type { Writing, WritingVersion } from '@/lib/db/types'
 import { createId } from '@/lib/id'
@@ -102,16 +103,20 @@ export async function completeWriting(id: string, subject: string, now = Date.no
  * done), so looking at a task doesn't leave an empty draft behind. Returns true if removed.
  */
 export async function discardIfEmpty(id: string): Promise<boolean> {
-  return db.transaction('rw', db.writings, async () => {
+  return db.transaction('rw', db.writings, db.meta, async () => {
     const w = await db.writings.get(id)
     if (!w || w.text.trim() || w.title.trim() || w.versions.length > 0 || w.completedAt) {
       return false
     }
     await db.writings.delete(id)
+    await recordDeletion('writings', [id])
     return true
   })
 }
 
 export async function deleteWriting(id: string) {
-  await db.writings.delete(id)
+  await db.transaction('rw', db.writings, db.meta, async () => {
+    await db.writings.delete(id)
+    await recordDeletion('writings', [id])
+  })
 }
