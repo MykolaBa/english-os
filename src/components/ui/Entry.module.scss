@@ -1,0 +1,78 @@
+@use '@/styles/mixins' as *;
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.headword {
+  min-width: 0;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-optical-sizing: auto;
+  overflow-wrap: anywhere;
+
+  a {
+    border-radius: var(--radius-sm);
+    @include focus-ring;
+
+    &:hover {
+      color: var(--accent-hover);
+    }
+  }
+}
+
+.display {
+  font-size: var(--text-display);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.grammar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.md {
+  gap: var(--space-2) var(--space-4);
+  color: var(--text-muted);
+
+  .ipa {
+    font-size: var(--text-md);
+  }
+}
+
+.sm {
+  column-gap: var(--space-3);
+  row-gap: 2px;
+  font-size: var(--text-sm);
+  color: var(--text-subtle);
+}
+
+// IPA and the part of speech are English: Literata, never monospace.
+.ipa,
+.pos {
+  font-family: var(--font-serif);
+}
+
+.pos {
+  font-style: italic;
+}
+
+.level {
+  align-self: center;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-subtle);
+  padding: 1px 7px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}

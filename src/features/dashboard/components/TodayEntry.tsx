@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Check, Plus, Repeat } from 'lucide-react'
-import { Link } from 'react-router'
-import { Button, ButtonLink, ProgressBar, SpeakButton } from '@/components/ui'
+import { Button, ButtonLink, EntryGrammar, EntryHeadword, ProgressBar } from '@/components/ui'
 import { useT } from '@/i18n'
 import { cx } from '@/lib/cx'
 import type { Word } from '@/lib/db/types'
@@ -79,22 +78,19 @@ export function TodayEntry({ word, dueCount, newWords, todayXp, goal }: TodayEnt
         {meter}
       </div>
 
-      <div className={styles.headwordRow}>
-        <h2 id="today-headword" className={styles.headword} lang="en">
-          <Link to={href}>{word.term}</Link>
-        </h2>
-        <SpeakButton text={word.term} size="md" />
-      </div>
-
-      <p className={styles.grammar}>
-        {word.phonetic && (
-          <span className={styles.ipa} lang="en">
-            {word.phonetic}
-          </span>
-        )}
-        {word.partOfSpeech && <em>{t.partOfSpeech[word.partOfSpeech]}</em>}
-        {word.level && <span className={styles.level}>{word.level}</span>}
-      </p>
+      <EntryHeadword
+        term={word.term}
+        as="h2"
+        id="today-headword"
+        to={href}
+        className={styles.headwordRow}
+      />
+      <EntryGrammar
+        phonetic={word.phonetic}
+        partOfSpeech={word.partOfSpeech}
+        level={word.level}
+        className={styles.grammar}
+      />
 
       <p className={styles.sense} lang="uk">
         {word.translation}

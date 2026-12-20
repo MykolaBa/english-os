@@ -1,5 +1,5 @@
 import { Pencil, Star, Trash2 } from 'lucide-react'
-import { Badge, Button, Card, SpeakButton } from '@/components/ui'
+import { Badge, Button, Card, EntryGrammar, EntryHeadword } from '@/components/ui'
 import { useT } from '@/i18n'
 import { cx } from '@/lib/cx'
 import type { Word } from '@/lib/db/types'
@@ -22,8 +22,6 @@ export function WordHero({ word, onEdit, onDelete }: WordHeroProps) {
       <div className={styles.heroTop}>
         <div className={styles.heroBadges}>
           <StatusBadge status={word.srs.status} />
-          {word.level && <Badge>{word.level}</Badge>}
-          {word.partOfSpeech && <Badge>{t.partOfSpeech[word.partOfSpeech]}</Badge>}
           {word.source === 'seed' && <Badge tone="info">{d.starter}</Badge>}
         </div>
         <div className={styles.heroActions}>
@@ -50,11 +48,13 @@ export function WordHero({ word, onEdit, onDelete }: WordHeroProps) {
           />
         </div>
       </div>
-      <div className={styles.heroTerm}>
-        <h1 lang="en">{word.term}</h1>
-        <SpeakButton text={word.term} size="md" />
-      </div>
-      {word.phonetic && <p className={styles.heroPhonetic}>{word.phonetic}</p>}
+      <EntryHeadword term={word.term} as="h1" className={styles.heroTerm} />
+      <EntryGrammar
+        phonetic={word.phonetic}
+        partOfSpeech={word.partOfSpeech}
+        level={word.level}
+        className={styles.heroGrammar}
+      />
       <p className={styles.heroTranslation} lang="uk">
         {word.translation}
       </p>

@@ -193,18 +193,6 @@
   }
 }
 
-.ipa {
-  font-family: var(--font-serif);
-  font-size: var(--text-sm);
-  color: var(--text-subtle);
-}
-
-.pos {
-  font-family: var(--font-serif);
-  font-size: var(--text-sm);
-  color: var(--text-subtle);
-}
-
 .translation {
   margin-top: 2px;
   color: var(--text-muted);
@@ -226,15 +214,6 @@
       display: inline-flex;
     }
   }
-}
-
-.level {
-  font-size: var(--text-xs);
-  font-weight: 600;
-  color: var(--text-subtle);
-  padding: 1px 7px;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
 }
 
 .entryActions {
@@ -382,26 +361,11 @@
 }
 
 .heroTerm {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
   margin-top: var(--space-6);
-
-  h1 {
-    font-family: var(--font-serif);
-    font-size: var(--text-display);
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    overflow-wrap: anywhere;
-  }
 }
 
-.heroPhonetic {
+.heroGrammar {
   margin-top: var(--space-3);
-  font-family: var(--font-serif);
-  font-size: var(--text-md);
-  color: var(--text-muted);
 }
 
 .heroTranslation {

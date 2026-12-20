@@ -1,7 +1,7 @@
 import { memo } from 'react'
 import { Star } from 'lucide-react'
 import { Link } from 'react-router'
-import { Button, SpeakButton } from '@/components/ui'
+import { Button, EntryGrammar, SpeakButton } from '@/components/ui'
 import { useT } from '@/i18n'
 import { cx } from '@/lib/cx'
 import type { Word } from '@/lib/db/types'
@@ -30,12 +30,7 @@ export const WordEntry = memo(function WordEntry({ word }: { word: Word }) {
           >
             {word.term}
           </Link>
-          {word.phonetic && (
-            <span className={styles.ipa} lang="en">
-              {word.phonetic}
-            </span>
-          )}
-          {word.partOfSpeech && <em className={styles.pos}>{t.partOfSpeech[word.partOfSpeech]}</em>}
+          <EntryGrammar phonetic={word.phonetic} partOfSpeech={word.partOfSpeech} size="sm" />
         </p>
         <p className={styles.translation} lang="uk">
           {word.translation}
@@ -44,7 +39,7 @@ export const WordEntry = memo(function WordEntry({ word }: { word: Word }) {
       <div className={styles.entrySide}>
         {/* Every word starts as "new"; the badge only earns its place once learning begins. */}
         {word.srs.status !== 'new' && <StatusBadge status={word.srs.status} />}
-        {word.level && <span className={styles.level}>{word.level}</span>}
+        <EntryGrammar level={word.level} size="sm" />
         <div className={styles.entryActions}>
           <SpeakButton text={word.term} />
           <Button

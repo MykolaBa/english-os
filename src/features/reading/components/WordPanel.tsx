@@ -1,6 +1,6 @@
 import { BookmarkPlus, CircleCheck, MousePointerClick, X } from 'lucide-react'
 import { Link } from 'react-router'
-import { Button, ButtonLink, SpeakButton } from '@/components/ui'
+import { Button, ButtonLink, EntryGrammar, EntryHeadword } from '@/components/ui'
 import type { GlossaryItem } from '@/content/reading'
 import { useT } from '@/i18n'
 import type { KnownMatch } from '../selection'
@@ -49,11 +49,7 @@ export function WordPanel({
 
   return (
     <aside className={styles.panel} aria-live="polite" aria-label={headword}>
-      <div className={styles.panelHead}>
-        <p className={styles.headword} lang="en">
-          {headword}
-        </p>
-        <SpeakButton text={headword} />
+      <EntryHeadword term={headword} size="title">
         <Button
           variant="ghost"
           size="sm"
@@ -63,8 +59,8 @@ export function WordPanel({
           className={styles.panelClose}
           onClick={onClose}
         />
-      </div>
-      {partOfSpeech && <p className={styles.pos}>{t.partOfSpeech[partOfSpeech]}</p>}
+      </EntryHeadword>
+      <EntryGrammar partOfSpeech={partOfSpeech} size="sm" className={styles.pos} />
       {translation ? (
         <p className={styles.translation} lang="uk">
           {translation}

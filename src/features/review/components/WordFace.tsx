@@ -1,27 +1,13 @@
-import { SpeakButton } from '@/components/ui'
-import { useT } from '@/i18n'
+import { EntryGrammar, EntryHeadword } from '@/components/ui'
 import type { Word } from '@/lib/db/types'
 import styles from '../Review.module.scss'
 
 /** The English side of a card, set like a dictionary entry. */
 export function Headword({ word }: { word: Word }) {
-  const t = useT()
   return (
     <div className={styles.headwordBlock}>
-      <div className={styles.headwordRow}>
-        <p className={styles.headword} lang="en">
-          {word.term}
-        </p>
-        <SpeakButton text={word.term} size="md" />
-      </div>
-      <p className={styles.grammar}>
-        {word.phonetic && (
-          <span className={styles.ipa} lang="en">
-            {word.phonetic}
-          </span>
-        )}
-        {word.partOfSpeech && <em>{t.partOfSpeech[word.partOfSpeech]}</em>}
-      </p>
+      <EntryHeadword term={word.term} />
+      <EntryGrammar phonetic={word.phonetic} partOfSpeech={word.partOfSpeech} />
     </div>
   )
 }

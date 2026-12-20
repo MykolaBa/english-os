@@ -1,0 +1,79 @@
+import type { ReactNode } from 'react'
+import { Link } from 'react-router'
+import { useT } from '@/i18n'
+import { cx } from '@/lib/cx'
+import type { CefrLevel, PartOfSpeech } from '@/lib/db/types'
+import { SpeakButton } from './SpeakButton'
+import styles from './Entry.module.scss'
+
+/**
+ * The dictionary entry is the app's most characteristic object, so it is set the same way
+ * everywhere: the headword in Literata with its speak button, then a grammar line with the
+ * IPA, the part of speech in italics and the CEFR level.
+ */
+
+interface EntryHeadwordProps {
+  term: string
+  /** The headword's element: a page's h1, a section's h2, or plain text on a card. */
+  as?: 'h1' | 'h2' | 'p'
+  /** `display` for the main word of a screen, `title` for a side panel. */
+  size?: 'display' | 'title'
+  /** Makes the headword a link, e.g. to the word's page. */
+  to?: string
+  id?: string
+  className?: string
+  /** More controls at the end of the row, e.g. a close button. */
+  children?: ReactNode
+}
+
+export function EntryHeadword({
+  term,
+  as: Tag = 'p',
+  size = 'display',
+  to,
+  id,
+  className,
+  children,
+}: EntryHeadwordProps) {
+  return (
+    <div className={cx(styles.row, className)}>
+      <Tag id={id} className={cx(styles.headword, styles[size])} lang="en">
+        {to ? <Link to={to}>{term}</Link> : term}
+      </Tag>
+      <SpeakButton text={term} size={size === 'display' ? 'md' : 'sm'} />
+      {children}
+    </div>
+  )
+}
+
+interface EntryGrammarProps {
+  phonetic?: string
+  partOfSpeech?: PartOfSpeech
+  level?: CefrLevel
+  /** `md` under a big headword, `sm` in a list row or a side panel. */
+  size?: 'md' | 'sm'
+  className?: string
+}
+
+/** IPA, part of speech in italics and level: whichever the word has. */
+export function EntryGrammar({
+  phonetic,
+  partOfSpeech,
+  level,
+  size = 'md',
+  className,
+}: EntryGrammarProps) {
+  const t = useT()
+  if (!phonetic && !partOfSpeech && !level) return null
+  return (
+    <span className={cx(styles.grammar, styles[size], className)}>
+      {phonetic && (
+        <span className={styles.ipa} lang="en">
+          {phonetic}
+        </span>
+      )}
+      {partOfSpeech && <em className={styles.pos}>{t.partOfSpeech[partOfSpeech]}</em>}
+      {level && <span className={styles.level}>{level}</span>}
+    </span>
+  )
+}
