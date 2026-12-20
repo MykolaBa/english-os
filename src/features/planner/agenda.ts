@@ -25,7 +25,7 @@ export interface AgendaItem {
 }
 
 /** Typical length of one sitting per area. */
-export const AREA_MINUTES: Record<PlanArea, number> = {
+const AREA_MINUTES: Record<PlanArea, number> = {
   grammar: 10,
   reading: 10,
   listening: 8,
@@ -35,7 +35,7 @@ export const AREA_MINUTES: Record<PlanArea, number> = {
 }
 
 /** The activity that marks an agenda item as done today. */
-export const AREA_ACTIVITY: Record<AgendaKind, ActivityType> = {
+const AREA_ACTIVITY: Record<AgendaKind, ActivityType> = {
   review: 'review',
   grammar: 'grammar_lesson',
   reading: 'reading',

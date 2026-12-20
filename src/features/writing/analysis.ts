@@ -14,7 +14,7 @@ const SENTENCE = /[^.!?]+[.!?]*["”’)]?/g
 /** Over this many words a sentence is hard to follow — worth splitting. */
 export const LONG_SENTENCE = 25
 /** A content word used this many times or more is worth a synonym. */
-export const OVERUSED_MIN = 3
+const OVERUSED_MIN = 3
 
 export const countWords = (text: string) => text.match(WORD)?.length ?? 0
 

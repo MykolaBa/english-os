@@ -75,7 +75,7 @@ const LONG_TEXT_FIELDS = [
   'notes',
 ] as const satisfies readonly (keyof WordDraft)[]
 
-export const DRAFT_ERROR_KEYS = [
+const DRAFT_ERROR_KEYS = [
   'termRequired',
   'termTooLong',
   'translationRequired',

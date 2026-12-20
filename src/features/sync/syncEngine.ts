@@ -6,9 +6,9 @@ import { applyMerged, stableStringify } from './apply'
 import { forUpload } from './canonical'
 import { mergeData, type SyncData } from './merge'
 
-export const SYNC_ENDPOINT = '/api/sync'
+const SYNC_ENDPOINT = '/api/sync'
 /** Layout of the uploaded file; a device refuses to overwrite a newer one. */
-export const SYNC_FORMAT = 1
+const SYNC_FORMAT = 1
 const MAX_ATTEMPTS = 3
 
 export type SyncResult = { ok: true; changedHere: boolean } | { ok: false; problem: SyncProblem }
@@ -48,7 +48,7 @@ async function sha256(text: string): Promise<string> {
 type Parsed = { ok: true; data: SyncData } | { ok: false; problem: SyncProblem }
 
 /** The cloud copy is untrusted input: checked completely before it is merged. */
-export function parseCloudCopy(text: string): Parsed {
+function parseCloudCopy(text: string): Parsed {
   let json: unknown
   try {
     json = JSON.parse(text)

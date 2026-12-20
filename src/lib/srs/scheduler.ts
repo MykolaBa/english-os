@@ -39,7 +39,7 @@ export const REVIEW_RATINGS = [
 const MIN_EASE = 1.3
 const MAX_INTERVAL_DAYS = 365
 /** A word reviewed successfully with a 3-week+ gap is considered learned. */
-export const MASTERED_INTERVAL_DAYS = 21
+const MASTERED_INTERVAL_DAYS = 21
 
 const EASE_DELTA: Record<ReviewRating, number> = { again: -0.2, hard: -0.15, good: 0, easy: 0.15 }
 

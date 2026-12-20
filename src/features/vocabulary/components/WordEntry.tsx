@@ -1,11 +1,8 @@
 import { memo } from 'react'
-import { Star } from 'lucide-react'
 import { Link } from 'react-router'
-import { Button, EntryGrammar, SpeakButton } from '@/components/ui'
-import { useT } from '@/i18n'
-import { cx } from '@/lib/cx'
+import { EntryGrammar, SpeakButton } from '@/components/ui'
 import type { Word } from '@/lib/db/types'
-import { toggleFavorite } from '../wordsRepo'
+import { FavoriteButton } from './FavoriteButton'
 import { StatusBadge } from './StatusBadge'
 import styles from '../Vocabulary.module.scss'
 
@@ -18,7 +15,6 @@ import styles from '../Vocabulary.module.scss'
  * words are read again after a database change, not on every keystroke.
  */
 export const WordEntry = memo(function WordEntry({ word }: { word: Word }) {
-  const t = useT()
   return (
     <li className={styles.entry}>
       <div className={styles.entryMain}>
@@ -42,16 +38,7 @@ export const WordEntry = memo(function WordEntry({ word }: { word: Word }) {
         <EntryGrammar level={word.level} size="sm" />
         <div className={styles.entryActions}>
           <SpeakButton text={word.term} />
-          <Button
-            variant="ghost"
-            size="sm"
-            iconOnly
-            className={cx(styles.star, word.favorite && styles.starOn)}
-            icon={<Star />}
-            aria-pressed={word.favorite}
-            aria-label={word.favorite ? t.vocabulary.unfavorite : t.vocabulary.favorite}
-            onClick={() => void toggleFavorite(word.id)}
-          />
+          <FavoriteButton word={word} />
         </div>
       </div>
     </li>

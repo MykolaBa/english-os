@@ -7,8 +7,8 @@ import { createId } from '@/lib/id'
 import { countWords } from './analysis'
 
 /** XP for finishing a piece: a base plus a little for length, capped — once per piece. */
-export const XP_WRITING_BASE = 10
-export const XP_WRITING_LENGTH_MAX = 20
+const XP_WRITING_BASE = 10
+const XP_WRITING_LENGTH_MAX = 20
 export const writingXp = (words: number) =>
   XP_WRITING_BASE + Math.min(XP_WRITING_LENGTH_MAX, Math.floor(words / 10))
 

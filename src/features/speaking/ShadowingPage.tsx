@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router'
-import { BackLink, NotFoundCard, Skeleton } from '@/components/ui'
+import { BackLink, DetailHero, NotFoundCard, Skeleton } from '@/components/ui'
 import { getShadowingSet, type ShadowingSet } from '@/content/speaking'
 import { useT } from '@/i18n'
 import { RECORDING_MAX_MS } from '@/lib/db/limits'
@@ -58,12 +58,7 @@ function ShadowingSetView({ set }: { set: ShadowingSet }) {
 
   return (
     <>
-      <header className={styles.hero}>
-        <h1 className={styles.heroTitle} lang="en">
-          {set.title}
-        </h1>
-        <p className={styles.focus}>{set.focus}</p>
-      </header>
+      <DetailHero title={set.title} summary={set.focus} />
       <MicProblem status={recorder.status} />
       {!takes ? (
         <Skeleton height={400} />

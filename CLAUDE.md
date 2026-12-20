@@ -73,7 +73,7 @@ it checks the sync key (`SYNC_SECRET`) and stores the devices' gzip copy without
 - Tokens are CSS variables in `src/styles/_tokens.scss` (dark default, light, system). Never
   hardcode colors/radii/spacing in components — use tokens. Mixins in `_mixins.scss`
   (`up(md)`, `focus-ring`, `card-surface`, `truncate`, `list-surface`, `row-link`,
-  `serif-title`) — reuse them instead of copying list/row/title styles.
+  `serif-title`, `text-input`) — reuse them instead of copying list/row/title/input styles.
 - Concept: **a personal dictionary**. The most characteristic object is the dictionary entry
   (headword, IPA, part of speech in italics, sense, example). Screens open with real content
   (e.g. the dashboard opens with the next word to learn), not with stat widgets.
@@ -141,7 +141,12 @@ it checks the sync key (`SYNC_SECRET`) and stores the devices' gzip copy without
   `PracticeSection` (same folder).
 - A round that would be lost by leaving (exercises half done, a mock interview) renders
   `LeaveGuard` from the UI kit while in progress: it asks before navigating away.
-- Detail pages: `BackLink` to the list, `NotFoundCard` (an `h1`) when the id doesn't exist.
+- Detail pages: `BackLink` to the list, `DetailHero` for the top, `NotFoundCard` (an `h1`)
+  when the id doesn't exist.
+- Page building blocks are in the UI kit, not copied per feature: things to open are a
+  `RowList` of `RowLink`/`RowButton` (`GradedList` for graded content), overview blocks are
+  `Section`s in a `SectionGrid`, a list toolbar starts with `SearchField`, a usage example is
+  `EntryExample`.
 - Writes that earn XP put the change and `logActivity()` in one Dexie transaction (include
   `db.activity`), so progress is never saved without its XP or the other way round.
 - Bundle: keep zod and content off the startup path (layout, dashboard, `main.tsx`); it

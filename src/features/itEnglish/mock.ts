@@ -1,7 +1,7 @@
-import type { InterviewQuestion } from '@/content/it'
+import { INTERVIEW_KINDS, type InterviewQuestion } from '@/content/it'
 import { createRng, shuffleWith } from '@/lib/exercises/random'
 
-export const MOCK_KINDS = ['all', 'behavioural', 'technical'] as const
+export const MOCK_KINDS = ['all', ...INTERVIEW_KINDS] as const
 export type MockKind = (typeof MOCK_KINDS)[number]
 export const MOCK_SIZES = [3, 5] as const
 export type MockSize = (typeof MOCK_SIZES)[number]

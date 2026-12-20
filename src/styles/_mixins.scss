@@ -75,6 +75,28 @@ $breakpoints: (
   }
 }
 
+/// The box of a text input: a hairline, the raised surface, the accent ring on focus.
+/// Height, padding and type size stay with each input.
+@mixin text-input {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  transition:
+    border-color var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-fast) var(--ease-out);
+
+  &::placeholder {
+    color: var(--text-subtle);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+}
+
 /// A page title set in the English reading serif (lesson, text and question titles).
 @mixin serif-title($size) {
   font-family: var(--font-serif);

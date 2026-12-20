@@ -357,26 +357,6 @@
   color: var(--text-muted);
 }
 
-.example {
-  padding-left: var(--space-4);
-  border-left: 2px solid var(--accent-soft);
-
-  p {
-    font-family: var(--font-serif);
-    font-style: italic;
-    font-size: var(--text-md);
-    line-height: 1.6;
-  }
-}
-
-.example p.exampleTranslation {
-  margin-top: var(--space-1);
-  font-family: var(--font-sans);
-  font-style: normal;
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-}
-
 .revealButton {
   margin-top: var(--space-4);
 }
@@ -488,20 +468,11 @@
 }
 
 .typeInput {
-  width: 100%;
+  @include text-input;
   height: 52px;
   padding: 0 var(--space-4);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
-  background: var(--surface-2);
   font-family: var(--font-serif);
   font-size: var(--text-lg);
-
-  &:focus-visible {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-  }
 
   &.correct {
     border-color: var(--success);

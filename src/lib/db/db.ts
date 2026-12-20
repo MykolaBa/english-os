@@ -22,7 +22,7 @@ import type {
  * add `version(n + 1)` with the new stores and an `.upgrade()` if data must move.
  * Index syntax: first entry = primary key, `++` = auto-increment, `*` = multi-entry (arrays).
  */
-export class EnglishOSDatabase extends Dexie {
+class EnglishOSDatabase extends Dexie {
   words!: EntityTable<Word, 'id'>
   collections!: EntityTable<Collection, 'id'>
   reviewLogs!: EntityTable<ReviewLog, 'id'>

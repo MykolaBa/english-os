@@ -1,6 +1,6 @@
 import { Lightbulb } from 'lucide-react'
 import { useParams } from 'react-router'
-import { BackLink, Badge, NotFoundCard, Skeleton, SpeakButton } from '@/components/ui'
+import { BackLink, Badge, DetailHero, NotFoundCard, Skeleton, SpeakButton } from '@/components/ui'
 import { getInterviewQuestion } from '@/content/it'
 import { useT } from '@/i18n'
 import { AnswerEditor } from './components/AnswerEditor'
@@ -28,23 +28,21 @@ export default function InterviewPage() {
   return (
     <article className={styles.page}>
       <BackLink to="/it-english">{s.back}</BackLink>
-      <header className={styles.hero}>
-        <div className={styles.heroMeta}>
-          <Badge tone="accent">{question.level}</Badge>
-          <span>{s.kinds[question.kind]}</span>
-        </div>
-        <div className={styles.questionLine}>
-          <h1 className={styles.heroTitle} lang="en">
-            {question.question}
-          </h1>
-          <SpeakButton text={question.question} size="md" />
-        </div>
-      </header>
+      <DetailHero
+        meta={
+          <>
+            <Badge tone="accent">{question.level}</Badge>
+            <span>{s.kinds[question.kind]}</span>
+          </>
+        }
+        title={question.question}
+        titleAction={<SpeakButton text={question.question} size="md" />}
+      />
       <aside className={styles.tip}>
         <Lightbulb aria-hidden />
         <div>
           <h2 className={styles.tipTitle}>{s.tipTitle}</h2>
-          <p>{question.tip}</p>
+          <p lang="uk">{question.tip}</p>
         </div>
       </aside>
       {saved === undefined ? (

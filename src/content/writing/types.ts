@@ -1,6 +1,6 @@
 import type { CefrLevel } from '@/lib/db/types'
 
-export const WRITING_KINDS = ['everyday', 'work', 'it'] as const
+const WRITING_KINDS = ['everyday', 'work', 'it'] as const
 export type WritingKind = (typeof WRITING_KINDS)[number]
 
 /** A point to check before calling the text done (Ukrainian, short). Ids are stable. */

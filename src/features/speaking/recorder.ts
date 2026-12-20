@@ -4,7 +4,7 @@
  */
 
 /** Preferred first: small and widely playable. */
-export const MIME_CANDIDATES = [
+const MIME_CANDIDATES = [
   'audio/webm;codecs=opus',
   'audio/webm',
   'audio/mp4',

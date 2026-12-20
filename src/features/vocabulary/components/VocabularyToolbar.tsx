@@ -1,5 +1,5 @@
-import { Search, Star, X } from 'lucide-react'
-import { Button, Chip, Select } from '@/components/ui'
+import { Star, X } from 'lucide-react'
+import { Button, Chip, SearchField, Select } from '@/components/ui'
 import { useT } from '@/i18n'
 import { CEFR_LEVELS, type CefrLevel, type WordStatus } from '@/lib/db/types'
 import {
@@ -22,17 +22,12 @@ export function VocabularyToolbar({ filters, onChange, onClear }: ToolbarProps) 
   const v = t.vocabulary
   return (
     <div className={styles.toolbar}>
-      <label className={styles.search}>
-        <Search aria-hidden />
-        <span className="visually-hidden">{v.searchLabel}</span>
-        <input
-          type="search"
-          value={filters.query}
-          placeholder={v.searchPlaceholder}
-          onChange={(e) => onChange({ query: e.target.value })}
-          enterKeyHint="search"
-        />
-      </label>
+      <SearchField
+        label={v.searchLabel}
+        placeholder={v.searchPlaceholder}
+        value={filters.query}
+        onChange={(query) => onChange({ query })}
+      />
       <div className={styles.filterRow}>
         <Select<WordStatus | ''>
           variant="pill"

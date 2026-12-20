@@ -1,5 +1,6 @@
 import { addDays, startOfDay, toDayKey, type DayKey } from '@/lib/date'
 import type { Word } from '@/lib/db/types'
+import { shuffleWith } from '@/lib/exercises/random'
 
 export interface QueueOptions {
   now: number
@@ -81,15 +82,6 @@ function weakness(w: Word): number {
   return errorRate + w.srs.lapses * 0.25
 }
 
-function shuffle<T>(items: T[], random: () => number): T[] {
-  const list = [...items]
-  for (let i = list.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    ;[list[i], list[j]] = [list[j]!, list[i]!]
-  }
-  return list
-}
-
 /**
  * Extra practice on learned words, independent of the schedule:
  * weakest = most mistakes first (ties: lowest ease), recent = last reviewed first, or random.
@@ -103,7 +95,7 @@ export function buildPracticeQueue(
   )
   const ordered =
     order === 'random'
-      ? shuffle(pool, random)
+      ? shuffleWith(pool, random)
       : order === 'recent'
         ? pool.toSorted((a, b) => (b.srs.lastReviewedAt ?? 0) - (a.srs.lastReviewedAt ?? 0))
         : pool.toSorted((a, b) => weakness(b) - weakness(a) || a.srs.ease - b.srs.ease)

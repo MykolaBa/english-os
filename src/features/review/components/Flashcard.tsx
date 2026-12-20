@@ -2,6 +2,7 @@ import { Badge, Button } from '@/components/ui'
 import { useT } from '@/i18n'
 import { cx } from '@/lib/cx'
 import type { Word } from '@/lib/db/types'
+import { TranslationPrompt } from './TranslationPrompt'
 import { Headword, WordDetails } from './WordFace'
 import styles from '../Review.module.scss'
 
@@ -24,19 +25,7 @@ export function Flashcard({
   const t = useT()
   const isNew = word.srs.status === 'new'
 
-  const front =
-    direction === 'en-uk' ? (
-      <Headword word={word} />
-    ) : (
-      <div className={styles.promptBlock}>
-        <p className={styles.prompt} lang="uk">
-          {word.translation}
-        </p>
-        {word.partOfSpeech && (
-          <p className={styles.promptPos}>{t.partOfSpeech[word.partOfSpeech]}</p>
-        )}
-      </div>
-    )
+  const front = direction === 'en-uk' ? <Headword word={word} /> : <TranslationPrompt word={word} />
 
   return (
     <div className={styles.cardStage}>

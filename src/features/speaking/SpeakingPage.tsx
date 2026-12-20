@@ -1,6 +1,13 @@
 import { useMemo } from 'react'
-import { Link } from 'react-router'
-import { Badge, PageHeader, Skeleton } from '@/components/ui'
+import {
+  Badge,
+  PageHeader,
+  RowLink,
+  RowList,
+  Section,
+  SectionGrid,
+  Skeleton,
+} from '@/components/ui'
 import { SHADOWING_SETS, SPEAKING_TASKS } from '@/content/speaking'
 import { useT } from '@/i18n'
 import { useRecordings } from './hooks'
@@ -33,53 +40,41 @@ export default function SpeakingPage() {
       {!takes ? (
         <Skeleton height={420} />
       ) : (
-        <div className={styles.overview}>
-          <section aria-labelledby="shadowing-title">
-            <h2 id="shadowing-title" className={styles.sectionTitle}>
-              {s.shadowingTitle}
-            </h2>
-            <p className={styles.muted}>{s.shadowingText}</p>
-            <ul className={styles.list}>
+        <SectionGrid>
+          <Section title={s.shadowingTitle} description={s.shadowingText}>
+            <RowList>
               {SHADOWING_SETS.map((set) => (
-                <li key={set.id}>
-                  <Link to={`/speaking/shadow/${set.id}`} className={styles.row}>
-                    <span className={styles.rowMain}>
-                      <span className={styles.rowTitle} lang="en">
-                        {set.title}
-                      </span>
-                      <span className={styles.rowText}>
-                        {s.setProgress(goodBySet.get(set.id) ?? 0, set.sentences.length)}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
+                <RowLink
+                  key={set.id}
+                  to={`/speaking/shadow/${set.id}`}
+                  lang="en"
+                  title={set.title}
+                  text={s.setProgress(goodBySet.get(set.id) ?? 0, set.sentences.length)}
+                />
               ))}
-            </ul>
-          </section>
-          <section aria-labelledby="tasks-title">
-            <h2 id="tasks-title" className={styles.sectionTitle}>
-              {s.tasksTitle}
-            </h2>
-            <p className={styles.muted}>{s.tasksText}</p>
-            <ul className={styles.list}>
+            </RowList>
+          </Section>
+          <Section title={s.tasksTitle} description={s.tasksText}>
+            <RowList>
               {SPEAKING_TASKS.map((task) => (
-                <li key={task.id}>
-                  <Link to={`/speaking/task/${task.id}`} className={styles.row}>
-                    <span className={styles.rowMain}>
-                      <span className={styles.rowMeta}>
-                        <Badge tone="accent">{task.level}</Badge>
+                <RowLink
+                  key={task.id}
+                  to={`/speaking/task/${task.id}`}
+                  meta={
+                    <>
+                      <Badge tone="accent">{task.level}</Badge>
+                      <span>
                         {s.taskMeta(s.minutes(task.seconds), takes.get(task.id)?.length ?? 0)}
                       </span>
-                      <span className={styles.rowTitle} lang="en">
-                        {task.title}
-                      </span>
-                    </span>
-                  </Link>
-                </li>
+                    </>
+                  }
+                  lang="en"
+                  title={task.title}
+                />
               ))}
-            </ul>
-          </section>
-        </div>
+            </RowList>
+          </Section>
+        </SectionGrid>
       )}
       <p className={styles.privacy}>{s.privacy}</p>
     </>

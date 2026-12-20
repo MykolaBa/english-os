@@ -210,12 +210,6 @@
   color: var(--text-subtle);
 }
 
-.planCheck {
-  width: 20px;
-  height: 20px;
-  color: var(--success);
-}
-
 .planText {
   flex: 1;
   min-width: 0;
@@ -225,12 +219,6 @@
 
 .planTitle {
   font-weight: 500;
-}
-
-.planDone .planTitle {
-  color: var(--text-muted);
-  text-decoration: line-through;
-  text-decoration-color: var(--text-subtle);
 }
 
 .planDetail {

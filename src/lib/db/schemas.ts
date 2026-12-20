@@ -57,7 +57,7 @@ const optionalText = text.optional()
 const timestamp = z.number().finite().nonnegative()
 const count = z.number().int().nonnegative()
 
-export const srsSchema = z.object({
+const srsSchema = z.object({
   status: z.enum(WORD_STATUSES),
   dueAt: timestamp,
   intervalDays: z.number().nonnegative(),

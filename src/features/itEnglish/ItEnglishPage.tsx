@@ -1,9 +1,17 @@
-import { BookOpen, CircleCheck, Mic } from 'lucide-react'
+import { BookOpen, Mic } from 'lucide-react'
 import { Link } from 'react-router'
-import { ButtonLink, PageHeader, Skeleton } from '@/components/ui'
+import {
+  ButtonLink,
+  PageHeader,
+  RowLink,
+  RowList,
+  RowStatus,
+  Section,
+  SectionGrid,
+  Skeleton,
+} from '@/components/ui'
 import { INTERVIEW_QUESTIONS, PHRASE_SETS } from '@/content/it'
 import { useT } from '@/i18n'
-import { cx } from '@/lib/cx'
 import { seedCollectionId } from '@/features/vocabulary/seedIds'
 import { useInterviewAnswers } from './hooks'
 import styles from './ItEnglish.module.scss'
@@ -15,29 +23,20 @@ export default function ItEnglishPage() {
   return (
     <>
       <PageHeader title={s.title} description={s.subtitle} />
-      <div className={styles.overview}>
-        <section aria-labelledby="phrases-title">
-          <h2 id="phrases-title" className={styles.sectionTitle}>
-            {s.phrasesTitle}
-          </h2>
-          <p className={styles.muted}>{s.phrasesText}</p>
-          <ul className={styles.list}>
+      <SectionGrid>
+        <Section title={s.phrasesTitle} description={s.phrasesText}>
+          <RowList>
             {PHRASE_SETS.map((set) => (
-              <li key={set.id}>
-                <Link to={`/it-english/phrases/${set.id}`} className={styles.row}>
-                  <span className={styles.rowMain}>
-                    <span className={styles.rowTitle} lang="en">
-                      {set.title}
-                    </span>
-                    <span className={styles.rowText} lang="uk">
-                      {set.summary}
-                    </span>
-                  </span>
-                  <span className={styles.rowMeta}>{s.phraseCount(set.phrases.length)}</span>
-                </Link>
-              </li>
+              <RowLink
+                key={set.id}
+                to={`/it-english/phrases/${set.id}`}
+                lang="en"
+                title={set.title}
+                text={<span lang="uk">{set.summary}</span>}
+                aside={s.phraseCount(set.phrases.length)}
+              />
             ))}
-          </ul>
+          </RowList>
           <div className={styles.techWords}>
             <BookOpen aria-hidden />
             <div>
@@ -51,13 +50,9 @@ export default function ItEnglishPage() {
               </Link>
             </div>
           </div>
-        </section>
+        </Section>
 
-        <section aria-labelledby="interview-title">
-          <h2 id="interview-title" className={styles.sectionTitle}>
-            {s.interviewTitle}
-          </h2>
-          <p className={styles.muted}>{s.interviewText}</p>
+        <Section title={s.interviewTitle} description={s.interviewText}>
           <div className={styles.mockCta}>
             <div>
               <h3 className={styles.mockCtaTitle}>{s.mock.title}</h3>
@@ -79,35 +74,28 @@ export default function ItEnglishPage() {
           {!answers ? (
             <Skeleton height={320} />
           ) : (
-            <ul className={styles.list}>
+            <RowList>
               {INTERVIEW_QUESTIONS.map((q) => {
                 const status = answers.get(q.id)?.status
                 return (
-                  <li key={q.id}>
-                    <Link to={`/it-english/interview/${q.id}`} className={styles.row}>
-                      <span className={styles.rowMain}>
-                        <span className={styles.rowTitle} lang="en">
-                          {q.question}
-                        </span>
-                        <span className={styles.rowText}>{s.kinds[q.kind]}</span>
-                      </span>
-                      <span
-                        className={cx(
-                          styles.rowMeta,
-                          status === 'confident' && styles.confidentMeta,
-                        )}
-                      >
-                        {status === 'confident' && <CircleCheck aria-hidden />}
+                  <RowLink
+                    key={q.id}
+                    to={`/it-english/interview/${q.id}`}
+                    lang="en"
+                    title={q.question}
+                    text={s.kinds[q.kind]}
+                    aside={
+                      <RowStatus done={status === 'confident'}>
                         {s.status[status ?? 'none']}
-                      </span>
-                    </Link>
-                  </li>
+                      </RowStatus>
+                    }
+                  />
                 )
               })}
-            </ul>
+            </RowList>
           )}
-        </section>
-      </div>
+        </Section>
+      </SectionGrid>
     </>
   )
 }

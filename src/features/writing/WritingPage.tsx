@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { useNavigate } from 'react-router'
-import { PageHeader, Skeleton } from '@/components/ui'
+import { PageHeader, Section, SectionGrid, Skeleton } from '@/components/ui'
 import { useT } from '@/i18n'
 import { toast } from '@/stores/toastStore'
 import { PromptList } from './components/PromptList'
@@ -31,11 +31,8 @@ export default function WritingPage() {
   return (
     <>
       <PageHeader title={w.title} description={w.subtitle} />
-      <div className={styles.overview}>
-        <section aria-labelledby="your-writing">
-          <h2 id="your-writing" className={styles.sectionTitle}>
-            {w.yourWriting}
-          </h2>
+      <SectionGrid>
+        <Section title={w.yourWriting}>
           {!writings ? (
             <Skeleton height={160} />
           ) : writings.length === 0 ? (
@@ -43,15 +40,11 @@ export default function WritingPage() {
           ) : (
             <WritingList writings={writings} />
           )}
-        </section>
-        <section aria-labelledby="start-writing">
-          <h2 id="start-writing" className={styles.sectionTitle}>
-            {w.startTitle}
-          </h2>
-          <p className={styles.muted}>{w.startText}</p>
+        </Section>
+        <Section title={w.startTitle} description={w.startText}>
           <PromptList onStart={start} />
-        </section>
-      </div>
+        </Section>
+      </SectionGrid>
     </>
   )
 }

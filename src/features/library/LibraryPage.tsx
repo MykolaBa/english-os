@@ -1,7 +1,17 @@
 import { useDeferredValue, useMemo, useState } from 'react'
 import { Library, Plus } from 'lucide-react'
-import { Link, useNavigate } from 'react-router'
-import { Badge, Button, Card, EmptyState, NoResults, PageHeader, Skeleton } from '@/components/ui'
+import { useNavigate } from 'react-router'
+import {
+  Badge,
+  Button,
+  Card,
+  EmptyState,
+  NoResults,
+  PageHeader,
+  RowLink,
+  RowList,
+  Skeleton,
+} from '@/components/ui'
 import { useT } from '@/i18n'
 import { formatRelative } from '@/lib/date'
 import { LibraryItemDialog } from './components/LibraryItemDialog'
@@ -62,28 +72,18 @@ export default function LibraryPage() {
           {visible.length === 0 ? (
             <NoResults onClear={() => setFilters(NO_FILTERS)} description={l.noResultsText} />
           ) : (
-            <ul className={styles.list}>
+            <RowList>
               {visible.map((item) => (
-                <li key={item.id}>
-                  <Link to={`/library/${item.id}`} className={styles.row}>
-                    <span className={styles.rowMain}>
-                      <span className={styles.rowTitle} lang="en">
-                        {item.title}
-                      </span>
-                      <span className={styles.rowText}>
-                        {l.rowMeta(
-                          wordCounts.get(item.id) ?? 0,
-                          formatRelative(item.updatedAt, t.locale, t.common.justNow),
-                        )}
-                      </span>
-                      {item.tags.length > 0 && (
-                        <span className={styles.tags}>
-                          {item.tags.map((tag) => (
-                            <span key={tag}>#{tag}</span>
-                          ))}
-                        </span>
-                      )}
-                    </span>
+                <RowLink
+                  key={item.id}
+                  to={`/library/${item.id}`}
+                  lang="en"
+                  title={<span className={styles.rowTitle}>{item.title}</span>}
+                  text={l.rowMeta(
+                    wordCounts.get(item.id) ?? 0,
+                    formatRelative(item.updatedAt, t.locale, t.common.justNow),
+                  )}
+                  aside={
                     <Badge
                       tone={
                         item.status === 'done'
@@ -95,10 +95,18 @@ export default function LibraryPage() {
                     >
                       {l.statuses[item.status]}
                     </Badge>
-                  </Link>
-                </li>
+                  }
+                >
+                  {item.tags.length > 0 && (
+                    <span className={styles.tags}>
+                      {item.tags.map((tag) => (
+                        <span key={tag}>#{tag}</span>
+                      ))}
+                    </span>
+                  )}
+                </RowLink>
               ))}
-            </ul>
+            </RowList>
           )}
         </>
       )}

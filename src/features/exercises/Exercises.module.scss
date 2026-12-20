@@ -90,20 +90,11 @@
 
 // ---------- Text answer ----------
 .answer {
-  width: 100%;
+  @include text-input;
   height: 52px;
   padding: 0 var(--space-4);
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-strong);
-  background: var(--surface-2);
   font-family: var(--font-serif);
   font-size: var(--text-lg);
-
-  &:focus-visible {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
-  }
 }
 
 .answerRight {

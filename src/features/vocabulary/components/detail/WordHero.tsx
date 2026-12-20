@@ -1,9 +1,8 @@
-import { Pencil, Star, Trash2 } from 'lucide-react'
+import { Pencil, Trash2 } from 'lucide-react'
 import { Badge, Button, Card, EntryGrammar, EntryHeadword } from '@/components/ui'
 import { useT } from '@/i18n'
-import { cx } from '@/lib/cx'
 import type { Word } from '@/lib/db/types'
-import { toggleFavorite } from '../../wordsRepo'
+import { FavoriteButton } from '../FavoriteButton'
 import { StatusBadge } from '../StatusBadge'
 import styles from '../../Vocabulary.module.scss'
 
@@ -25,16 +24,7 @@ export function WordHero({ word, onEdit, onDelete }: WordHeroProps) {
           {word.source === 'seed' && <Badge tone="info">{d.starter}</Badge>}
         </div>
         <div className={styles.heroActions}>
-          <Button
-            variant="ghost"
-            size="sm"
-            iconOnly
-            className={cx(styles.star, word.favorite && styles.starOn)}
-            icon={<Star />}
-            aria-pressed={word.favorite}
-            aria-label={word.favorite ? t.vocabulary.unfavorite : t.vocabulary.favorite}
-            onClick={() => void toggleFavorite(word.id)}
-          />
+          <FavoriteButton word={word} />
           <Button size="sm" icon={<Pencil />} onClick={onEdit}>
             {t.common.edit}
           </Button>

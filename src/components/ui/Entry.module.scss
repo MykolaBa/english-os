@@ -76,3 +76,25 @@
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
 }
+
+.example {
+  padding-left: var(--space-4);
+  border-left: 2px solid var(--accent-soft);
+}
+
+.exampleText {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--text-md);
+  line-height: 1.6;
+}
+
+.exampleTranslation {
+  margin-top: var(--space-1);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}

@@ -30,12 +30,6 @@ export function startOfDay(date: Date = new Date()): Date {
   return d
 }
 
-export function endOfDay(date: Date = new Date()): Date {
-  const d = new Date(date)
-  d.setHours(23, 59, 59, 999)
-  return d
-}
-
 /** Last `count` day keys ending with `end` (inclusive), oldest first. */
 export function lastDays(count: number, end: Date = new Date()): DayKey[] {
   return Array.from({ length: count }, (_, i) => toDayKey(addDays(end, i - count + 1)))

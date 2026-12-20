@@ -6,6 +6,7 @@ import { cx } from '@/lib/cx'
 import type { ReviewRating, Word } from '@/lib/db/types'
 import { speak } from '@/lib/speech'
 import { checkAnswer, maskTerm, type AnswerVerdict } from '../answer'
+import { TranslationPrompt } from './TranslationPrompt'
 import { Headword, WordDetails } from './WordFace'
 import styles from '../Review.module.scss'
 
@@ -53,14 +54,7 @@ export function TypingCard({
     <div className={styles.cardStage}>
       <article className={styles.card}>
         <p className={styles.typePrompt}>{s.typePrompt}</p>
-        <div className={styles.promptBlock}>
-          <p className={styles.prompt} lang="uk">
-            {word.translation}
-          </p>
-          {word.partOfSpeech && (
-            <p className={styles.promptPos}>{t.partOfSpeech[word.partOfSpeech]}</p>
-          )}
-        </div>
+        <TranslationPrompt word={word} />
         {hint && (
           <p className={styles.hint} lang="en">
             {hint}

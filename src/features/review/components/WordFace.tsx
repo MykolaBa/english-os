@@ -1,4 +1,4 @@
-import { EntryGrammar, EntryHeadword } from '@/components/ui'
+import { EntryExample, EntryGrammar, EntryHeadword } from '@/components/ui'
 import type { Word } from '@/lib/db/types'
 import styles from '../Review.module.scss'
 
@@ -35,14 +35,10 @@ export function WordDetails({
         </p>
       )}
       {word.example && (
-        <div className={styles.example}>
-          <p lang="en">{word.example}</p>
-          {showTranslations && word.exampleTranslation && (
-            <p className={styles.exampleTranslation} lang="uk">
-              {word.exampleTranslation}
-            </p>
-          )}
-        </div>
+        <EntryExample
+          example={word.example}
+          translation={showTranslations ? word.exampleTranslation : undefined}
+        />
       )}
     </div>
   )

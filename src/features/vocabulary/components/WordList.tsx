@@ -7,7 +7,7 @@ import { WordEntry } from './WordEntry'
 import styles from '../Vocabulary.module.scss'
 
 /** Rows rendered at first and per "show more": 2000 entries at once is slow on a phone. */
-export const WORDS_PER_PAGE = 100
+const WORDS_PER_PAGE = 100
 
 /**
  * The visible words, rendered a page at a time. The parent remounts it (with a `key`) when

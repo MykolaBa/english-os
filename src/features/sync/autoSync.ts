@@ -13,7 +13,7 @@ const MIN_GAP_MS = 60 * 1000
 
 let lastStart = 0
 
-export function requestSync(force = false) {
+function requestSync(force = false) {
   const { key, running } = useSyncStore.getState()
   if (!key || running || !navigator.onLine) return
   if (!force && Date.now() - lastStart < MIN_GAP_MS) return

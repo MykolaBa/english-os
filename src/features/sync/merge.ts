@@ -84,7 +84,7 @@ const newer = <T extends { updatedAt: number }>(x: T, y: T) =>
  * changed: a new device seeds its own copy "now", and that copy must not override an edit
  * (or a deletion) made earlier on another device.
  */
-export const wordChangedAt = (w: Word) =>
+const wordChangedAt = (w: Word) =>
   w.source === 'seed' && w.updatedAt === w.createdAt ? 0 : w.updatedAt
 
 /**
@@ -103,7 +103,7 @@ function laterSchedule(x: Word, y: Word): Word['srs'] {
  * A word: its details come from the side edited last; its learning progress (SRS) from the
  * side reviewed last, so a review on the phone and an edit on the computer both survive.
  */
-export function mergeWord(x: Word, y: Word): Word {
+function mergeWord(x: Word, y: Word): Word {
   const xc = wordChangedAt(x)
   const yc = wordChangedAt(y)
   const base = yc > xc ? y : yc < xc ? x : tieBreak(x, y)
@@ -167,7 +167,7 @@ function mergeLibrary(x: LibraryItem, y: LibraryItem): LibraryItem {
 // ---------- Deletions ----------
 
 /** One tombstone per record, the latest deletion wins. */
-export function mergeTombstones(a: readonly Tombstone[], b: readonly Tombstone[]): Tombstone[] {
+function mergeTombstones(a: readonly Tombstone[], b: readonly Tombstone[]): Tombstone[] {
   const out = new Map<string, Tombstone>()
   for (const t of [...a, ...b]) {
     const k = `${t.table}|${t.id}`

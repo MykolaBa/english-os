@@ -77,3 +77,28 @@ export function EntryGrammar({
     </span>
   )
 }
+
+interface EntryExampleProps {
+  example: string
+  /** Shown under the example; leave it out when the learner hides translations. */
+  translation?: string
+  /** Controls after the example, e.g. a speak button. */
+  children?: ReactNode
+}
+
+/** A usage example as a dictionary prints it: italic serif behind a rule, the translation below. */
+export function EntryExample({ example, translation, children }: EntryExampleProps) {
+  return (
+    <div className={styles.example}>
+      <p className={styles.exampleText} lang="en">
+        {example}
+        {children}
+      </p>
+      {translation && (
+        <p className={styles.exampleTranslation} lang="uk">
+          {translation}
+        </p>
+      )}
+    </div>
+  )
+}

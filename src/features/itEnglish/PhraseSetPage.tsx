@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useParams } from 'react-router'
-import { BackLink, Card, NotFoundCard } from '@/components/ui'
+import { BackLink, Card, DetailHero, NotFoundCard } from '@/components/ui'
 import { getPhraseSet } from '@/content/it'
 import { useT } from '@/i18n'
 import { PhraseList } from './components/PhraseList'
@@ -25,14 +25,7 @@ export default function PhraseSetPage() {
   return (
     <article className={styles.page}>
       <BackLink to="/it-english">{s.back}</BackLink>
-      <header className={styles.hero}>
-        <h1 className={styles.heroTitle} lang="en">
-          {set.title}
-        </h1>
-        <p className={styles.muted} lang="uk">
-          {set.summary}
-        </p>
-      </header>
+      <DetailHero title={set.title} summary={set.summary} />
       {/* The list holds the answers: hidden while a practice round runs. */}
       {!practising && (
         <Card>

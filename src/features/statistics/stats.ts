@@ -62,7 +62,7 @@ export function periodStart(period: StatPeriod, now: number): number {
 }
 
 /** A review answer counts as correct unless the learner forgot the word ("again"). */
-export const isCorrect = (log: ReviewLog) => log.rating !== 'again'
+const isCorrect = (log: ReviewLog) => log.rating !== 'again'
 
 const toPercent = (part: number, total: number) =>
   total === 0 ? null : Math.round((part / total) * 100)
@@ -132,7 +132,7 @@ export function summarize(rows: PeriodRows, since: number): PeriodSummary {
   }
 }
 
-export const STUDY_AREAS = ['review', 'words', 'grammar', 'quizzes', 'skills'] as const
+const STUDY_AREAS = ['review', 'words', 'grammar', 'quizzes', 'skills'] as const
 export type StudyArea = (typeof STUDY_AREAS)[number]
 
 const AREA_OF: Record<ActivityType, StudyArea> = {

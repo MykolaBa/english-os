@@ -1,7 +1,15 @@
 import { useDeferredValue, useMemo, useState } from 'react'
-import { Bookmark, NotebookText, Search } from 'lucide-react'
+import { Bookmark, NotebookText } from 'lucide-react'
 import { Link } from 'react-router'
-import { ButtonLink, Chip, NoResults, PageHeader, Select, Skeleton } from '@/components/ui'
+import {
+  ButtonLink,
+  Chip,
+  NoResults,
+  PageHeader,
+  SearchField,
+  Select,
+  Skeleton,
+} from '@/components/ui'
 import { GRAMMAR_CATEGORIES, GRAMMAR_LESSONS, type GrammarCategory } from '@/content/grammar'
 import { useT } from '@/i18n'
 import { CEFR_LEVELS, type CefrLevel } from '@/lib/db/types'
@@ -60,16 +68,12 @@ export default function GrammarPage() {
       />
 
       <div className={styles.toolbar}>
-        <label className={styles.search}>
-          <Search aria-hidden />
-          <span className="visually-hidden">{g.searchLabel}</span>
-          <input
-            type="search"
-            value={query}
-            placeholder={g.searchPlaceholder}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </label>
+        <SearchField
+          label={g.searchLabel}
+          placeholder={g.searchPlaceholder}
+          value={query}
+          onChange={setQuery}
+        />
         <div className={styles.filters}>
           <Select<CefrLevel | ''>
             variant="pill"

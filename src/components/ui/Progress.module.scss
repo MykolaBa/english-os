@@ -27,31 +27,3 @@
 .warning {
   background: var(--warning);
 }
-
-.ring {
-  position: relative;
-  flex-shrink: 0;
-
-  svg {
-    transform: rotate(-90deg);
-  }
-}
-
-.ringTrack {
-  fill: none;
-  stroke: var(--surface-3);
-}
-
-.ringFill {
-  fill: none;
-  stroke-linecap: round;
-  transition: stroke-dashoffset 700ms var(--ease-out);
-}
-
-.ringContent {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  text-align: center;
-}

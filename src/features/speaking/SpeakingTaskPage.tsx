@@ -1,6 +1,14 @@
 import { useCallback, useMemo } from 'react'
 import { useParams } from 'react-router'
-import { BackLink, Badge, Card, NotFoundCard, Skeleton, SpeakButton } from '@/components/ui'
+import {
+  BackLink,
+  Badge,
+  Card,
+  DetailHero,
+  NotFoundCard,
+  Skeleton,
+  SpeakButton,
+} from '@/components/ui'
 import { getSpeakingTask, type SpeakingTask } from '@/content/speaking'
 import { useT } from '@/i18n'
 import { RECORDING_MAX_MS } from '@/lib/db/limits'
@@ -47,15 +55,16 @@ function TaskView({ task }: { task: SpeakingTask }) {
 
   return (
     <>
-      <header className={styles.hero}>
-        <p className={styles.heroMeta}>
-          <Badge tone="accent">{task.level}</Badge> {s.minutes(task.seconds)}
-        </p>
-        <h1 className={styles.heroTitle} lang="en">
-          {task.title}
-        </h1>
-        <p className={styles.focus}>{task.prompt}</p>
-      </header>
+      <DetailHero
+        meta={
+          <>
+            <Badge tone="accent">{task.level}</Badge>
+            <span>{s.minutes(task.seconds)}</span>
+          </>
+        }
+        title={task.title}
+        summary={task.prompt}
+      />
 
       <div className={styles.taskLayout}>
         <Card className={styles.recordCard}>

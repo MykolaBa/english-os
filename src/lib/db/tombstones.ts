@@ -6,7 +6,7 @@ import { isRecord } from '@/lib/guards'
  * phone would come straight back from the computer. Kept in `meta` (synced with the data)
  * and capped, oldest dropped first.
  */
-export const TOMBSTONE_TABLES = ['words', 'collections', 'library', 'writings'] as const
+const TOMBSTONE_TABLES = ['words', 'collections', 'library', 'writings'] as const
 export type TombstoneTable = (typeof TOMBSTONE_TABLES)[number]
 
 export interface Tombstone {
@@ -29,7 +29,7 @@ const isTombstone = (v: unknown): v is Tombstone =>
 export const parseTombstones = (value: unknown): Tombstone[] =>
   Array.isArray(value) ? value.filter(isTombstone) : []
 
-export async function readTombstones(): Promise<Tombstone[]> {
+async function readTombstones(): Promise<Tombstone[]> {
   return parseTombstones((await db.meta.get(TOMBSTONES_KEY))?.value)
 }
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ListChecks } from 'lucide-react'
 import { useParams } from 'react-router'
-import { BackLink, Badge, NotFoundCard } from '@/components/ui'
+import { BackLink, Badge, DetailHero, NotFoundCard } from '@/components/ui'
 import { getListeningEpisode, type ListeningEpisode, type ScriptLine } from '@/content/listening'
 import { useT } from '@/i18n'
 import { castVoices, isSpeechSupported, loadVoices, speakLine, stopSpeaking } from '@/lib/speech'
@@ -55,18 +55,16 @@ function EpisodeView({ episode }: { episode: ListeningEpisode }) {
 
   return (
     <>
-      <header className={styles.hero}>
-        <p className={styles.heroMeta}>
-          <Badge tone="accent">{episode.level}</Badge>
-          {l.meta(l.topics[episode.topic], episode.lines.length)}
-        </p>
-        <h1 className={styles.heroTitle} lang="en">
-          {episode.title}
-        </h1>
-        <p className={styles.summary} lang="uk">
-          {episode.summary}
-        </p>
-      </header>
+      <DetailHero
+        meta={
+          <>
+            <Badge tone="accent">{episode.level}</Badge>
+            <span>{l.meta(l.topics[episode.topic], episode.lines.length)}</span>
+          </>
+        }
+        title={episode.title}
+        summary={episode.summary}
+      />
       {speech ? (
         <PlayerBar
           total={episode.lines.length}

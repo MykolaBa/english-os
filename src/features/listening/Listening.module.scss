@@ -6,28 +6,6 @@
   max-width: 860px;
 }
 
-// ---------- Episode ----------
-.hero {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.heroMeta {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-sm);
-  color: var(--text-muted);
-}
-
-.heroTitle {
-  @include serif-title(clamp(1.75rem, 2.5vw + 1rem, 2.5rem));
-}
-
-.summary {
-  color: var(--text-muted);
-}
-
 .notice {
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);

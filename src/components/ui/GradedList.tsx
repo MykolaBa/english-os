@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
-import { CircleCheck } from 'lucide-react'
 import { Link } from 'react-router'
 import type { CefrLevel } from '@/lib/db/types'
 import { Badge } from './Badge'
+import { RowStatus } from './RowList'
 import styles from './GradedList.module.scss'
 
 /** A table of contents for graded content (reading texts, listening episodes). */
@@ -40,10 +40,7 @@ export function GradedRow({ to, level, meta, title, summary, done, status }: Gra
             {summary}
           </p>
         </div>
-        <span className={done ? styles.done : styles.todo}>
-          {done && <CircleCheck aria-hidden />}
-          {status}
-        </span>
+        <RowStatus done={done}>{status}</RowStatus>
       </Link>
     </li>
   )

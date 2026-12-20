@@ -247,7 +247,7 @@ export const ACHIEVEMENTS = [
 ] as const satisfies readonly AchievementDef[]
 
 export type AchievementId = (typeof ACHIEVEMENTS)[number]['id']
-export const TIER_COUNT = 3
+const TIER_COUNT = 3
 export const TOTAL_TIERS = ACHIEVEMENTS.length * TIER_COUNT
 
 // ---------- Evaluation ----------

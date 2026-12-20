@@ -18,7 +18,7 @@ import {
 import { currentSettings, sanitizeSettings, useSettings } from '@/stores/settingsStore'
 
 /** Bump when the file layout changes; older files must stay readable. */
-export const BACKUP_FORMAT = 1
+const BACKUP_FORMAT = 1
 
 /** All learning data (recordings excepted): the backup's body, also what sync exchanges. */
 export const backupDataSchema = z.object({

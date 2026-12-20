@@ -6,7 +6,7 @@ import { createId } from '@/lib/id'
 import { createInitialSrs, draftToFields, normalizeTerm, type WordDraft } from './model'
 
 /** XP for adding a word: small on purpose — reviewing is what makes words stick. */
-export const XP_WORD_ADDED = 2
+const XP_WORD_ADDED = 2
 
 export class DuplicateError extends Error {
   readonly value: string

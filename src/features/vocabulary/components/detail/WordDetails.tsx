@@ -1,4 +1,4 @@
-import { Card, SpeakButton } from '@/components/ui'
+import { Card, EntryExample, SpeakButton } from '@/components/ui'
 import { useT } from '@/i18n'
 import type { Word } from '@/lib/db/types'
 import { useSettings } from '@/stores/settingsStore'
@@ -45,16 +45,12 @@ export function WordDetails({ word }: { word: Word }) {
           {word.example && (
             <div className={styles.detailBlock}>
               <h3 className={styles.blockTitle}>{d.example}</h3>
-              <blockquote className={styles.example}>
-                <p lang="en">
-                  {word.example} <SpeakButton text={word.example} />
-                </p>
-                {showTranslations && word.exampleTranslation && (
-                  <p className={styles.exampleTranslation} lang="uk">
-                    {word.exampleTranslation}
-                  </p>
-                )}
-              </blockquote>
+              <EntryExample
+                example={word.example}
+                translation={showTranslations ? word.exampleTranslation : undefined}
+              >
+                <SpeakButton text={word.example} />
+              </EntryExample>
             </div>
           )}
         </Card>

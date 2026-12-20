@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Headphones, Square } from 'lucide-react'
 import { useParams } from 'react-router'
-import { BackLink, Badge, Button, Card, NotFoundCard, Skeleton } from '@/components/ui'
+import { BackLink, Badge, Button, Card, DetailHero, NotFoundCard, Skeleton } from '@/components/ui'
 import { getReadingText } from '@/content/reading'
 import { useT } from '@/i18n'
 import { isSpeechSupported, speak, stopSpeaking } from '@/lib/speech'
@@ -62,17 +62,16 @@ function TextView({ textId }: { textId: string | undefined }) {
   return (
     <article className={styles.page}>
       {back}
-      <header className={styles.hero}>
-        <div className={styles.heroMeta}>
-          <Badge tone="accent">{text.level}</Badge>
-          <span>{r.meta(r.topics[text.topic], readingMinutes(text))}</span>
-        </div>
-        <h1 className={styles.heroTitle} lang="en">
-          {text.title}
-        </h1>
-        <p className={styles.heroSummary} lang="uk">
-          {text.summary}
-        </p>
+      <DetailHero
+        meta={
+          <>
+            <Badge tone="accent">{text.level}</Badge>
+            <span>{r.meta(r.topics[text.topic], readingMinutes(text))}</span>
+          </>
+        }
+        title={text.title}
+        summary={text.summary}
+      >
         {isSpeechSupported() && (
           <Button
             variant="secondary"
@@ -83,7 +82,7 @@ function TextView({ textId }: { textId: string | undefined }) {
             {speaking ? r.stop : r.listen}
           </Button>
         )}
-      </header>
+      </DetailHero>
 
       <div className={styles.layout}>
         <div className={styles.main}>

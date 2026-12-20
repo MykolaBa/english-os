@@ -6,9 +6,9 @@ import { Button } from './Button'
 import { EmptyState } from './EmptyState'
 import styles from './Feedback.module.scss'
 
-export function Spinner({ label }: { label?: string }) {
+function Spinner() {
   const t = useT()
-  return <span className={styles.spinner} role="status" aria-label={label ?? t.common.loading} />
+  return <span className={styles.spinner} role="status" aria-label={t.common.loading} />
 }
 
 export function PageLoader() {
@@ -23,7 +23,7 @@ export function Skeleton({ className, height }: { className?: string; height?: n
   return <div className={cx(styles.skeleton, className)} style={{ height }} aria-hidden />
 }
 
-export function ErrorState({ message, onRetry }: { message?: string; onRetry?: () => void }) {
+function ErrorState({ message, onRetry }: { message?: string; onRetry?: () => void }) {
   const t = useT()
   return (
     <EmptyState

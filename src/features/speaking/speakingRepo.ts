@@ -6,9 +6,9 @@ import { createId } from '@/lib/id'
 
 /** XP: a shadowed sentence is quick; a monologue of 20 s or more is real speaking practice. */
 export const XP_SHADOWING = 1
-export const XP_TASK_SHORT = 2
+const XP_TASK_SHORT = 2
 export const XP_TASK = 5
-export const TASK_FULL_MS = 20_000
+const TASK_FULL_MS = 20_000
 
 export const speakingXp = (kind: RecordingKind, durationMs: number) =>
   kind === 'shadowing' ? XP_SHADOWING : durationMs >= TASK_FULL_MS ? XP_TASK : XP_TASK_SHORT

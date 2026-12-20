@@ -1,0 +1,40 @@
+@use '@/styles/mixins' as *;
+
+.hero {
+  display: grid;
+  // Actions keep their own width instead of stretching across the page.
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.title {
+  @include serif-title(clamp(1.75rem, 2.5vw + 1rem, 2.5rem));
+  // A pasted link as a title must not push the page wider than the screen.
+  overflow-wrap: anywhere;
+}
+
+.titleLine {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+
+  > :last-child {
+    flex-shrink: 0;
+    margin-top: 0.35em;
+  }
+}
+
+.summary {
+  max-width: 68ch;
+  color: var(--text-muted);
+  line-height: 1.6;
+}

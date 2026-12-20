@@ -1,5 +1,5 @@
 import { ExternalLink, Pencil, Trash2 } from 'lucide-react'
-import { Button, Segmented } from '@/components/ui'
+import { Button, DetailHero, Segmented } from '@/components/ui'
 import { useT } from '@/i18n'
 import { LIBRARY_STATUSES, type LibraryItem, type LibraryStatus } from '@/lib/db/types'
 import { safeUrl } from '../text'
@@ -17,10 +17,7 @@ export function ItemHeader({ item, onStatus, onEdit, onDelete }: Props) {
   // Checked again at render: only http(s) is ever turned into a link.
   const url = item.url ? safeUrl(item.url) : null
   return (
-    <header className={styles.hero}>
-      <h1 className={styles.heroTitle} lang="en">
-        {item.title}
-      </h1>
+    <DetailHero title={item.title}>
       {item.tags.length > 0 && (
         <p className={styles.tags}>
           {item.tags.map((tag) => (
@@ -54,6 +51,6 @@ export function ItemHeader({ item, onStatus, onEdit, onDelete }: Props) {
           />
         </div>
       </div>
-    </header>
+    </DetailHero>
   )
 }
