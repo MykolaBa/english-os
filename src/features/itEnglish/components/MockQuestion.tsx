@@ -50,7 +50,7 @@ export function MockQuestion({ question, position, total, readAloud, onNext }: M
         <ProgressBar
           value={left / ANSWER_SECONDS}
           label={m.timeLeft}
-          tone={left === 0 ? 'warning' : 'brand'}
+          tone={left === 0 ? 'warning' : 'accent'}
           size="sm"
           className={styles.timerBar}
         />

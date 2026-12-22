@@ -10,7 +10,7 @@ export const INTERVIEW_QUESTIONS: readonly InterviewQuestion[] = [
     question: 'Tell me about yourself.',
     kind: 'behavioural',
     level: 'B1',
-    tip: 'Це не біографія, а 1–2 хвилини про ваш професійний шлях: хто ви зараз, що вмієте, чого хочете далі.',
+    tip: 'Це не біографія, а 1–2 хвилини про твій професійний шлях: хто ти зараз, що вмієш, чого хочеш далі.',
     outline: ['Who you are now (role, years of experience)', 'Your main skills and one achievement', 'Why you’re interested in this role'],
     sample: 'I’m a frontend developer with two years of experience, mostly with React and TypeScript. In my current job I build internal dashboards, and recently I reduced the load time of our main page by about forty percent. I enjoy turning complex data into simple interfaces, and I’m looking for a team where I can grow into a middle developer and work on a product used by many people.',
     phrases: [
@@ -24,7 +24,7 @@ export const INTERVIEW_QUESTIONS: readonly InterviewQuestion[] = [
     question: 'Tell me about a difficult bug you fixed.',
     kind: 'behavioural',
     level: 'B1',
-    tip: 'Розкажіть за схемою STAR: ситуація, завдання, ваші дії, результат. Головне — як ви думали, а не лише що виправили.',
+    tip: 'Розкажи за схемою STAR: ситуація, завдання, твої дії, результат. Головне — хід твоїх думок, а не лише саме виправлення.',
     outline: ['Situation: what was broken and why it mattered', 'Task: what you had to find out', 'Action: how you investigated, step by step', 'Result: the fix and what you learned'],
     sample: 'Users reported that the checkout button sometimes did nothing. I couldn’t reproduce it at first, so I added logging and noticed it only happened after a slow network request. It turned out the button was disabled while a request was pending, and a failed request never enabled it again. I fixed the error handling, added a test for that case, and since then I always check the failure path, not just the happy path.',
     phrases: [
@@ -38,7 +38,7 @@ export const INTERVIEW_QUESTIONS: readonly InterviewQuestion[] = [
     question: 'How do you handle disagreements with teammates?',
     kind: 'behavioural',
     level: 'B1',
-    tip: 'Перевіряють, чи вмієте ви сперечатися про ідеї, а не з людьми, і чи можете погодитися з рішенням команди.',
+    tip: 'Перевіряють, чи вмієш ти сперечатися про ідеї, а не з людьми, і чи можеш погодитися з рішенням команди.',
     outline: ['Listen and understand their reasoning', 'Explain your view with facts or examples', 'Look for a compromise or let data decide', 'Commit to the decision once it’s made'],
     sample: 'First, I try to understand why my teammate sees it differently — often they know something I don’t. Then I explain my reasoning with concrete examples. If we still disagree, I suggest a quick experiment or ask the team lead for a decision. Once we decide, I fully support it, even if it wasn’t my idea.',
     phrases: [
@@ -52,7 +52,7 @@ export const INTERVIEW_QUESTIONS: readonly InterviewQuestion[] = [
     question: 'Do you have any questions for us?',
     kind: 'behavioural',
     level: 'A2',
-    tip: 'Відповідь «ні» звучить як брак інтересу. Підготуйте 2–3 запитання про команду, процеси й розвиток.',
+    tip: 'Відповідь «ні» звучить як брак інтересу. Підготуй 2–3 запитання про команду, процеси й розвиток.',
     outline: ['Ask about the team and how work is organised', 'Ask how success is measured in the role', 'Ask about growth and learning'],
     sample: 'Yes, a few. What does a typical week look like for the team? How do you review code and share knowledge? And what would you expect from me in the first three months?',
     phrases: [
@@ -80,7 +80,7 @@ export const INTERVIEW_QUESTIONS: readonly InterviewQuestion[] = [
     question: 'When does a React component re-render?',
     kind: 'technical',
     level: 'B1',
-    tip: 'Назвіть причини перерендеру і покажіть, що розумієте: рендер — це не завжди оновлення DOM.',
+    tip: 'Назви причини перерендеру і покажи, що розумієш: рендер — це не завжди оновлення DOM.',
     outline: ['Its state changes', 'Its parent re-renders (props or not)', 'A context it uses changes', 'Rendering is not the same as updating the DOM', 'How to avoid unnecessary renders when it matters'],
     sample: 'A component re-renders when its state changes, when its parent re-renders, or when a context it reads changes. A re-render doesn’t necessarily update the DOM: React compares the result and applies only the differences. Usually that’s fast enough, but if a component is expensive, I can move state down, split the component, or memoise it with memo and useMemo.',
     phrases: [
@@ -108,7 +108,7 @@ export const INTERVIEW_QUESTIONS: readonly InterviewQuestion[] = [
     question: 'How do you make a website accessible?',
     kind: 'technical',
     level: 'B2',
-    tip: 'Покажіть практичний підхід: семантичний HTML, клавіатура, контраст, тестування з реальними інструментами.',
+    tip: 'Покажи практичний підхід: семантичний HTML, клавіатура, контраст, тестування з реальними інструментами.',
     outline: ['Semantic HTML first: buttons, labels, headings', 'Everything works with the keyboard, with a visible focus', 'Enough colour contrast; colour is never the only signal', 'ARIA only when HTML isn’t enough', 'Test with a screen reader and automated tools'],
     sample: 'I start with semantic HTML: real buttons, labels for every input and a logical heading structure, because that solves most problems for free. I make sure everything works with the keyboard and the focus is always visible. I check colour contrast and never use colour as the only signal. I add ARIA only when plain HTML isn’t enough, and I test with a screen reader and tools like axe.',
     phrases: [

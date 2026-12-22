@@ -116,7 +116,7 @@ export function previewIntervals(
   }
 }
 
-/** "I already know this word": first check-up after a month instead of tomorrow. */
+/** "I know this": first check-up after a month instead of tomorrow. */
 export const KNOWN_INTERVAL_DAYS = 30
 
 /**

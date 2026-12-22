@@ -16,6 +16,16 @@ MVP = phases 0–4: after phase 4 EnglishOS is usable every day on desktop and p
 | 9 | Study planner, personal library, subtle gamification (achievements) | ✅ Done |
 | 10 | Optional AI features behind a backend proxy | ⏳ Next |
 
+## Two themes: Marker and Paper
+- Marker (dark): the logo's marker yellow is the accent; Paper (light): a cream dictionary
+  page with ink-navy buttons, the marker shows what is selected. No more violet
+- The dashboard's word is highlighted like "English" on the launch screen; the stroke is
+  drawn again for every next word
+- Small text reads well in both themes (WCAG AA, checked by `tests/theme.test.ts`); focus
+  rings are never cut off; search and filters share one height; labels line up with the text
+- A word's page opens with the word: favourite, edit and delete moved next to the way back
+- Texts, tasks and tips speak to the learner as "ти"
+
 ## Leaving a round half done
 - Quizzes, lesson exercises and the mock interview ask before you navigate away (bottom
   nav, sidebar, back button) or close the tab: “Leave” or “Keep going”
@@ -23,7 +33,7 @@ MVP = phases 0–4: after phase 4 EnglishOS is usable every day on desktop and p
 ## New words your way
 - Settings → New words: choose levels (or "Match my level" from current to target level)
   and topics; review, the dashboard's next word and the count of waiting words follow it
-- "I already know this" on a new word (in review and on the dashboard): it counts as
+- "I know this" on a new word (in review and on the dashboard): it counts as
   learned, skips the daily new-word limit and comes back in a month to check
 - Statistics: progress by level ("B1: 120 of 800")
 

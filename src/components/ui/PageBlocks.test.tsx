@@ -2,8 +2,10 @@ import { useState } from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { describe, expect, it, vi } from 'vitest'
+import { BackRow } from './BackLink'
+import { Button } from './Button'
 import { DetailHero } from './DetailHero'
-import { EntryExample } from './Entry'
+import { EntryExample, EntryHeadword } from './Entry'
 import { RowButton, RowLink, RowList, RowStatus } from './RowList'
 import { SearchField } from './SearchField'
 import { Section } from './Section'
@@ -70,6 +72,27 @@ describe('DetailHero', () => {
   })
 })
 
+describe('BackRow', () => {
+  it('goes back to the list and holds the item’s actions only when there are any', () => {
+    const { container, rerender } = render(
+      <MemoryRouter>
+        <BackRow to="/vocabulary" label="Vocabulary">
+          <Button>Edit</Button>
+        </BackRow>
+      </MemoryRouter>,
+    )
+    expect(screen.getByRole('link', { name: 'Vocabulary' })).toHaveAttribute('href', '/vocabulary')
+    expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument()
+
+    rerender(
+      <MemoryRouter>
+        <BackRow to="/vocabulary" label="Vocabulary" />
+      </MemoryRouter>,
+    )
+    expect(container.querySelector('a')?.nextElementSibling).toBeNull()
+  })
+})
+
 describe('Section', () => {
   it('is a region named by its own heading, unique per instance', () => {
     render(
@@ -116,5 +139,34 @@ describe('EntryExample', () => {
 
     rerender(<EntryExample example="We deploy on Fridays." />)
     expect(screen.queryByText('Ми деплоїмо в п’ятницю.')).toBeNull()
+  })
+})
+
+describe('EntryHeadword', () => {
+  const headword = (highlighted: boolean) => (
+    <MemoryRouter>
+      <EntryHeadword
+        term="run out of"
+        as="h2"
+        to="/vocabulary/1"
+        highlighted={highlighted}
+        className="row"
+      />
+    </MemoryRouter>
+  )
+
+  it('marks the word of the day, which stays the name of the heading and its link', () => {
+    render(headword(true))
+    const heading = screen.getByRole('heading', { level: 2, name: 'run out of' })
+    expect(heading.querySelector('mark')).toHaveTextContent('run out of')
+    expect(screen.getByRole('link', { name: 'run out of' })).toHaveAttribute(
+      'href',
+      '/vocabulary/1',
+    )
+  })
+
+  it('leaves other headwords plain', () => {
+    render(headword(false))
+    expect(screen.getByRole('heading', { name: 'run out of' }).querySelector('mark')).toBeNull()
   })
 })

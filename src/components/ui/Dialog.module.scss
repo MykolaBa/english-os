@@ -10,7 +10,7 @@
   box-shadow: var(--shadow-lg);
 
   &::backdrop {
-    background: rgba(5, 6, 10, 0.6);
+    background: var(--scrim);
     backdrop-filter: blur(4px);
   }
 

@@ -32,20 +32,23 @@
 }
 
 .sm {
+  --pad: var(--space-3);
   height: 30px;
-  padding: 0 var(--space-3);
+  padding: 0 var(--pad);
   font-size: var(--text-sm);
 }
 
 .md {
+  --pad: var(--space-4);
   height: 36px;
-  padding: 0 var(--space-4);
+  padding: 0 var(--pad);
   font-size: var(--text-sm);
 }
 
 .lg {
+  --pad: var(--space-5);
   height: 44px;
-  padding: 0 var(--space-5);
+  padding: 0 var(--pad);
   font-size: var(--text-base);
 }
 
@@ -64,6 +67,15 @@
 
 .fullWidth {
   width: 100%;
+}
+
+// A ghost button has no visible box, so its text has to line up with the text around it:
+// pulled out by its own padding and border.
+.flush-start {
+  margin-inline-start: calc(-1 * var(--pad) - 1px);
+}
+.flush-end {
+  margin-inline-end: calc(-1 * var(--pad) - 1px);
 }
 
 .primary {

@@ -34,9 +34,9 @@
         /* If the app never starts, don't hide the page behind the splash forever. */
         animation: sp-fallback 0.3s ease 6s forwards;
       }
-      :root[data-theme='light'] #splash { --sp-bg: #f4f3fa; --sp-word: #131628; }
+      :root[data-theme='light'] #splash { --sp-bg: #f4f0e6; --sp-word: #131628; }
       @media (prefers-color-scheme: light) {
-        :root[data-theme='system'] #splash { --sp-bg: #f4f3fa; --sp-word: #131628; }
+        :root[data-theme='system'] #splash { --sp-bg: #f4f0e6; --sp-word: #131628; }
       }
       #splash.is-done { opacity: 0; transform: scale(1.03); pointer-events: none; }
       .sp-entry { position: relative; width: min(72vw, 440px); }

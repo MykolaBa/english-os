@@ -59,6 +59,7 @@ export function VersionsPanel({ versions, current, onRestore }: VersionsPanelPro
                     <Button
                       variant="ghost"
                       size="sm"
+                      flush="start"
                       aria-expanded={isOpen}
                       onClick={() => setOpen(isOpen ? null : version.at)}
                     >

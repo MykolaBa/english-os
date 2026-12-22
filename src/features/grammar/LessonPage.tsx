@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import { Bookmark, BookmarkCheck, CircleCheck } from 'lucide-react'
+import { Bookmark, CircleCheck } from 'lucide-react'
 import { useParams } from 'react-router'
-import { BackLink, Badge, Button, ButtonLink, NotFoundCard } from '@/components/ui'
+import { BackRow, Badge, Button, ButtonLink, NotFoundCard } from '@/components/ui'
 import { GRAMMAR_LESSONS, getLesson } from '@/content/grammar'
 import { useT } from '@/i18n'
 import { CheatSheet } from './components/CheatSheet'
@@ -26,16 +26,10 @@ export default function LessonPage() {
     if (lesson) void markOpened(lesson.id)
   }, [lesson])
 
-  const back = (
-    <BackLink to="/grammar" className={styles.backSpacing}>
-      {l.back}
-    </BackLink>
-  )
-
   if (!lesson) {
     return (
       <>
-        {back}
+        <BackRow to="/grammar" label={l.back} />
         <NotFoundCard title={l.notFoundTitle} description={l.notFoundText} />
       </>
     )
@@ -46,7 +40,18 @@ export default function LessonPage() {
 
   return (
     <article className={styles.lesson}>
-      {back}
+      <BackRow to="/grammar" label={l.back}>
+        {/* Like the star on a word: the label says what a press does, so no aria-pressed. */}
+        <Button
+          variant="ghost"
+          size="sm"
+          iconOnly
+          className={progress?.bookmarked ? styles.bookmarkOn : undefined}
+          icon={<Bookmark />}
+          aria-label={progress?.bookmarked ? l.unbookmark : l.bookmark}
+          onClick={() => void toggleBookmark(lesson.id)}
+        />
+      </BackRow>
       <header className={styles.hero}>
         <div className={styles.heroMeta}>
           <Badge tone="accent">{lesson.level}</Badge>
@@ -67,15 +72,6 @@ export default function LessonPage() {
           >
             {completed ? l.markNotCompleted : l.markCompleted}
           </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            icon={progress?.bookmarked ? <BookmarkCheck /> : <Bookmark />}
-            aria-pressed={progress?.bookmarked ?? false}
-            onClick={() => void toggleBookmark(lesson.id)}
-          >
-            {progress?.bookmarked ? l.unbookmark : l.bookmark}
-          </Button>
         </div>
       </header>
 
@@ -89,7 +85,12 @@ export default function LessonPage() {
       <PracticePanel lesson={lesson} progress={progress ?? null} />
 
       {next && (
-        <ButtonLink to={`/grammar/${next.id}`} variant="ghost" className={styles.next}>
+        <ButtonLink
+          to={`/grammar/${next.id}`}
+          variant="ghost"
+          flush="start"
+          className={styles.next}
+        >
           {l.next}: <span lang="en">{next.title}</span>
         </ButtonLink>
       )}

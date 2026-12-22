@@ -275,13 +275,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--accent);
-  border-radius: var(--radius-sm);
-  @include focus-ring;
-
-  &:hover {
-    text-decoration: underline;
-  }
+  @include text-link;
 }
 
 // ---------- Mock interview ----------

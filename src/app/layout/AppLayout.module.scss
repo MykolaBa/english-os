@@ -83,7 +83,7 @@
 .backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(5, 6, 10, 0.6);
+  background: var(--scrim);
   backdrop-filter: blur(3px);
   animation: fade-in var(--duration-base) var(--ease-out);
 }

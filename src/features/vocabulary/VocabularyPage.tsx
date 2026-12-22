@@ -1,5 +1,5 @@
 import { useDeferredValue, useMemo, useState } from 'react'
-import { BookOpen, Download, Plus, Upload } from 'lucide-react'
+import { BookOpen, Plus } from 'lucide-react'
 import { Button, Card, EmptyState, NoResults, PageHeader, Skeleton } from '@/components/ui'
 import { useT } from '@/i18n'
 import type { Collection } from '@/lib/db/types'
@@ -57,17 +57,11 @@ export default function VocabularyPage() {
         description={words ? v.subtitle(total) : undefined}
         actions={
           <>
-            <Button variant="ghost" icon={<Upload />} onClick={() => setImportOpen(true)}>
-              {t.transfer.import}
-            </Button>
-            {total > 0 && (
-              <Button variant="ghost" icon={<Download />} onClick={() => setExportOpen(true)}>
-                {t.transfer.export}
-              </Button>
-            )}
             <Button variant="primary" icon={<Plus />} onClick={add.openAdd}>
               {v.addWord}
             </Button>
+            <Button onClick={() => setImportOpen(true)}>{t.transfer.import}</Button>
+            {total > 0 && <Button onClick={() => setExportOpen(true)}>{t.transfer.export}</Button>}
           </>
         }
       />

@@ -9,7 +9,7 @@ export const PHRASE_SETS: readonly PhraseSet[] = [
     phrases: [
       { en: 'Yesterday I finished the login form.', uk: 'Учора я закінчив форму входу.' },
       { en: 'Today I’m going to work on the API integration.', uk: 'Сьогодні я працюватиму над інтеграцією з API.' },
-      { en: 'I’m blocked by the missing design for the settings page.', uk: 'Мене блокує відсутній дизайн сторінки налаштувань.', note: 'Blocked by — коли не можете рухатися далі без когось або чогось.' },
+      { en: 'I’m blocked by the missing design for the settings page.', uk: 'Мене блокує відсутній дизайн сторінки налаштувань.', note: 'Blocked by — коли не можеш рухатися далі без когось або чогось.' },
       { en: 'I’m still working on the bug from yesterday.', uk: 'Я досі працюю над учорашнім багом.' },
       { en: 'Nothing blocking me at the moment.', uk: 'Зараз мене ніщо не блокує.' },
       { en: 'Can we take this offline?', uk: 'Обговорімо це окремо, після стендапу?', note: 'Take it offline — винести обговорення за межі зустрічі, а не «вимкнути інтернет».' },
@@ -21,7 +21,7 @@ export const PHRASE_SETS: readonly PhraseSet[] = [
     summary: 'Попросити допомоги чи уточнити завдання, не звучачи невпевнено.',
     phrases: [
       { en: 'Do you have a minute to look at something?', uk: 'Маєш хвилинку глянути на одну річ?' },
-      { en: 'I’ve tried a few things, but I’m stuck.', uk: 'Я спробував кілька варіантів, але застряг.', note: 'Покажіть, що ви вже пробували, — так допомогти легше і швидше.' },
+      { en: 'I’ve tried a few things, but I’m stuck.', uk: 'Я спробував кілька варіантів, але застряг.', note: 'Скажи, які варіанти вже не спрацювали, — так допомогти легше і швидше.' },
       { en: 'Could you walk me through how this works?', uk: 'Можеш пояснити мені крок за кроком, як це працює?' },
       { en: 'Just to make sure I understand: you want the button disabled until the form is valid?', uk: 'Щоб переконатися, що я правильно зрозумів: кнопка має бути неактивною, доки форма не валідна?' },
       { en: 'What’s the expected behaviour here?', uk: 'Як тут усе має працювати?' },

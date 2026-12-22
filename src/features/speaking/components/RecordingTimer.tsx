@@ -18,7 +18,7 @@ export function RecordingTimer({ seconds }: { seconds: number }) {
       <ProgressBar
         value={left / seconds}
         label={s.timeLeft}
-        tone={left === 0 ? 'warning' : 'brand'}
+        tone={left === 0 ? 'warning' : 'accent'}
         size="sm"
         className={styles.timerBar}
       />

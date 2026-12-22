@@ -7,7 +7,7 @@ interface ProgressBarProps {
   /** 0..1 */
   value: number
   label: string
-  tone?: 'brand' | 'success' | 'warning'
+  tone?: 'accent' | 'success' | 'warning'
   size?: 'sm' | 'md'
   className?: string
 }
@@ -15,7 +15,7 @@ interface ProgressBarProps {
 export function ProgressBar({
   value,
   label,
-  tone = 'brand',
+  tone = 'accent',
   size = 'md',
   className,
 }: ProgressBarProps) {

@@ -83,7 +83,7 @@ export function getTodayLogs(now = Date.now()): Promise<ReviewLog[]> {
 export const countIntroduced = (logs: ReviewLog[]) => logs.filter((l) => l.wasNew).length
 
 /**
- * "I already know this": the word counts as learned, skips the daily new-word limit (no
+ * "I know this": the word counts as learned, skips the daily new-word limit (no
  * review log) and earns no XP (nothing was practised); it comes back in a month to check.
  */
 export async function markWordKnown(wordId: string, now = Date.now()): Promise<Word> {

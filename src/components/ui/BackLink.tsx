@@ -20,3 +20,20 @@ export function BackLink({
     </Link>
   )
 }
+
+interface BackRowProps {
+  to: string
+  label: ReactNode
+  /** What you can do with the item: a star, Edit, Delete. */
+  children?: ReactNode
+}
+
+/** The top row of a detail page: the way back, and the item's actions at the other end. */
+export function BackRow({ to, label, children }: BackRowProps) {
+  return (
+    <div className={styles.row}>
+      <BackLink to={to}>{label}</BackLink>
+      {children && <div className={styles.actions}>{children}</div>}
+    </div>
+  )
+}

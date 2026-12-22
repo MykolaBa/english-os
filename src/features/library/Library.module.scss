@@ -29,10 +29,9 @@
   gap: var(--space-2);
 }
 
-// A pasted link can be very long: one line in the list, the full title on the item's page.
+// A pasted link can be very long: two lines in the list, the full title on the item's page.
 .rowTitle {
-  display: block;
-  @include truncate;
+  @include line-clamp(2);
 }
 
 .tags {
@@ -64,17 +63,11 @@
   align-items: center;
   gap: var(--space-1);
   font-size: var(--text-sm);
-  color: var(--accent);
-  border-radius: var(--radius-sm);
-  @include focus-ring;
+  @include text-link;
 
   svg {
     width: 15px;
     height: 15px;
-  }
-
-  &:hover {
-    text-decoration: underline;
   }
 }
 

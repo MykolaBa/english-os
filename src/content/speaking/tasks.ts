@@ -7,7 +7,7 @@ export const SPEAKING_TASKS: readonly SpeakingTask[] = [
     title: 'Describe your last weekend',
     level: 'A2',
     seconds: 60,
-    prompt: 'Розкажіть, як минули ваші останні вихідні: де були, що робили, з ким, що сподобалося найбільше. Говоріть у Past Simple.',
+    prompt: 'Розкажи, як минули твої останні вихідні: де, з ким, що відбувалося і що сподобалося найбільше. Говори в Past Simple.',
     points: ['Where you were', 'What you did, in order', 'Who you were with', 'The best moment and why'],
     phrases: [
       { en: 'On Saturday I went to …', uk: 'У суботу я ходив …' },
@@ -20,7 +20,7 @@ export const SPEAKING_TASKS: readonly SpeakingTask[] = [
     title: 'Talk about your job',
     level: 'B1',
     seconds: 60,
-    prompt: 'Вас просять коротко розповісти про свою роботу: що ви робите, як минає типовий день, що подобається і що дається важко.',
+    prompt: 'Тебе просять коротко розповісти про свою роботу: що ти робиш, як минає типовий день, що подобається і що дається важко.',
     points: ['Your role and team', 'A typical day', 'What you enjoy', 'What is challenging'],
     phrases: [
       { en: 'I work as a … in a team of …', uk: 'Я працюю … у команді з …' },
@@ -34,7 +34,7 @@ export const SPEAKING_TASKS: readonly SpeakingTask[] = [
     title: 'Recommend a tool you use',
     level: 'B1',
     seconds: 60,
-    prompt: 'Колега питає, яким інструментом ви користуєтеся щодня (редактор, бібліотека, застосунок). Порадьте його: що це, навіщо, плюси й мінуси.',
+    prompt: 'Колега питає, яким інструментом ти користуєшся щодня (редактор, бібліотека, застосунок). Порадь його: що це, навіщо, плюси й мінуси.',
     points: ['What the tool is', 'What you use it for', 'Why it’s good', 'One downside', 'Who it’s for'],
     phrases: [
       { en: 'I’d really recommend …', uk: 'Дуже раджу …' },
@@ -48,7 +48,7 @@ export const SPEAKING_TASKS: readonly SpeakingTask[] = [
     title: 'Explain a bug to a teammate',
     level: 'B1',
     seconds: 90,
-    prompt: 'На дзвінку поясніть колезі баг, який ви досліджуєте: що ламається, коли саме, що ви вже з’ясували і з чим потрібна допомога.',
+    prompt: 'На дзвінку поясни колезі баг, який ти досліджуєш: що ламається, коли саме, що вже відомо і з чим потрібна допомога.',
     points: ['What is broken', 'When it happens', 'What you have tried', 'What you think the cause is', 'What help you need'],
     phrases: [
       { en: 'So, the problem is that …', uk: 'Отже, проблема в тому, що …' },
@@ -63,7 +63,7 @@ export const SPEAKING_TASKS: readonly SpeakingTask[] = [
     title: 'Disagree with a decision politely',
     level: 'B2',
     seconds: 90,
-    prompt: 'Команда хоче переписати застосунок на новий фреймворк просто зараз. Ви вважаєте, що це ризиковано. Ввічливо заперечте: визнайте плюси, поясніть ризики, запропонуйте компроміс.',
+    prompt: 'Команда хоче переписати застосунок на новий фреймворк просто зараз. Ти вважаєш, що це ризиковано. Ввічливо запереч: визнай плюси, поясни ризики, запропонуй компроміс.',
     points: ['Acknowledge the idea', 'Explain your concern with a fact', 'Describe the risk', 'Suggest a compromise', 'Offer to help'],
     phrases: [
       { en: 'I see why this is attractive, but …', uk: 'Розумію, чому це привабливо, але …' },

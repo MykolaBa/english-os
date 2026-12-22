@@ -29,10 +29,12 @@ export function Transcript({ episode, current, defaultOpen, onPlayFrom }: Transc
             size="sm"
             variant="ghost"
             icon={open ? <EyeOff /> : <Eye />}
+            flush="end"
             aria-expanded={open}
+            aria-label={open ? l.hideTranscript : l.showTranscript}
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? l.hideTranscript : l.showTranscript}
+            {open ? l.hide : l.show}
           </Button>
         }
       />

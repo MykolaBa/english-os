@@ -104,8 +104,10 @@ kbd {
   font-size: 0.9em;
 }
 
+// Selected text looks like it went under the highlighter.
 ::selection {
-  background: var(--accent-soft);
+  background: var(--brand-marker);
+  color: var(--brand-ink);
 }
 
 :focus-visible {

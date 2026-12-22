@@ -5,7 +5,7 @@ export const SHADOWING_SETS: readonly ShadowingSet[] = [
   {
     id: 'th-sounds',
     title: 'The two th sounds',
-    focus: 'Кінчик язика між зубами. Глухий звук [θ] — у think, third; дзвінкий [ð] — у this, they. Не замінюйте їх на «с», «з», «т» чи «д»: think і sink — різні слова.',
+    focus: 'Кінчик язика між зубами. Глухий звук [θ] — у think, third; дзвінкий [ð] — у this, they. Не замінюй їх на «с», «з», «т» чи «д»: think і sink — різні слова.',
     sentences: [
       { id: 'th-sounds:1', en: 'I think this is the third time.', uk: 'Здається, це вже втретє.', note: 'think і third — глухий [θ], this і the — дзвінкий [ð].' },
       { id: 'th-sounds:2', en: 'Thank you for those thoughts.', uk: 'Дякую за ці думки.' },

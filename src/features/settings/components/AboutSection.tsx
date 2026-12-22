@@ -24,7 +24,7 @@ export function AboutSection() {
         </div>
       </dl>
       <div className={styles.resetRow}>
-        <Button variant="ghost" size="sm" onClick={() => setConfirmReset(true)}>
+        <Button variant="ghost" size="sm" flush="start" onClick={() => setConfirmReset(true)}>
           {s.reset}
         </Button>
       </div>

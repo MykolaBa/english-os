@@ -19,7 +19,6 @@
 }
 
 .icon {
-  position: relative;
   display: grid;
   place-items: center;
   width: 56px;
@@ -27,23 +26,8 @@
   margin-bottom: var(--space-4);
   border-radius: var(--radius-lg);
   background: var(--surface-2);
-  border: 1px solid var(--border);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   color: var(--accent);
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: var(--gradient-brand);
-    opacity: 0.35;
-    mask:
-      linear-gradient(#000 0 0) content-box,
-      linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-  }
 
   svg {
     width: 24px;

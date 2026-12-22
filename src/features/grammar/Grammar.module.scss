@@ -14,6 +14,7 @@
 }
 
 .filters {
+  --chip-height: var(--control-height);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
@@ -100,7 +101,11 @@
 .bookmarkIcon {
   width: 15px;
   height: 15px;
-  color: var(--warning);
+  @include marked-icon;
+}
+
+.bookmarkOn svg {
+  @include marked-icon;
 }
 
 .rowSummary {
@@ -123,10 +128,6 @@
 // ---------- Lesson ----------
 .lesson {
   max-width: 780px;
-}
-
-.backSpacing {
-  margin-bottom: var(--space-4);
 }
 
 .hero {
@@ -408,16 +409,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  color: var(--accent);
-  border-radius: var(--radius-sm);
-  @include focus-ring;
+  @include text-link;
 
   svg {
     width: 15px;
     height: 15px;
-  }
-
-  &:hover {
-    text-decoration: underline;
   }
 }

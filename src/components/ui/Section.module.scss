@@ -12,8 +12,12 @@
 }
 
 .title {
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-3);
   font-size: var(--text-xl);
+
+  &:has(+ .description) {
+    margin-bottom: var(--space-1);
+  }
 }
 
 .description {

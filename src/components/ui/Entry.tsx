@@ -20,6 +20,8 @@ interface EntryHeadwordProps {
   size?: 'display' | 'title'
   /** Makes the headword a link, e.g. to the word's page. */
   to?: string
+  /** Runs the marker over the word, as on the launch screen. Only for a screen's one word. */
+  highlighted?: boolean
   id?: string
   className?: string
   /** More controls at the end of the row, e.g. a close button. */
@@ -31,14 +33,16 @@ export function EntryHeadword({
   as: Tag = 'p',
   size = 'display',
   to,
+  highlighted,
   id,
   className,
   children,
 }: EntryHeadwordProps) {
+  const word = highlighted ? <mark className={styles.marker}>{term}</mark> : term
   return (
     <div className={cx(styles.row, className)}>
       <Tag id={id} className={cx(styles.headword, styles[size])} lang="en">
-        {to ? <Link to={to}>{term}</Link> : term}
+        {to ? <Link to={to}>{word}</Link> : word}
       </Tag>
       <SpeakButton text={term} size={size === 'display' ? 'md' : 'sm'} />
       {children}

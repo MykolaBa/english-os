@@ -24,6 +24,77 @@
   }
 }
 
+// The highlighter of the logo and the launch screen: a stroke across the lowercase letters,
+// which turn ink where it covers them. Its place is measured from the top of the line's box,
+// so it follows Literata's own metrics (baseline at 1.175em, lowercase 0.525em tall) at any
+// size, and `clone` gives each line of a long phrase a stroke of its own.
+@function stroke($colour) {
+  $slant: 0.11em;
+  // Leaning ends, like a real marker; the half-pixel blend smooths them.
+  @return linear-gradient(
+    100deg,
+    transparent calc($slant - 0.5px),
+    $colour calc($slant + 0.5px) calc(100% - $slant - 0.5px),
+    transparent calc(100% - $slant + 0.5px)
+  );
+}
+
+.marker {
+  $height: 0.63em;
+  --stroke: var(--brand-marker);
+
+  margin-inline: -0.12em;
+  padding-inline: 0.12em;
+  // Three layers: the letters under the stroke, the rest of the letters, the stroke itself.
+  color: transparent;
+  background-color: transparent;
+  background-image:
+    stroke(var(--brand-ink)), linear-gradient(var(--text), var(--text)), stroke(var(--stroke));
+  background-clip: text, text, border-box;
+  background-position:
+    0 0.62em,
+    0 0,
+    0 0.62em;
+  background-size:
+    100% $height,
+    100% 100%,
+    100% $height;
+  background-repeat: no-repeat;
+  box-decoration-break: clone;
+  animation: marker-stroke 460ms cubic-bezier(0.7, 0, 0.25, 1) 160ms backwards;
+
+  // On launch the stroke waits for the launch screen to leave, so one follows the other.
+  :global(body:has(#splash:not(.is-done))) & {
+    animation-play-state: paused;
+  }
+
+  // Without motion there is no stroke to wait for: the word is simply marked.
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+
+  a:hover & {
+    --stroke: var(--brand-marker-hover);
+  }
+
+  // Printers leave backgrounds out, and here they are the letters: print a plain word.
+  @media print {
+    color: var(--text);
+    background: none;
+    animation: none;
+  }
+
+  // The stroke is drawn from the first letter to the last.
+  @keyframes marker-stroke {
+    from {
+      background-size:
+        0 $height,
+        100% 100%,
+        0 $height;
+    }
+  }
+}
+
 .display {
   font-size: var(--text-display);
   line-height: 1.05;

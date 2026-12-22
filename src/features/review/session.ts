@@ -23,7 +23,7 @@ export interface SessionState {
   total: number
   startedAt: number
   revealed: boolean
-  /** New words marked "I already know this" (they leave the session unanswered). */
+  /** New words marked "I know this" (they leave the session unanswered). */
   known: string[]
 }
 

@@ -72,23 +72,31 @@ it checks the sync key (`SYNC_SECRET`) and stores the devices' gzip copy without
 ## Design system
 - Tokens are CSS variables in `src/styles/_tokens.scss` (dark default, light, system). Never
   hardcode colors/radii/spacing in components — use tokens. Mixins in `_mixins.scss`
-  (`up(md)`, `focus-ring`, `card-surface`, `truncate`, `list-surface`, `row-link`,
-  `serif-title`, `text-input`) — reuse them instead of copying list/row/title/input styles.
+  (`up(md)`, `focus-ring`, `card-surface`, `truncate`, `line-clamp`, `list-surface`,
+  `row-link`, `scroll-row`, `text-link`, `marked-icon`, `serif-title`, `text-input`) — reuse
+  them instead of copying list/row/title/input styles. `tests/theme.test.ts` must pass: AA
+  contrast of every text token on every surface, no hardcoded colors, no unknown variables,
+  and the same background in the launch screen, manifest and `theme-color`.
 - Concept: **a personal dictionary**. The most characteristic object is the dictionary entry
   (headword, IPA, part of speech in italics, sense, example). Screens open with real content
   (e.g. the dashboard opens with the next word to learn), not with stat widgets.
 - Type roles: **Onest** (`--font-sans`, full Cyrillic) is the interface voice; **Literata**
   (`--font-serif`) is the English language itself — headwords, IPA, definitions, examples.
   Never set IPA in monospace.
-- Palette: Ink `#131628` background (not tinted black), Paper `#ECEAF6` text, Violet
-  `#9B8CFF` primary, Teal `#43D6C3` success/mastered, Blue `#6C9BFF` new/info.
-  No decorative gradient washes (`--gradient-brand` only for small accents).
+- Two themes, one idea: **a page and a highlighter**. *Marker* (dark, default): Ink `#131628`
+  page (not tinted black), lavender-white text, marker yellow is the accent. *Paper* (light):
+  a cream page `#F4F0E6`, ink-navy accent `#232A58` for buttons and links, marker yellow marks
+  what is selected (`--accent-soft`). In both: teal/green means learned or correct, blue new,
+  orange a warning (yellow never warns). No violet, no decorative gradients.
+- The word of the day is highlighted like "English" on the launch screen (`EntryHeadword
+  highlighted`): only for the one word a screen is about. Its letters turn ink under the
+  stroke; the stroke is measured from Literata's own metrics (see `Entry.module.scss`).
 - Brand mark (logo `LogoMark`, `public/` icons, the launch screen in `index.html`): a
   stressed serif "ˈe" in ink on marker yellow (`--brand-marker` #F3D04A, `--brand-ink`) —
-  the highlighter on a word worth learning. Not violet. Glyphs are Literata outlines, so the
-  mark never depends on font loading. The launch screen highlights the headword "English"
-  once, then `app/splash.ts` removes it (immediately with reduced motion). It opens on the
-  icon (the same first frame as Android's system splash), which stretches into the marker.
+  the highlighter on a word worth learning. Glyphs are Literata outlines, so the mark never
+  depends on font loading. The launch screen highlights the headword "English" once, then
+  `app/splash.ts` removes it (immediately with reduced motion). It opens on the icon (the
+  same first frame as Android's system splash), which stretches into the marker.
 - Spend boldness in one place per screen; keep the rest quiet. Avoid generic tells:
   ALL-CAPS labels/eyebrows, `A · B · C` meta strings (write a sentence), `→` in buttons,
   rows of identical cards (prefer one surface with dividers, or a list), entrance animations
@@ -96,8 +104,12 @@ it checks the sync key (`SYNC_SECRET`) and stores the devices' gzip copy without
 - Copy: sentence case, active verbs, the action keeps its name through the flow.
 - Mobile-first: test at ~390px. Bottom nav (`mobilePrimary` items) + drawer on < 1024px.
   Inputs use 16px font on mobile (prevents iOS zoom). Respect safe-area insets.
+- Toolbars: inputs, selects and filter chips are `--control-height` (40px) tall; a chip is
+  32px unless its row sets `--chip-height`. A ghost button that starts or ends a row of text
+  takes `flush="start"`/`"end"`, so its label lines up with the text, not its padding.
 - Accessibility: semantic elements, labels, `aria-*` on custom controls, visible focus,
-  keyboard support, `prefers-reduced-motion`.
+  keyboard support, `prefers-reduced-motion`. A control that fills a clipped surface (list
+  row, tile) uses `focus-ring-inset`: an outer ring would be cut off there.
 - SVG `id`s must be unique per instance (`useId`) — components render in several places.
 
 ## Conventions
@@ -142,7 +154,8 @@ it checks the sync key (`SYNC_SECRET`) and stores the devices' gzip copy without
 - A round that would be lost by leaving (exercises half done, a mock interview) renders
   `LeaveGuard` from the UI kit while in progress: it asks before navigating away.
 - Detail pages: `BackLink` to the list, `DetailHero` for the top, `NotFoundCard` (an `h1`)
-  when the id doesn't exist.
+  when the id doesn't exist. Small actions on the item (favourite, edit, delete, bookmark)
+  sit in a `BackRow` beside the way back, so the page itself opens with the item.
 - Page building blocks are in the UI kit, not copied per feature: things to open are a
   `RowList` of `RowLink`/`RowButton` (`GradedList` for graded content), overview blocks are
   `Section`s in a `SectionGrid`, a list toolbar starts with `SearchField`, a usage example is

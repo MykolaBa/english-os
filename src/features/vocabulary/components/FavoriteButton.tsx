@@ -1,7 +1,6 @@
 import { Star } from 'lucide-react'
 import { Button } from '@/components/ui'
 import { useT } from '@/i18n'
-import { cx } from '@/lib/cx'
 import type { Word } from '@/lib/db/types'
 import { toggleFavorite } from '../wordsRepo'
 import styles from '../Vocabulary.module.scss'
@@ -17,7 +16,7 @@ export function FavoriteButton({ word }: { word: Word }) {
       variant="ghost"
       size="sm"
       iconOnly
-      className={cx(styles.star, word.favorite && styles.starOn)}
+      className={word.favorite ? styles.starOn : undefined}
       icon={<Star />}
       aria-label={word.favorite ? v.unfavorite : v.favorite}
       onClick={() => void toggleFavorite(word.id)}

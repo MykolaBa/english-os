@@ -64,7 +64,13 @@ export function NewWordsSection() {
               </Chip>
             ))}
           </div>
-          <Button size="sm" variant="ghost" icon={<Target />} onClick={() => setLevels(mine)}>
+          <Button
+            size="sm"
+            variant="ghost"
+            flush="start"
+            icon={<Target />}
+            onClick={() => setLevels(mine)}
+          >
             {n.matchMine(st.current, st.target)}
           </Button>
         </fieldset>

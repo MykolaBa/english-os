@@ -27,7 +27,7 @@ export function WordList({ words }: { words: readonly Word[] }) {
         ))}
       </ul>
       {left > 0 && (
-        <div className={styles.more}>
+        <div className={styles.loadMore}>
           <Button
             variant="secondary"
             icon={<ChevronDown />}

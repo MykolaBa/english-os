@@ -42,6 +42,7 @@ export function SentenceRow({
         <Button
           size="sm"
           variant="ghost"
+          flush="start"
           icon={<Volume2 />}
           onClick={() => speak(sentence.en, 0.95)}
         >

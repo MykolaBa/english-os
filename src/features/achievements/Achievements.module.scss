@@ -37,13 +37,7 @@
 
 .cardLink {
   font-size: var(--text-sm);
-  color: var(--accent);
-  border-radius: var(--radius-sm);
-  @include focus-ring;
-
-  &:hover {
-    text-decoration: underline;
-  }
+  @include text-link;
 }
 
 // ---------- Emblem ----------

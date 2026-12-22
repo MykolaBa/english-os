@@ -1,11 +1,9 @@
-import { useState } from 'react'
 import { Check, Plus, Repeat } from 'lucide-react'
 import { Button, ButtonLink, EntryGrammar, EntryHeadword, ProgressBar } from '@/components/ui'
 import { useT } from '@/i18n'
 import { cx } from '@/lib/cx'
 import type { Word } from '@/lib/db/types'
-import { toast } from '@/stores/toastStore'
-import { markWordKnown } from '@/features/review/reviewRepo'
+import { useMarkKnown } from '@/features/review/useMarkKnown'
 import styles from './TodayEntry.module.scss'
 
 interface TodayEntryProps {
@@ -25,19 +23,7 @@ export function TodayEntry({ word, dueCount, newWords, todayXp, goal }: TodayEnt
   const t = useT()
   const g = t.dashboard.goal
   const reached = todayXp >= goal
-  // One tap marks one word: the next one slides in, and a quick second tap mustn't mark it too.
-  const [marking, setMarking] = useState(false)
-  const markKnown = async (target: Word) => {
-    setMarking(true)
-    try {
-      await markWordKnown(target.id)
-      toast.info(t.review.session.knownDone(target.term))
-    } catch (err) {
-      toast.error(t.errors.title, String(err))
-    } finally {
-      setTimeout(() => setMarking(false), 600)
-    }
-  }
+  const { marking, markKnown } = useMarkKnown(word)
 
   const meter = (
     <div className={cx(styles.meter, reached && styles.meterDone)}>
@@ -46,7 +32,7 @@ export function TodayEntry({ word, dueCount, newWords, todayXp, goal }: TodayEnt
         value={goal > 0 ? todayXp / goal : 0}
         label={g.meterLabel}
         size="sm"
-        tone={reached ? 'success' : 'brand'}
+        tone={reached ? 'success' : 'accent'}
       />
     </div>
   )
@@ -78,11 +64,14 @@ export function TodayEntry({ word, dueCount, newWords, todayXp, goal }: TodayEnt
         {meter}
       </div>
 
+      {/* A new word is a new element, so the marker is drawn over it again. */}
       <EntryHeadword
+        key={word.id}
         term={word.term}
         as="h2"
         id="today-headword"
         to={href}
+        highlighted
         className={styles.headwordRow}
       />
       <EntryGrammar
@@ -114,7 +103,7 @@ export function TodayEntry({ word, dueCount, newWords, todayXp, goal }: TodayEnt
             size="lg"
             icon={<Check />}
             disabled={marking}
-            onClick={() => void markKnown(word)}
+            onClick={() => void markKnown()}
           >
             {g.known}
           </Button>

@@ -11,7 +11,7 @@ interface TileProps {
   label: string
   value: number
   hint: string
-  tone: 'violet' | 'blue' | 'teal' | 'amber'
+  tone: 'accent' | 'info' | 'success' | 'warning'
   locale: string
   to?: string
 }
@@ -44,7 +44,7 @@ export function StatTiles({ data }: { data: DashboardData }) {
         label={t.streak}
         value={data.currentStreak}
         hint={data.longestStreak > 0 ? t.streakBest(data.longestStreak) : t.streakStart}
-        tone="amber"
+        tone="warning"
         locale={locale}
       />
       <StatTile
@@ -52,7 +52,7 @@ export function StatTiles({ data }: { data: DashboardData }) {
         label={t.due}
         value={data.dueCount}
         hint={data.dueCount > 0 ? t.dueReady : t.dueNone}
-        tone="violet"
+        tone="accent"
         locale={locale}
         to="/review"
       />
@@ -61,7 +61,7 @@ export function StatTiles({ data }: { data: DashboardData }) {
         label={t.words}
         value={data.totalWords}
         hint={t.wordsMastered(data.masteredWords)}
-        tone="blue"
+        tone="info"
         locale={locale}
         to="/vocabulary"
       />
@@ -70,7 +70,7 @@ export function StatTiles({ data }: { data: DashboardData }) {
         label={t.studyDays}
         value={data.totalStudyDays}
         hint={t.studyDaysHint}
-        tone="teal"
+        tone="success"
         locale={locale}
       />
     </div>

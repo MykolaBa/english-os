@@ -11,8 +11,6 @@ import './styles/global.scss'
 // App-wide initialization runs once per page load — here in the entry module, not in a
 // component effect (effects re-run on remount and twice in StrictMode).
 void requestPersistentStorage()
-// The app paints on the next frame; the launch screen leaves after that.
-requestAnimationFrame(() => requestAnimationFrame(dismissSplash))
 keepAppUpdated()
 seedStarterVocabulary().catch((err) => console.error('[EnglishOS] Seeding failed', err))
 startAutoSync()

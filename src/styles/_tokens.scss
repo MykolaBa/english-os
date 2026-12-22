@@ -49,18 +49,18 @@
   --content-max: 1180px;
   --topbar-height: 56px;
   --bottom-nav-height: 64px;
+  // Inputs, selects and filter chips share one height, so a search and its filters line up.
+  --control-height: 40px;
 
-  // Accents (shared by both themes)
-  --violet: #9b8cff;
-  --blue: #6c9bff;
-  --teal: #43d6c3;
-  // Small accents only (progress fill, active marker) — not a decorative wash.
-  --gradient-brand: linear-gradient(135deg, #9b8cff 0%, #6c9bff 55%, #43d6c3 100%);
-  /* The brand mark (logo, app icons, launch screen): marker yellow and ink, in every theme. */
+  // The brand mark and the highlighter: marker yellow with ink on it, the same in every theme
+  // (logo, app icons, launch screen, the word of the day, selected text).
   --brand-marker: #f3d04a;
+  --brand-marker-hover: #f7dc70;
   --brand-ink: #131628;
 }
 
+// Marker: ink pages, and the highlighter as the one accent. Yellow means "learn this", so
+// warnings are orange.
 @mixin dark-theme {
   color-scheme: dark;
   // Ink: a deep blue-violet night, not a tinted black.
@@ -72,21 +72,22 @@
   --surface-hover: rgba(236, 234, 246, 0.05);
   --border: rgba(236, 234, 246, 0.08);
   --border-strong: rgba(236, 234, 246, 0.15);
+  --scrim: rgba(5, 6, 10, 0.6);
 
   // Paper: the text colour, a faintly lavender white.
   --text: #eceaf6;
   --text-muted: #a9abc6;
-  --text-subtle: #7477a0;
+  --text-subtle: #8d90b8;
 
-  --accent: #9b8cff;
-  --accent-hover: #ada0ff;
-  --accent-soft: rgba(155, 140, 255, 0.16);
-  --accent-contrast: #131628;
+  --accent: var(--brand-marker);
+  --accent-hover: var(--brand-marker-hover);
+  --accent-soft: rgba(243, 208, 74, 0.13);
+  --accent-contrast: var(--brand-ink);
 
   --success: #43d6c3;
   --success-soft: rgba(67, 214, 195, 0.14);
-  --warning: #f2bd5c;
-  --warning-soft: rgba(242, 189, 92, 0.14);
+  --warning: #ff9f5a;
+  --warning-soft: rgba(255, 159, 90, 0.14);
   --danger: #ff8a8a;
   --danger-soft: rgba(255, 138, 138, 0.14);
   --info: #6c9bff;
@@ -95,57 +96,64 @@
   --shadow-sm: 0 1px 2px rgba(6, 7, 20, 0.45);
   --shadow-md: 0 10px 28px -10px rgba(6, 7, 20, 0.65);
   --shadow-lg: 0 28px 64px -16px rgba(6, 7, 20, 0.8);
-  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(155, 140, 255, 0.7);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(243, 208, 74, 0.75);
 }
 
+// Paper: a warm dictionary page. Ink does the talking (text, buttons, links), and what is
+// selected is highlighted: `--accent-soft` is the marker on paper.
 @mixin light-theme {
   color-scheme: light;
-  // Cool paper, matching the ink of the dark theme.
-  --bg: #f3f3fa;
-  --bg-elevated: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #eeeef7;
-  --surface-3: #e3e3f0;
-  --surface-hover: rgba(15, 20, 40, 0.04);
-  --border: rgba(15, 20, 40, 0.08);
-  --border-strong: rgba(15, 20, 40, 0.15);
+  --bg: #f4f0e6;
+  --bg-elevated: #fbf8f1;
+  --surface: #fdfbf6;
+  --surface-2: #efe9dc;
+  --surface-3: #e4ddcc;
+  --surface-hover: rgba(52, 40, 16, 0.05);
+  --border: rgba(52, 40, 16, 0.1);
+  --border-strong: rgba(52, 40, 16, 0.2);
+  --scrim: rgba(38, 32, 18, 0.45);
 
-  --text: #191b34;
-  --text-muted: #55587a;
-  --text-subtle: #8689a8;
+  --text: #1a1c2e;
+  --text-muted: #555664;
+  --text-subtle: #606170;
 
-  --accent: #6a58e6;
-  --accent-hover: #5a47d9;
-  --accent-soft: rgba(106, 88, 230, 0.1);
-  --accent-contrast: #ffffff;
+  --accent: #232a58;
+  --accent-hover: #323b74;
+  --accent-soft: rgba(243, 208, 74, 0.45);
+  --accent-contrast: #fdfbf6;
 
-  --success: #0e9384;
-  --success-soft: rgba(14, 147, 132, 0.1);
-  --warning: #c27c0e;
-  --warning-soft: rgba(194, 124, 14, 0.1);
-  --danger: #dc3c3c;
-  --danger-soft: rgba(220, 60, 60, 0.1);
-  --info: #3569d4;
-  --info-soft: rgba(53, 105, 212, 0.1);
+  --success: #0a6e59;
+  --success-soft: rgba(10, 110, 89, 0.1);
+  --warning: #a04a08;
+  --warning-soft: rgba(160, 74, 8, 0.1);
+  --danger: #bf3329;
+  --danger-soft: rgba(191, 51, 41, 0.1);
+  --info: #2c5bbd;
+  --info-soft: rgba(44, 91, 189, 0.1);
 
-  --shadow-sm: 0 1px 2px rgba(15, 20, 40, 0.06);
-  --shadow-md: 0 8px 24px -10px rgba(15, 20, 40, 0.18);
-  --shadow-lg: 0 24px 60px -16px rgba(15, 20, 40, 0.25);
-  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(109, 92, 232, 0.5);
+  --shadow-sm: 0 1px 2px rgba(52, 40, 16, 0.07);
+  --shadow-md: 0 8px 24px -10px rgba(52, 40, 16, 0.18);
+  --shadow-lg: 0 24px 60px -16px rgba(52, 40, 16, 0.24);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px rgba(35, 42, 88, 0.55);
 }
 
 // Dark is the default. `data-theme` is set on <html> by the settings store.
+// `::backdrop` is named as well: before 2024 browsers didn't pass it the variables of :root,
+// and the page behind a dialog wouldn't dim.
 :root,
+::backdrop,
 :root[data-theme='dark'] {
   @include dark-theme;
 }
 
-:root[data-theme='light'] {
+:root[data-theme='light'],
+:root[data-theme='light'] ::backdrop {
   @include light-theme;
 }
 
 @media (prefers-color-scheme: light) {
-  :root[data-theme='system'] {
+  :root[data-theme='system'],
+  :root[data-theme='system'] ::backdrop {
     @include light-theme;
   }
 }

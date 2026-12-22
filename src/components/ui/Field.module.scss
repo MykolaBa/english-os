@@ -24,7 +24,7 @@
 
 .control {
   @include text-input;
-  height: 40px;
+  height: var(--control-height);
   padding: 0 var(--space-3);
   // 16px on mobile prevents iOS zoom-on-focus.
   font-size: 16px;
@@ -86,7 +86,7 @@
     border-color: transparent;
     &::after {
       transform: translateX(18px);
-      background: #fff;
+      background: var(--accent-contrast);
     }
   }
 }
@@ -142,12 +142,16 @@
 }
 
 // ---------- Chip ----------
+// Compact by default: forms can hold a wall of them. A toolbar sets `--chip-height`, so its
+// chips line up with the search field and the selects.
 .chip {
+  $height: var(--chip-height, 32px);
+
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 32px;
-  padding: 0 var(--space-3);
+  height: $height;
+  padding: 0 calc($height * 0.375);
   border-radius: var(--radius-full);
   border: 1px solid var(--border);
   background: var(--surface);
@@ -180,6 +184,10 @@
 
   svg {
     color: var(--accent);
+  }
+
+  .chipCount {
+    color: var(--text-muted);
   }
 }
 

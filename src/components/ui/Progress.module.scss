@@ -18,8 +18,8 @@
   transition: width var(--duration-slow) var(--ease-out);
 }
 
-.brand {
-  background: var(--gradient-brand);
+.accent {
+  background: var(--accent);
 }
 .success {
   background: var(--success);

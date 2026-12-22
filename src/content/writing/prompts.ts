@@ -7,7 +7,7 @@ export const WRITING_PROMPTS: readonly WritingPrompt[] = [
     title: 'Introduce yourself to a new team',
     kind: 'everyday',
     level: 'A2',
-    task: 'Ви приєдналися до нової команди чи спільноти. Напишіть коротке повідомлення в загальний чат: хто ви, чим займаєтеся, що вам цікаво і як з вами краще зв’язатися.',
+    task: 'Ти в новій команді чи спільноті. Напиши коротке повідомлення в загальний чат: хто ти, чим займаєшся, що тобі цікаво і як з тобою краще зв’язатися.',
     minWords: 50,
     maxWords: 100,
     phrases: [
@@ -18,8 +18,8 @@ export const WRITING_PROMPTS: readonly WritingPrompt[] = [
       { en: 'Looking forward to working with you!', uk: 'Радий працювати з вами!' },
     ],
     checklist: [
-      { id: 'greeting', text: 'Є привітання і ваше ім’я' },
-      { id: 'role', text: 'Сказано, чим ви займаєтеся' },
+      { id: 'greeting', text: 'Є привітання і твоє ім’я' },
+      { id: 'role', text: 'Сказано, чим ти займаєшся' },
       { id: 'personal', text: 'Є щось особисте: хобі чи інтерес' },
       { id: 'closing', text: 'Є дружнє завершення' },
     ],
@@ -30,7 +30,7 @@ export const WRITING_PROMPTS: readonly WritingPrompt[] = [
     title: 'Your plans for the weekend',
     kind: 'everyday',
     level: 'A2',
-    task: 'Друг питає, що ви робите на вихідних. Опишіть свої плани: що вже вирішено, що, можливо, зробите, і запропонуйте зустрітися. Вживайте going to, will і Present Continuous для домовленостей.',
+    task: 'Друг питає, що ти робиш на вихідних. Опиши свої плани: що вже вирішено, що, можливо, зробиш, і запропонуй зустрітися. Вживай going to, will і Present Continuous для домовленостей.',
     minWords: 50,
     maxWords: 100,
     phrases: [
@@ -43,7 +43,7 @@ export const WRITING_PROMPTS: readonly WritingPrompt[] = [
       { id: 'arranged', text: 'Є домовленість (Present Continuous)' },
       { id: 'intention', text: 'Є намір (going to)' },
       { id: 'maybe', text: 'Є щось непевне (will / probably / might)' },
-      { id: 'invite', text: 'Ви запропонували зустрітися' },
+      { id: 'invite', text: 'Є пропозиція зустрітися' },
     ],
     sample: 'This weekend is going to be quite busy. On Saturday morning I’m meeting my sister for breakfast, and after that I’m going to clean my flat — it really needs it. If the weather is nice, I’ll probably go for a long walk in the park in the evening. Sunday is still free. Are you free in the afternoon? We could go to the new café near the station.',
   },
@@ -52,7 +52,7 @@ export const WRITING_PROMPTS: readonly WritingPrompt[] = [
     title: 'Ask to move a meeting',
     kind: 'work',
     level: 'B1',
-    task: 'Ви не встигаєте на зустріч у четвер о 10:00. Напишіть колезі ввічливий лист: вибачтеся, коротко поясніть причину, запропонуйте два інші варіанти часу і подякуйте.',
+    task: 'Ти не встигаєш на зустріч у четвер о 10:00. Напиши колезі ввічливий лист: вибачся, коротко поясни причину, запропонуй два інші варіанти часу і подякуй.',
     minWords: 60,
     maxWords: 120,
     phrases: [
@@ -75,7 +75,7 @@ export const WRITING_PROMPTS: readonly WritingPrompt[] = [
     title: 'A written stand-up update',
     kind: 'work',
     level: 'B1',
-    task: 'Сьогодні ви не можете бути на стендапі, тож напишіть апдейт у чат команди: що зроблено вчора, що робите сьогодні і що вам заважає. Будьте конкретні.',
+    task: 'Сьогодні ти не можеш бути на стендапі, тож напиши апдейт у чат команди: що зроблено вчора, що робиш сьогодні і що тобі заважає. Пиши конкретно.',
     minWords: 40,
     maxWords: 90,
     phrases: [
@@ -97,7 +97,7 @@ export const WRITING_PROMPTS: readonly WritingPrompt[] = [
     title: 'Report a bug',
     kind: 'it',
     level: 'B1',
-    task: 'Ви знайшли баг: у кошику не можна видалити останній товар. Напишіть баг-репорт так, щоб розробник міг його відтворити: короткий заголовок, кроки, очікуваний і фактичний результат, середовище.',
+    task: 'У застосунку баг: у кошику не можна видалити останній товар. Напиши баг-репорт так, щоб розробник міг його відтворити: короткий заголовок, кроки, очікуваний і фактичний результат, середовище.',
     minWords: 60,
     maxWords: 140,
     phrases: [
@@ -120,7 +120,7 @@ export const WRITING_PROMPTS: readonly WritingPrompt[] = [
     title: 'Describe a pull request',
     kind: 'it',
     level: 'B2',
-    task: 'Ви додали фільтр за датою на сторінку звітів. Напишіть опис пул-реквесту для рев’ю: що змінено, навіщо, як перевірити, на що звернути увагу і що свідомо не зроблено.',
+    task: 'Твій фільтр за датою на сторінці звітів готовий. Напиши опис пул-реквесту для рев’ю: що змінено, навіщо, як перевірити, на що звернути увагу і що свідомо не зроблено.',
     minWords: 80,
     maxWords: 160,
     phrases: [

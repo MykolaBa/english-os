@@ -8,26 +8,15 @@
   margin-bottom: var(--space-4);
 }
 
-// Horizontal scroll on phones, bleeding to the screen edges.
 .chipScroller {
-  display: flex;
-  gap: var(--space-2);
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 0 calc(-1 * var(--space-4));
-  padding: 2px var(--space-4);
+  --chip-height: var(--control-height);
+  @include scroll-row;
   flex: 1;
   min-width: 0;
 
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
+  // All the collections are shown at once here: compact, or they push the words down.
   @include up(md) {
-    flex-wrap: wrap;
-    overflow: visible;
-    margin: 0;
-    padding: 0;
+    --chip-height: 32px;
   }
 }
 
@@ -45,24 +34,8 @@
 }
 
 .filterRow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  overflow-x: auto;
-  scrollbar-width: none;
-  margin: 0 calc(-1 * var(--space-4));
-  padding: 2px var(--space-4);
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
-  @include up(md) {
-    flex-wrap: wrap;
-    overflow: visible;
-    margin: 0;
-    padding: 0;
-  }
+  --chip-height: var(--control-height);
+  @include scroll-row;
 }
 
 .resultCount {
@@ -73,21 +46,14 @@
 
 // ---------- Entry list ----------
 // A dictionary is a list of entries, not a wall of cards: one surface, rows divided by rules.
-.more {
+.list {
+  @include list-surface;
+}
+
+.loadMore {
   display: flex;
   justify-content: center;
   margin-top: var(--space-4);
-}
-
-.list {
-  @include card-surface;
-  list-style: none;
-  padding: 0 var(--space-4);
-  margin: 0;
-
-  @include up(md) {
-    padding: 0 var(--space-6);
-  }
 }
 
 .entry {
@@ -95,14 +61,13 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--border);
+  padding: var(--space-4);
   // Long lists: the browser skips layout/paint for rows that are off-screen.
   content-visibility: auto;
   contain-intrinsic-size: auto 72px;
 
-  &:last-child {
-    border-bottom: none;
+  @include up(md) {
+    padding-inline: var(--space-6);
   }
 
   &:hover .headword {
@@ -140,12 +105,11 @@
     content: '';
     position: absolute;
     inset: 0;
-    border-radius: var(--radius-md);
   }
 
-  // Inset: `.entry` uses content-visibility (paint containment), which clips outer shadows.
+  // `.entry` uses content-visibility, which clips an outer ring.
   &:focus-visible::after {
-    box-shadow: inset 0 0 0 2px var(--accent);
+    @include inset-ring;
   }
 }
 
@@ -179,12 +143,8 @@
   margin-right: -8px;
 }
 
-.star.starOn {
-  color: var(--warning);
-
-  svg {
-    fill: currentColor;
-  }
+.starOn svg {
+  @include marked-icon;
 }
 
 // ---------- Form ----------
@@ -260,10 +220,6 @@
 }
 
 // ---------- Detail page ----------
-.backSpacing {
-  margin-bottom: var(--space-4);
-}
-
 .detailLayout {
   display: grid;
   gap: var(--space-4);
@@ -291,30 +247,6 @@
   border-radius: var(--radius-xl);
 }
 
-.heroTop {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
-}
-
-.heroBadges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.heroActions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
-.heroTerm {
-  margin-top: var(--space-6);
-}
-
 .heroGrammar {
   margin-top: var(--space-3);
 }
@@ -323,6 +255,13 @@
   margin-top: var(--space-4);
   font-size: var(--text-lg);
   color: var(--text);
+}
+
+.heroBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
 }
 
 .detailBlock + .detailBlock {

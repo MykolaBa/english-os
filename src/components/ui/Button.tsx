@@ -13,12 +13,14 @@ interface CommonProps {
   /** Square button with only an icon. Requires `aria-label`. */
   iconOnly?: boolean
   fullWidth?: boolean
+  /** For a ghost button at the start (or end) of a row: its text, not its box, meets the edge. */
+  flush?: 'start' | 'end'
 }
 
 type ButtonProps = CommonProps & ButtonHTMLAttributes<HTMLButtonElement>
 
 function classes(
-  { variant = 'secondary', size = 'md', iconOnly, fullWidth }: CommonProps,
+  { variant = 'secondary', size = 'md', iconOnly, fullWidth, flush }: CommonProps,
   extra?: string,
 ) {
   return cx(
@@ -27,6 +29,7 @@ function classes(
     styles[size],
     iconOnly && styles.iconOnly,
     fullWidth && styles.fullWidth,
+    flush && styles[`flush-${flush}`],
     extra,
   )
 }
@@ -37,6 +40,7 @@ export function Button({
   icon,
   iconOnly,
   fullWidth,
+  flush,
   className,
   children,
   type = 'button',
@@ -45,7 +49,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={classes({ variant, size, iconOnly, fullWidth }, className)}
+      className={classes({ variant, size, iconOnly, fullWidth, flush }, className)}
       {...rest}
     >
       {icon}
@@ -63,12 +67,13 @@ export function ButtonLink({
   icon,
   iconOnly,
   fullWidth,
+  flush,
   className,
   children,
   ...rest
 }: ButtonLinkProps) {
   return (
-    <Link className={classes({ variant, size, iconOnly, fullWidth }, className)} {...rest}>
+    <Link className={classes({ variant, size, iconOnly, fullWidth, flush }, className)} {...rest}>
       {icon}
       {children}
     </Link>

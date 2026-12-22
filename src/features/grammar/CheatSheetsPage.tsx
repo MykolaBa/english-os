@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { BackLink, PageHeader } from '@/components/ui'
+import { BackRow, PageHeader } from '@/components/ui'
 import { GRAMMAR_LESSONS } from '@/content/grammar'
 import { useT } from '@/i18n'
 import { CEFR_LEVELS } from '@/lib/db/types'
@@ -17,9 +17,7 @@ export default function CheatSheetsPage() {
   const c = t.grammar.cheatSheets
   return (
     <div className={styles.lesson}>
-      <BackLink to="/grammar" className={styles.backSpacing}>
-        {c.back}
-      </BackLink>
+      <BackRow to="/grammar" label={c.back} />
       <PageHeader title={c.title} description={c.subtitle} />
       {BY_LEVEL.map(({ level, lessons }) => (
         <section key={level} className={styles.cheatLevel} aria-labelledby={`cheat-${level}`}>

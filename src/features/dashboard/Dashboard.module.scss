@@ -63,7 +63,7 @@
 
 .tileLink {
   transition: background var(--duration-fast) var(--ease-out);
-  @include focus-ring;
+  @include focus-ring-inset;
   &:hover {
     background: var(--surface-hover);
   }
@@ -82,19 +82,19 @@
   }
 }
 
-.violet {
-  background: rgba(139, 124, 248, 0.14);
-  color: var(--violet);
+.accent {
+  background: var(--accent-soft);
+  color: var(--accent);
 }
-.blue {
-  background: rgba(91, 141, 239, 0.14);
-  color: var(--blue);
+.info {
+  background: var(--info-soft);
+  color: var(--info);
 }
-.teal {
-  background: rgba(45, 212, 191, 0.13);
-  color: var(--teal);
+.success {
+  background: var(--success-soft);
+  color: var(--success);
 }
-.amber {
+.warning {
   background: var(--warning-soft);
   color: var(--warning);
 }
@@ -155,12 +155,12 @@
 .bar {
   width: 100%;
   border-radius: var(--radius-sm);
-  background: var(--violet);
+  background: var(--accent);
   transition: height 600ms var(--ease-out);
 }
 
 .barGoal {
-  background: var(--teal);
+  background: var(--success);
 }
 
 .barEmpty {
@@ -315,13 +315,13 @@
 .journeyCurrent .journeyDot {
   background: var(--accent);
   border-color: transparent;
-  color: #131628;
+  color: var(--accent-contrast);
   box-shadow: 0 0 0 4px var(--accent-soft);
 }
 
 .journeyTarget:not(.journeyCurrent) .journeyDot {
-  border: 1px dashed var(--teal);
-  color: var(--teal);
+  border: 1px dashed var(--success);
+  color: var(--success);
 }
 
 .journeyCaption {
